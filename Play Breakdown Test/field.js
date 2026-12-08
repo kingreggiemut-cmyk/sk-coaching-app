@@ -148,6 +148,10 @@ post.focus.copy(LENS_AT);
    across the play area right of the rail (PX0..PX1), the near edge y0 on NEARPX, and pulls back if y1 would run past
    FARPX. shotAt() (section 6) names the box for every moment of a step, smoothed over time, and the rig refits to it. */
 const PX0 = +Q.get('px0') || 770, PX1 = +Q.get('px1') || 1866, NEARPX = +Q.get('near') || 1040, FARPX = +Q.get('far') || 250;
+/* LIFT (his note 2026-12-08: "the play is way too at the bottom of the field ... way less open space at the top"): a wide
+   shot is fitted by its width, so the height has room to spare; the box no longer sits on the bottom edge, it rises by
+   LIFT of the spare room (.5 = dead centre between FARPX and NEARPX). ?lift= tries another. */
+const LIFT = Q.get('lift') != null ? +Q.get('lift') : .4;
 const CS = { tx: FOCUS.x, tz: FOCUS.z, d: 90, off: 0 };
 const _p = new THREE.Vector3();
 function placeCam(tx, tz, d, offX) {
@@ -164,7 +168,8 @@ function fitShot(b, iters) {
     const w = sx(b.x1, yw) - sx(b.x0, yw), h = sy(b.y0, cx) - sy(b.y1, cx);
     d *= Math.pow(Math.max(w / (PX1 - PX0), h / (NEARPX - FARPX)), 0.7);
     placeCam(tx, tz, d, off);
-    tz += (sy(b.y0, cx) - NEARPX) * 0.01 * d / 60;
+    const near = NEARPX - Math.max(0, (NEARPX - FARPX) - (sy(b.y0, cx) - sy(b.y1, cx))) * LIFT;
+    tz += (sy(b.y0, cx) - near) * 0.01 * d / 60;
     placeCam(tx, tz, d, off);
     off += ((sx(b.x0, yw) + sx(b.x1, yw)) / 2 - (PX0 + PX1) / 2) * 0.9;
   }
@@ -198,7 +203,7 @@ function parallaxStep(dt) {
   const k = 1 - Math.exp(-dt * 2.4);                // damped ease toward the target
   PAR.yaw += (gy - PAR.yaw) * k; PAR.pitch += (gp - PAR.pitch) * k;
   /* render only when the stands would move about a fifth of a pixel or more */
-  if (Math.abs(PAR.yaw - PAR.applied[0]) * PAR_YAW * 900 > 0.2 || Math.abs(PAR.pitch - PAR.applied[1]) * PAR_PITCH * 900 > 0.2) need3D = true;
+  if (Math.abs(PAR.yaw - PAR.applied[0]) * PAR_YAW * 900 > 0.2 || Math.abs(PAR.pitch - PAR.applied[1]) * PAR_PITCH * 900 > 0.2) needPar = true;
 }
 function applyCam() {
   PAR.applied = [PAR.yaw, PAR.pitch];
@@ -206,7 +211,10 @@ function applyCam() {
   _v.copy(BASE.pos).sub(PIVOT).applyQuaternion(_qa).add(PIVOT);
   camera.position.copy(_v); camera.quaternion.copy(_qa).multiply(BASE.quat); camera.updateMatrixWorld();
 }
-stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); PAR.tx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1); PAR.ty = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1); });
+/* the drift on its own moves the stands a few px a second: it redraws on the sky's beat (about 11 a second); while the
+   pointer steers it, every frame up to 30 (the speed check 2026-12-08) */
+let needPar = false;
+stage.addEventListener('pointermove', e => { PAR.ptrAt = performance.now(); const r = stage.getBoundingClientRect(); PAR.tx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1); PAR.ty = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1); });
 stage.addEventListener('pointerleave', () => { PAR.tx = 0; PAR.ty = 0; });
 
 /* screen point of a yard position on the field top: [x, y, px per yard] (players, routes, the cone all use this) */
@@ -378,9 +386,9 @@ function restartEntrance() {
 }
 function settleAll() { hinges.forEach(h => { h.reset(1); }); entT = 99; need3D = true; }
 function stepWorld(dt) {
-  let moving = false;
-  if (entT < ENT_END) { entT += dt; moving = true; }
-  hinges.forEach(h => { if (h.pending || (h.spring && !h.spring.atRest)) moving = true; h.update(dt); });
+  let moving = false, shade = false;
+  if (entT < ENT_END) { entT += dt; moving = true; shade = true; }
+  hinges.forEach(h => { if (h.pending || (h.spring && !h.spring.atRest)) { moving = true; if (!idle || h !== idle.a.h) shade = true; } h.update(dt); });
   /* idle life: one small thing at a time, at uneven gaps */
   if (!STATIC && entT >= ENT_END) {
     simClock += dt;
@@ -389,15 +397,19 @@ function stepWorld(dt) {
       idle = { a, t: 0, len: a.kind === 'sway' ? 2.4 : 1.6 }; idleLast = a;
     }
     if (idle) {
-      idle.t += dt; const k = idle.t / idle.len, a = idle.a; moving = true;
+      idle.t += dt; const k = idle.t / idle.len, a = idle.a; idleDirty = true;   // the idle life redraws on a 22 fps beat (tick)
       if (a.kind === 'sway') a.h.sway = 0.16 * Math.sin(idle.t * 7.5) * Math.exp(-idle.t * 1.6);
       else a.h.card.userData.setGlow(a.base + (a.peak - a.base) * Math.sin(Math.PI * clamp(k, 0, 1)) ** 2);
-      if (idle.t >= idle.len) { if (a.kind === 'sway') a.h.sway = 0; else a.h.card.userData.setGlow(a.base); a.h.update(0); idle = null; simClock = 0; idleNext = 2.8 + idleRnd() * 4.5; }
+      if (a.kind === 'sway' && performance.now() - shadeAt > 100) shade = true;   // a sway's shadow follows at about 10 a second
+      if (idle.t >= idle.len) { if (a.kind === 'sway') { a.h.sway = 0; shade = true; } else a.h.card.userData.setGlow(a.base); a.h.update(0); idle = null; simClock = 0; idleNext = 2.8 + idleRnd() * 4.5; }
     }
   }
-  if (moving) { need3D = true; renderer.shadowMap.needsUpdate = true; }
+  /* the soft shadows are the dearest part of a frame: redrawn only when a shape moves, never for a glow (the speed check 2026-12-08) */
+  if (moving) need3D = true;
+  if (shade) { renderer.shadowMap.needsUpdate = true; shadeAt = performance.now(); }
 }
 const idleRnd = R(77);
+let shadeAt = 0, idleDirty = false;
 
 /* ---------- the stadium's life, the cheap way (his ask 2026-12-07): nothing is repainted and the shadows are not redrawn
    for any of it, only cards move and one texture slides ---------- */
@@ -1056,9 +1068,18 @@ function tick(now) {
   if (!paused && !STATIC && entT >= PLAY_AT) t = Math.min(D, t + dt);
   crowdStep(); boardStep(dt); ambientStep(now);
   const b = camSpring(shotAt(Sx, t, now), dt), moving = shotMoved(b); if (moving) { setShot(b, DRIVE ? 60 : 14); need3D = true; }   // the camera follows the shot, every frame while it moves
-  if (need3D && (moving || now - last3D >= 31)) { applyCam(); post.render(now / 1000); need3D = false; last3D = now; }   // 3D at 30 fps at most
-  render2D(); $('#railhost').style.setProperty('--prog', (t / D).toFixed(3)); requestAnimationFrame(tick);
+  if (needPar && now - last3D >= (now - (PAR.ptrAt || -1e9) < 1500 ? 31 : 90)) need3D = true;
+  if (idleDirty && now - last3D >= 45) need3D = true;
+  if (need3D && (moving || now - last3D >= 31)) { applyCam(); post.render(now / 1000); need3D = false; needPar = false; idleDirty = false; last3D = now; }   // 3D at 30 fps at most
+  /* the 2D layer (players, routes, words) redraws only when what it shows changes: the step, the play clock, the play, the
+     chips or the camera; once the play stops it rests (the speed check 2026-12-08), with a slow safety redraw */
+  const e = camera.matrixWorld.elements, pm = camera.projectionMatrix.elements;
+  const k2 = step + '|' + t + '|' + ID + '|' + DESIGN + '|' + TEAM.key + '|' + DRIVE + '|' + [e[8], e[9], e[10], e[12], e[13], e[14], pm[0], pm[5]].map(v => v.toFixed(4)).join(',');
+  if (k2 !== K2D.k || chipsO !== K2D.c || now - K2D.t > 500) { render2D(); K2D.k = k2; K2D.c = chipsO; K2D.t = now; }
+  const pg = (t / D).toFixed(3); if (pg !== K2D.p) { K2D.p = pg; $('#railhost').style.setProperty('--prog', pg); }
+  requestAnimationFrame(tick);
 }
+var K2D = { k: '', c: null, t: 0, p: '' };
 const BUILT = 'field: the papercraft skill (lib/papercraft: paperkit-3d makeCard with card thickness, hinge, FlapSpring, paperLights + PCSS soft shadows, PaperPost tilt shift lens; paperkit-2d printCard layers, paperSheet fibre), ' +
   'round 1 of this board (sk-play-field-r1: the field print, the team spec, the entrance and idle life), the stadium as slots in stadium-generic.js (stepped tiers, crowd rows, press box, sky, sideline wall and benches, framed board), ' +
   'pop-up stand ideas from the League Map Levi\'s pop-up (seat rows, fans, video boards); team spec: grounds-r2/photo/img/teams.json format; rail: nav-r6 Tab Snap (sk-play-r2 rail.css) in team ink; title: gameday-r3 header; routes, cone, zones, ring: sk-play-r2 (baseline route colours, QB vision cone); ' +

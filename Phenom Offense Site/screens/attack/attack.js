@@ -74,9 +74,10 @@ const rectOf = el => { const r = el.getBoundingClientRect(), sr = stage.getBound
 const FIELD = (() => {
   const host = $('#fields'); let cur = null, key = '', first = true, phase = 0, auto = 0, opts = {}, token = 0;
   const listeners = [];
+  /* the TV's field holds still: no slow drift (his pick 2026-12-08, the speed pass) */
   const url = (a, o) => `${PBT}?bare&play=${encodeURIComponent(a.call)}&look=${a.read}&pitch=${CAMW.pitch}&px0=${GL.x + CAMW.pad}&px1=${GL.x + GL.w - CAMW.pad}&near=${GL.y + GL.h - CAMW.foot}&far=${GL.y + CAMW.top}` +
     (o.board ? `&board=${encodeURIComponent(o.board)}` : '') + (o.boardx != null ? `&boardx=${o.boardx}` : '') + (o.near ? `&near=${o.near}` : '') +
-    (o.parallax === false ? '&parallax=0' : '') + (first && !o.settled ? '' : '&settled') + (STATIC ? '&static' : '');
+    '&parallax=0' + (first && !o.settled ? '' : '&settled') + (STATIC ? '&static' : '');
   const fw = f => f && f.contentWindow && f.contentWindow.__field;
   function emit() { listeners.forEach(fn => fn(phase)); }
   function setPhase(p) {

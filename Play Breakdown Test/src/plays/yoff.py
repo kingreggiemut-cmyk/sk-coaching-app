@@ -12,7 +12,7 @@ PLAYS = [
         'text': 'They have two guys out there, so look to the run. If the safeties are staying more back, the puller comes across and the power run opens right up the middle: a hole the size of a Mack truck.' },
       { 'label': 'The Backside Slant', 'at': ['e0'],
         'text': 'If the linebackers fire down on the run and everybody in the middle comes downhill, hold it and throw that backside slant glance route. If a defender jumps out under the slant, hand the ball off.' } ],
-    'adjustments': [], 'adjustOps': [], 'fix': [], 'videoUrl': None,
+    'adjustments': [], 'adjustOps': [], 'fix': [], 'videoUrl': 'https://youtu.be/ASMXIUaIM1I',
     # setup = only how the play is set up (his word 2026-12-06: "the stack wide side of the field. That is it.")
     'screen': { 'setup': '',
                 'short': [ { 't': 'Stack to the wide side of the field', 'show': 'wide', 'lit': ['e2', 'k1'] } ],
@@ -37,7 +37,7 @@ PLAYS = [
     'adjustments': ['Stack to the wide side of the field', 'Outside player in the stack: stem the comeback two times', 'Solo receiver on a streak', 'Running back on an option route'],
     # the comeback stemmed up two notches (his word 2026-12-06: "it needs to actually go deeper"): breaks at 20, back to 17.5
     'adjustOps': [None, { 'man': 'e3', 'route': [[1.1, 1.6], [1.1, 22.7], [3.6, 20.3]] }, { 'man': 'e0', 'route': [[-0.7, 0.7], [-0.7, 45]] }, None],
-    'fix': [], 'videoUrl': None,
+    'fix': [], 'videoUrl': 'https://youtu.be/x7s-lYC6vGc',
     'screen': { 'setup': 'Come out with our stack to the wide side of the field. Stem the comeback two times so it goes deeper, put the solo receiver on a streak as a clear out, and leave the play action, or put the running back on an option route as a checkdown.',
                 'pair': 'Pairs with PA Choice Vert Comebacks out of Bunch Trio Open.', 'key': 'e2',
                 # each setup item plays out on the field in turn: 'wide' shades the short side, 'route' draws the new route over the card's
@@ -63,7 +63,7 @@ PLAYS = [
         'text': 'We get double teams at the point of attack and really just move these defensive linemen off the ball, then work to the second level. It is super quick hitting: you are getting downhill right away, make a guy miss in the hole and you are up 10, 12 yards before they know what hit them.' },
       { 'label': 'Safeties Out of the Box', 'at': ['e0'],
         'text': 'Our stack looks and the vertical pass game force them to empty the box and keep their safeties back. With the in-line tight end we have six blockers plus our running back, so now we outnumber you in the run game.' } ],
-    'adjustments': [], 'adjustOps': [], 'fix': [], 'videoUrl': None,
+    'adjustments': [], 'adjustOps': [], 'fix': [], 'videoUrl': 'https://youtu.be/6Um7I1JB_ss',
     # no setup in his duo clip: the formation side only, the stack to the wide side as on every play out of this set
     'screen': { 'setup': '',
                 'short': [ { 't': 'Stack to the wide side of the field', 'show': 'wide', 'lit': ['k2', 'k3'] } ],
@@ -91,7 +91,7 @@ PLAYS = [
     'adjustOps': [None, { 'man': 'e0', 'mpath': [[-13.4, -0.8], [-10.5, -0.8]] }, { 'man': 'e3', 'mpath': [[13.4, -2.5], [10.5, -2.2]] }, { 'man': 'e0', 'route': [[0, 1], [0, 45]] }],
     # the card's flat stays behind the line: it gets past it (routes go deep)
     # the comeback from the slot breaks at 16 to 17 and comes back to the outside (his note 2026-12-07: "15, 17 yards")
-    'fix': [{ 'man': 'e1', 'route': [[0.9, 0.5], [2.6, 1.5], [7, 3.8], [12, 6.8], [17, 8.4], [21.5, 9.2]] }, { 'man': 'e3', 'route': [[1.1, 1.6], [1.1, 18.8], [4.4, 16.2]] }], 'videoUrl': None,
+    'fix': [{ 'man': 'e1', 'route': [[0.9, 0.5], [2.6, 1.5], [7, 3.8], [12, 6.8], [17, 8.4], [21.5, 9.2]] }, { 'man': 'e3', 'route': [[1.1, 1.6], [1.1, 18.8], [4.4, 16.2]] }], 'videoUrl': 'https://youtu.be/9fuHlSyteuk',
     'screen': { 'setup': '',
                 'short': [ { 't': 'Stack to the wide side of the field', 'show': 'wide', 'lit': ['e3', 'e4'] },
                            { 't': 'Motion the short side outside receiver in', 'show': 'motion', 'man': 'e0', 'word': 'MOTION HIM IN', 'dx': 0, 'dy': -2.2, 'side': 1 },
@@ -120,7 +120,7 @@ PLAYS = [
     'adjustOps': [None, { 'man': 'e3', 'route': [[0.4, 1.2], [0.4, 45]] }],
     # the card stops the shallow cross in the middle (runs on to the far numbers) and keeps the TE flat behind the line (gets past it)
     # the corner breaks at about 13 (his note 2026-12-07: "needs to be deeper")
-    'fix': [{ 'man': 'e0', 'route': [[2.7, 7.5], [14.5, 9.6], [35.2, 11.4]] }, { 'man': 'e2', 'route': [[6, 0.1], [11, 1.9], [15.5, 4.3], [22.5, 5.9]] }, { 'man': 'e4', 'route': [[-2.8, 2.8], [-2.8, 13.6], [4.6, 21.8]] }], 'videoUrl': None,
+    'fix': [{ 'man': 'e0', 'route': [[2.7, 7.5], [14.5, 9.6], [35.2, 11.4]] }, { 'man': 'e2', 'route': [[6, 0.1], [11, 1.9], [15.5, 4.3], [22.5, 5.9]] }, { 'man': 'e4', 'route': [[-2.8, 2.8], [-2.8, 13.6], [4.6, 21.8]] }], 'videoUrl': 'https://youtu.be/6CCO1Mlx9vk',
     'screen': { 'setup': '',
                 'short': [ { 't': 'Stack to the wide side of the field', 'show': 'wide', 'lit': ['e3', 'e4'] },
                            { 't': 'Back of the stack on a streak', 'show': 'route', 'man': 'e3', 'word': 'STREAK', 'f': .3, 'dx': 1.6, 'dy': 0, 'side': 1 } ],
@@ -145,7 +145,7 @@ PLAYS = [
     'adjustments': ['Stack to the wide side of the field', 'Motion the solo receiver on the short side in', 'The back of the stack comes inside with him', 'Tight end on a post'],
     'adjustOps': [None, { 'man': 'e0', 'mpath': [[-13.4, -0.8], [-10.5, -0.8]] }, { 'man': 'e2', 'mpath': [[13.4, -2.5], [10.5, -2.2]] }, { 'man': 'e1', 'route': [[0.3, 1.5], [0.3, 12.5], [-5, 23]] }],
     # the card stops the shallow cross in the middle: it runs on to the far numbers
-    'fix': [{ 'man': 'e0', 'route': [[2.7, 7.5], [14.5, 9.6], [29.5, 12]] }], 'videoUrl': None,
+    'fix': [{ 'man': 'e0', 'route': [[2.7, 7.5], [14.5, 9.6], [29.5, 12]] }], 'videoUrl': 'https://youtu.be/mUdc5UxnnK0',
     'screen': { 'setup': '',
                 'short': [ { 't': 'Stack to the wide side of the field', 'show': 'wide', 'lit': ['e2', 'e3'] },
                            { 't': 'Motion the solo receiver in', 'show': 'motion', 'man': 'e0', 'word': 'MOTION HIM IN', 'dx': 0, 'dy': -2.2, 'side': 1 },

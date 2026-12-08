@@ -17,7 +17,7 @@ PLAYS = [
         'text': 'If I don\'t like the look out there, you can throw the other smoke screen on the backside.' } ],
     'adjustments': [], 'adjustOps': [],
     # the bubble lines up right behind the back of the stack and bubbles back, out and up the field (his note 2026-12-07)
-    'fix': [{ 'man': 'e1', 'at': [16, -4.6] }, { 'man': 'e1', 'route': [[2.2, -1.2], [4.4, -0.9], [5.7, 0.8], [6.1, 4.4], [5.9, 9]] }], 'videoUrl': None,
+    'fix': [{ 'man': 'e1', 'at': [16, -4.6] }, { 'man': 'e1', 'route': [[2.2, -1.2], [4.4, -0.9], [5.7, 0.8], [6.1, 4.4], [5.9, 9]] }], 'videoUrl': 'https://youtu.be/a-AatI8DMB0',
     # setup: none, the back lines up outside the stack, so it is a triple stack to the wide side
     'screen': { 'setup': '',
                 'short': [ { 't': 'Triple stack to the wide side', 'show': 'wide', 'lit': ['k1', 'k2', 'e1'] } ],
@@ -41,7 +41,7 @@ PLAYS = [
     # the short side front of the stack is on a streak on the card: a post, up to about 12 and in toward the middle
     'adjustOps': [None, { 'man': 'e1', 'route': [[-0.4, 1.2], [-0.4, 12.6], [6.4, 22.6]] }],
     # the front of the stack goes out, up to 7 or 8 yards, then a post across the middle (his note 2026-12-07: "it shouldn't shoot up")
-    'fix': [{ 'man': 'e2', 'route': [[1.4, 4.3], [0.8, 8.3], [-11.8, 13.3], [-27.8, 18.3]] }], 'videoUrl': None,
+    'fix': [{ 'man': 'e2', 'route': [[1.4, 4.3], [0.8, 8.3], [-11.8, 13.3], [-27.8, 18.3]] }], 'videoUrl': 'https://youtu.be/G-8A3DiqoDs',
     'screen': { 'setup': 'Come out with our triple stack to the wide side of the field, then take the front of the stack player on the short side and put him on a post. That is the only adjustment.',
                 'short': [ { 't': 'Triple stack to the wide side', 'show': 'wide', 'lit': ['e2', 'e3', 'e4'] },
                            { 't': 'Front of the stack on the short side on a post', 'show': 'route', 'man': 'e1', 'word': 'POST', 'f': .75, 'dx': -1.6, 'dy': 0, 'side': -1 } ],
@@ -67,7 +67,7 @@ PLAYS = [
     # shallow dig on the card ("I find the timing better"): a drag, three or four yards up first, across to the far numbers
     'adjustOps': [None, { 'man': 'e3', 'route': [[0.4, 1.6], [0.4, 32.7]] }, { 'man': 'e0', 'route': [[0.6, 1], [3.2, 6.2], [35.5, 7]] }],
     # the dig breaks at 14, not 11 (his note 2026-12-07: "the dig needs to be deeper")
-    'fix': [{ 'man': 'e1', 'route': [[0, 15], [12, 15]] }], 'videoUrl': None,
+    'fix': [{ 'man': 'e1', 'route': [[0, 15], [12, 15]] }], 'videoUrl': 'https://youtu.be/RY41fUZ2Aqs',
     'screen': { 'setup': 'Come out with our three receiver stack to the wide side, then take the back of the stack receiver and put him on a streak. Then take the back of the stack receiver on the short side and put him on a drag.',
                 'short': [ { 't': 'Triple stack to the wide side', 'show': 'wide', 'lit': ['e2', 'e3', 'e4'] },
                            { 't': 'Back of the stack on a streak', 'show': 'route', 'man': 'e3', 'word': 'STREAK', 'f': .45, 'dx': -1.6, 'dy': 0, 'side': -1 },
@@ -91,18 +91,20 @@ PLAYS = [
       { 'label': 'The Wheel', 'at': ['e2'],
         'text': 'Against match the running back\'s defender sometimes gets too shallow and he can get open on the wheel. If they bring a man blitz with his man coming from the opposite side of the field, throw this hard, not with air under it.' } ],
     'adjustments': ['Running back to the wide side of the field', 'Running back on a wheel route', 'Front of the stack on a corner route'],
-    # the back lines up on the wide side on the card already; his wheel: out to the flat, then up the sideline. The front
-    # of the stack is an option route on the card: a corner at about 10 (his notebook drawing), bending up the sideline
-    'adjustOps': [None, { 'man': 'e2', 'route': [[2.5, -0.4], [8, 0], [13, 1.8], [16.5, 5], [18, 9.5], [18.6, 40]] },
-                  { 'man': 'e3', 'route': [[0.3, 1.5], [0.3, 10.8], [6.5, 18.5], [8.5, 30.8]] }],
-    'fix': [], 'videoUrl': None,
+    # the back lines up on the wide side on the card already; his wheel: out to the flat, then up the field at the wide
+    # side hash (his note 2026-12-08: up near the hash, not way outside; 8.9 on the card: the field stretches past 4 yards by 1.35 on the wide side, so the turn lands on the hash, 13.3 from the ball). The front
+    # of the stack is an option route on the card: a corner at about 10 (his notebook drawing) that ends as a corner, it
+    # never bends back up the field (his note 2026-12-08)
+    'adjustOps': [None, { 'man': 'e2', 'route': [[2.2, -0.4], [5.5, 0], [7.7, 1.3], [8.7, 3.8], [8.9, 8], [8.9, 40]] },
+                  { 'man': 'e3', 'route': [[0.3, 1.5], [0.3, 10.8], [8.6, 20.8]] }],
+    'fix': [], 'videoUrl': 'https://youtu.be/qRE4OTaTjVQ',
     'screen': { 'setup': 'Come out with our running back to the wide side of the field, then put the running back on a wheel route, then take the front of the stack receiver and put him on a corner route. Those are the two adjustments.',
                 'short': [ { 't': 'Running back to the wide side', 'show': 'man', 'man': 'e2', 'word': 'WIDE SIDE' },
-                           { 't': 'Running back on a wheel', 'show': 'route', 'man': 'e2', 'word': 'WHEEL', 'f': .55, 'dx': 1.6, 'dy': 0, 'side': 1 },
+                           { 't': 'Running back on a wheel', 'show': 'route', 'man': 'e2', 'word': 'WHEEL', 'f': .4, 'dx': -1.6, 'dy': 0, 'side': -1 },
                            { 't': 'Front of the stack on a corner', 'show': 'route', 'man': 'e3', 'word': 'CORNER', 'f': .6, 'dx': 1.6, 'dy': 0, 'side': 1 } ],
                 'pair': 'Pairs with PA Deep Choice out of Shotgun Wide.', 'key': 'e4',
                 'turf': { 'call': [ { 'man': 'e4', 'word': 'OPTION', 'f': .55, 'dx': -1.6, 'dy': 0, 'side': -1 }, { 'man': 'e3', 'word': 'CORNER', 'f': .6, 'dx': 1.6, 'dy': 0, 'side': 1 },
-                                    { 'man': 'e2', 'word': 'WHEEL', 'f': .55, 'dx': 1.6, 'dy': 0, 'side': 1 }, { 'man': 'e0', 'word': 'DRAG', 'f': .6, 'dx': 0, 'dy': -1.3, 'side': 1 } ],
+                                    { 'man': 'e2', 'word': 'WHEEL', 'f': .4, 'dx': -1.6, 'dy': 0, 'side': -1 }, { 'man': 'e0', 'word': 'DRAG', 'f': .6, 'dx': 0, 'dy': -1.3, 'side': 1 } ],
                           'r3': [ { 'depth': 10, 'x0': 10, 'x1': 26, 'word': '10 YDS' } ] },
                 'tags': { 'r1': { 'on': 'ring', 'word': 'MIDDLE OF THE FIELD OPEN' }, 'r2': { 'on': 'e4', 'word': 'CRAZY SEPARATION', 'side': -1, 'dy': 3 },
                           'r3': { 'on': 'ring', 'word': 'ONE ON ONE' }, 'r4': { 'on': 'e2', 'word': 'THROW THIS HARD', 'dy': 3 } } } },

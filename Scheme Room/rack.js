@@ -794,6 +794,8 @@
     K.forEach(k => { const c = mk(k.snap.width, k.snap.height); c.getContext('2d').drawImage(k.snap, 0, 0); k.snap = c; setSnap(k, false);
       const sh = shadowOf(c); k.shd.width = sh.width; k.shd.height = sh.height; k.shd.getContext('2d').drawImage(sh, 0, 0); k.shd.style.width = sh.style.width; k.shd.style.height = sh.style.height; });
     mark('packsReady');
+    /* the card emblems are built while the rack sits still, so an opened pack has them ready (the speed check 2026-12-08) */
+    (function warmEm() { if (SHOT) return; if (et < ENTR) { setTimeout(warmEm, 300); return; } EMB3.C.warm('installready', 204).then(() => EMB3.C.warm('comingsoon', 204)); })();
     setFocus(focus);
     // URL states for checks and shots
     if (q.has('fill')) {}

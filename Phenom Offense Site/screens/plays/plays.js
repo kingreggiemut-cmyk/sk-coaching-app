@@ -309,7 +309,7 @@ function ideaC() {
   const frames = host.querySelector('.frames'), scr = host.querySelector('.scr'), strip = host.querySelector('#stripC'), exs = host.querySelector('.exs');
   let L = [], items = [], els = [], N = 1, pos = 0, target = 0, drag = null, cur = -1, drawT = 0, perfX = 0, lastPos = 0, dir = 1;
   let bigEx = null; skSticker(true, -5).then(e => { bigEx = e; exs.appendChild(e); exs.classList.toggle('on', !!(L[cur] && L[cur].ex)); });
-  function build() {
+  function build() { frame.rest = false;
     frames.innerHTML = ''; L = list(); items = [];
     FORMS.forEach((f, k) => { const ps = L.filter(p => p.formation === f); if (!ps.length) return; items.push({ lead: f, k, n: ps.length }); ps.forEach(p => items.push({ p, i: L.indexOf(p) })); });
     N = items.length;
@@ -341,11 +341,16 @@ function ideaC() {
     const v = pos - lastPos; lastPos = pos; if (Math.abs(v) > .002) dir = Math.sign(v);
     /* a leader is never the stop: the strip runs on to the next play in the way it was going */
     if (!drag && playAt(Math.round(target)).lead) target = Math.round(target) + dir;
+    /* at rest nothing is written (the speed check 2026-12-08): the strip only moves while it slides */
+    const still = !drag && Math.abs(target - pos) < .0004 && Math.abs(v) < .0004;
+    if (still && frame.rest && (!scr._paths || frame.drawn === scr._paths)) return;
+    frame.rest = still;
     els.forEach((f, i) => { const off = wrap(i - pos, N), x = CX + off * P; const vis = Math.abs(off) < 3.4; f.style.visibility = vis ? '' : 'hidden'; if (vis) f.style.transform = `translate(${(x - FW / 2).toFixed(1)}px,0)`; });
     perfX = (perfX - v * P) % 36; strip.style.setProperty('--px', perfX.toFixed(1) + 'px');
     const c = ((Math.round(pos) % N) + N) % N; if (c !== cur && !items[c].lead && (STATIC || Math.abs(pos - Math.round(pos)) < .3)) { cur = c; onScreen(c); }
     if (scr._paths) { const k = STATIC ? 1 : clamp(((now() - drawT) / 1000 - .35) / 1.6, 0, 1);
-      scr._paths.forEach(q => { q.style.strokeDashoffset = (+q.dataset.n * (1 - eOut(k))).toFixed(1); }); (scr._heads || []).forEach(q => { q.style.opacity = clamp((k - .85) / .15, 0, 1); }); }
+      scr._paths.forEach(q => { q.style.strokeDashoffset = (+q.dataset.n * (1 - eOut(k))).toFixed(1); }); (scr._heads || []).forEach(q => { q.style.opacity = clamp((k - .85) / .15, 0, 1); });
+      frame.drawn = k >= 1 ? scr._paths : null; }
   }
   const openCur = () => { const it = items[cur]; if (it && it.p) openPlay(it.p, scr, 'proj'); };
   const step = s => { target = Math.round(target) + s; dir = s; };

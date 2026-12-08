@@ -52,7 +52,7 @@ window.HP = {
           ['Cross it deep', 'On PA Slot Cross the crosser goes about 30 yards deep.'],
           ['Catch the bubble', 'Three on two outside is easy math.']],
         facts: [['78', 'Catches'], ['944', 'Receiving yards'], ['6', 'Touchdowns']], src: '2026, 12 games',
-        play: 'pa-deep-choice', on: 'The short side slot fade.', calls: ['pa-deep-choice', 'pa-slot-cross', 'rpo-read-bubble'] },
+        play: 'pa-deep-choice', on: 'The short side slot streak.', calls: ['pa-deep-choice', 'pa-slot-cross', 'rpo-read-bubble'] },
       { pos: 'Outside receiver', ab: 'WR', name: 'Sanfrisco Magee', yr: '',
         what: 'The outside receiver lives on the wide splits: a clear out, or the option route that breaks back inside.',
         job: [['Clear it out', 'The streak is a clear out route for the option route under it.'],

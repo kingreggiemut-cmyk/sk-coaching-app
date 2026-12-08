@@ -58,8 +58,11 @@
       return out; })();
     function drawStars(now, still) {
       s2.clearRect(0, 0, 1920, 1080);
+      let col = '';   // one colour per star kind, strength as globalAlpha (the speed check 2026-12-08)
       STARS.forEach(s => { let a = s.a; if (!still) a *= .72 + .28 * Math.sin(now / 1000 * s.sp + s.tw);
-        s2.fillStyle = s.warm ? `rgba(255,226,180,${a})` : `rgba(230,238,255,${a})`; s2.beginPath(); s2.arc(s.x, s.y, s.s, 0, 7); s2.fill(); });
+        const want = s.warm ? 'rgb(255,226,180)' : 'rgb(230,238,255)'; if (want !== col) { col = want; s2.fillStyle = col; }
+        s2.globalAlpha = a; s2.beginPath(); s2.arc(s.x, s.y, s.s, 0, 7); s2.fill(); });
+      s2.globalAlpha = 1;
     }
     if (o.still) { drawSky(2.2); drawStars(0, true); return; }
     let last = 0;

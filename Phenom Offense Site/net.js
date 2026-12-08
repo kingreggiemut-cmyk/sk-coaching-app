@@ -49,7 +49,8 @@
   const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
   const SC1 = N.c1, SC2 = N.c3;
   function mk2(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
-  const SKYC = $('#sky').getContext('2d');
+  /* the sky draws at half resolution and the page stretches it to 1920 x 1080 (his pick 2026-12-08, the speed pass): a quarter of the pixels */
+  const SKYC = $('#sky').getContext('2d'); SKYC.setTransform(.5, 0, 0, .5, 0, 0); SKYC.imageSmoothingQuality = 'high';
   const BASE = (() => { const c = mk2(1920, 1080), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 1080);
     g.addColorStop(0, '#03061a'); g.addColorStop(.5, '#0a1636'); g.addColorStop(.84, '#17264c'); g.addColorStop(1, '#2c2a3c');
     x.fillStyle = g; x.fillRect(0, 0, 1920, 1080);
@@ -96,16 +97,20 @@
     return out; })();
   function drawStars(roll, speed, now, warp = 0) {   // the stars turn with the roll; shooting up into them they streak out from the middle
     const c = $('#stars').getContext('2d'); c.clearRect(0, 0, 1920, 1080);
-    const a0 = roll * Math.PI / 180;
+    const a0 = roll * Math.PI / 180, CS = [.2, .35, .5].map(k => [Math.cos(a0 * k), Math.sin(a0 * k)]);
+    /* one colour per star kind and the strength as globalAlpha (no new colour string per star per frame: the speed check 2026-12-08) */
+    let col = ''; c.lineCap = 'round';
     STARS.forEach(s => {
-      const dx = s.x - 960, dy = s.y - 540, ca = Math.cos(a0 * [.2, .35, .5][s.z]), sa = Math.sin(a0 * [.2, .35, .5][s.z]);
+      const dx = s.x - 960, dy = s.y - 540, [ca, sa] = CS[s.z];
       const x = 960 + dx * ca - dy * sa, y = 540 + dx * sa + dy * ca;
       let a = s.a; if (!STATIC && speed < .02) a *= .72 + .28 * Math.sin(now / 1000 * s.sp + s.tw);
-      c.fillStyle = s.warm ? `rgba(255,226,180,${a})` : `rgba(230,238,255,${a})`;
+      const want = s.warm ? 'rgb(255,226,180)' : 'rgb(230,238,255)'; if (want !== col) { col = want; c.fillStyle = col; c.strokeStyle = col; }
+      c.globalAlpha = a;
       if (warp > .02) { const ux = x - 960, uy = y - 540, d = Math.hypot(ux, uy) || 1, L = warp * [26, 60, 120][s.z] * (.4 + d / 900);
-        c.strokeStyle = c.fillStyle; c.lineWidth = s.s * 1.6; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x - ux / d * L, y - uy / d * L); c.stroke(); }
+        c.lineWidth = s.s * 1.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x - ux / d * L, y - uy / d * L); c.stroke(); }
       else { c.beginPath(); c.arc(x, y, s.s, 0, 7); c.fill(); }
     });
+    c.globalAlpha = 1;
   }
 
   /* ---------------- the play diagrams for the area previews (the site's card engine, as images) ---------------- */
@@ -133,7 +138,7 @@
   const soon = (name, cls) => () => `<div class="scene s-soon ${cls}"><img class="lg" src="./img/lg-msstate.png" alt=""><div class="h">${hx(name.toUpperCase())}</div><div class="cu">COMING UP</div></div>`;
   const AREAS = [
     { name: 'Story', go: 'story', scene: () => `<div class="scene s-story"><div class="word">PHENOM</div>
-        <div class="pol"><img src="./img/kamario.webp" alt=""><span>KAMARIO TAYLOR</span></div></div>` },
+        <div class="pol"><img src="./img/kamario-sm.webp" alt=""><span>KAMARIO TAYLOR</span></div></div>` },
     { name: 'Install', go: 'install', scene: () => `<div class="scene s-install paperbg"><div class="h">THE INSTALL</div>` +
         N.install.map((s, i) => `<div class="box" style="left:${96 + i * 440}px;transform:rotate(${[-1, .7, -.4, .9][i]}deg)"><div class="tab">${hx(s.name)}</div><b class="n">${s.n}</b><ul>${s.plays.slice(0, 4).map(p => `<li>${hx(p)}</li>`).join('')}</ul></div>`).join('') + `</div>` },
     { name: 'All Plays', go: 'plays', scene: () => `<div class="scene s-all"><div class="h">ALL PLAYS</div><div class="cards">` +
@@ -353,8 +358,9 @@
     const k = P / (P - z3); return { x: 960 + x1 * k, y: 540 + y2 * k, s: k };
   }
   function drawLogoStars(t) {
-    const g = LG; g.clearRect(0, 0, 1920, 1080);
-    if (t >= END - .01) return;
+    const g = LG;
+    if (t >= END - .01) { if (!LG._clear) { g.clearRect(0, 0, 1920, 1080); LG._clear = true; } return; }   // after the climb: cleared once, then left alone
+    g.clearRect(0, 0, 1920, 1080); LG._clear = false;
     const cam = camAt(t), fin = eOut(k01(t, 0, .5)), list = [];
     for (const L of LOGOS) { const [X, Y, Z, kl, ke] = starPos(L, t), p = project(X, Y, Z, cam); if (p && ke < 1) list.push({ L, p, kl, ke }); }
     list.sort((a, b) => a.p.s - b.p.s);
@@ -444,9 +450,11 @@
   function loop(now) {
     const dt = last ? (now - last) / 1000 : 0; last = now;
     if (playing) { tC += Math.min(.07, dt); if (tC >= END) { tC = END; playing = false; } }
-    if (!(route && scrOn)) render(now);   // a screen covers the wall: the wall rests
+    /* a screen covers the wall: the wall rests. The climb runs every frame; after it the wall only drifts, so 30 fps (the speed check 2026-12-08) */
+    if (!(route && scrOn) && (playing || now - lastR >= 28)) { lastR = now; render(now); }
     requestAnimationFrame(loop);
   }
+  let lastR = 0;
 
   /* ---------------- focus, and going into a set. No load screen (his note 2026-12-07: the Install TV's picture sat
      there as a load screen every switch). A pick loads the area's real screen out of sight while its TV tunes in; once

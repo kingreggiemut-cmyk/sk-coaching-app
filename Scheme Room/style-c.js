@@ -392,8 +392,11 @@
     if (!tmp.c || tmp.c.width < w || tmp.c.height < h) { tmp.c = mk(Math.max(w, tmp.c ? tmp.c.width : 0), Math.max(h, tmp.c ? tmp.c.height : 0)); tmp.x = tmp.c.getContext('2d'); }
     return tmp;
   }
+  let lastLoop = 0;
   function loop() {
-    raf = 0; const now = clock();
+    raf = 0; const rt = performance.now();
+    if (rt - lastLoop < 28) { raf = requestAnimationFrame(loop); return; }   // 30 fps at most (the speed check 2026-12-08)
+    lastLoop = rt; const now = clock();
     for (const it of insts) {
       if (!it.B) continue;
       if (it.state === 'enter' && now >= it.t0 + it.enterDur) { it.state = 'idle'; it.res && it.res(); it.res = null; }
@@ -687,6 +690,8 @@
     blurb: 'Layered tackle twill cut shapes with satin borders, sewn on one layer at a time.',
     traits: Object.keys(TRAITS),
     mount,
+    /* build a trait at a size ahead of time (on an idle screen), so mount() finds it ready */
+    warm(trait, size) { const q = (window.devicePixelRatio || 1) >= 1.5 ? 2 : 1.5; return build(key(trait), Math.round(size), q).then(() => true, () => false); },
     setClock(fn) { clock = fn || (() => performance.now()); insts.forEach(it => { it.drewStill = false; }); kick(); },
     still(v) { STILL = !!v; if (window.KRShine) window.KRShine.still(!!v); insts.forEach(it => { it.drewStill = false; }); kick(); },
     ready() { return Promise.all([...insts].map(it => it.ready)); },

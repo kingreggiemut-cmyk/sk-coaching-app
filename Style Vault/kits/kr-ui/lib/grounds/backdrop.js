@@ -92,6 +92,7 @@
     }
     function tick(now) {
       st.raf = requestAnimationFrame(tick);
+      if (st.last && now - st.last < 28) return;   // 30 fps at most: the drift is a few px a second, so a faster screen only burns CPU (speed check 2026-12-08)
       const dt = st.last ? Math.min(.1, (now - st.last) / 1000) : 0; st.last = now;
       st.ptrS[0] += (st.ptr[0] - st.ptrS[0]) * Math.min(1, dt * 2.2); st.ptrS[1] += (st.ptr[1] - st.ptrS[1]) * Math.min(1, dt * 2.2);
       if (st.playing) st.t += dt;

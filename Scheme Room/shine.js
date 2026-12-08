@@ -57,6 +57,7 @@
       if (vis.length) { glinting = vis[Math.floor(Math.random() * vis.length)]; glinting.g = now; window.__krGlint = now + glinting.sweepMs; }  // the lock is shared with tilt.js and logo-fx.js
       nextGlint = now + 2600 + Math.random() * 4200;
     }
+    let busy = false;
     items.forEach(it => {
       if (!it.el.isConnected) { items.delete(it); if (glinting === it) glinting = null; return; }
       let [tx, ty] = target(it), s = it.m.str * .55;
@@ -69,12 +70,17 @@
         it.vx += (it.k * (tx - it.x) - it.d * it.vx) * dt; it.vy += (it.k * (ty - it.y) - it.d * it.vy) * dt;
         it.x += it.vx * dt; it.y += it.vy * dt;
       }
-      it.el.style.setProperty('--lx', it.x.toFixed(3)); it.el.style.setProperty('--ly', it.y.toFixed(3));
-      it.el.style.setProperty('--shine', s.toFixed(2));
+      if (it.g != null || Math.abs(it.vx) + Math.abs(it.vy) > 2e-4 || Math.abs(tx - it.x) + Math.abs(ty - it.y) > 2e-3) busy = true;
+      const lx = it.x.toFixed(3), ly = it.y.toFixed(3), sh = s.toFixed(2);   // write only what changed
+      if (lx !== it._lx) { it._lx = lx; it.el.style.setProperty('--lx', lx); } if (ly !== it._ly) { it._ly = ly; it.el.style.setProperty('--ly', ly); }
+      if (sh !== it._sh) { it._sh = sh; it.el.style.setProperty('--shine', sh); }
     });
-    start();
+    /* at rest the loop sleeps until the pointer moves or the next glint is due (the speed check 2026-12-08) */
+    if (busy || glinting) start(); else { last = 0; clearTimeout(wakeT); const n = performance.now(), back = lastMove + 2510 > n ? lastMove + 2510 - n : 1e9;   // the light drifts home 2.5 s after the pointer stops
+      wakeT = setTimeout(start, Math.max(60, Math.min(back, nextGlint - n + 1500))); }
   }
-  function start() { if (!raf && items.size) raf = requestAnimationFrame(tick); }
+  let wakeT = 0;
+  function start() { if (!raf && items.size) { clearTimeout(wakeT); raf = requestAnimationFrame(tick); } }
   addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; lastMove = performance.now(); start(); }, { passive: true });
 
   root.KRShine = {
