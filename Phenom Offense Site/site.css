@@ -1,0 +1,65 @@
+/* site.css: the network in Mississippi State colours (maroon, grey, white in place of the 49ers red, gold, white),
+   the COMING UP tag and scene, the toast, and the screen layer that opens over the wall. */
+:root{--team:#702e3e;--team2:#c2c5c8;--stamp:#702e3e}
+.em{background:radial-gradient(circle at 35% 30%,#a2475c,var(--team) 60%,#3d1420);box-shadow:0 0 0 2px #c2c5c8,0 0 12px 2px rgba(194,197,200,.3)}
+.set .em{box-shadow:0 0 0 3px #c2c5c8,0 0 0 5px #1a1407,0 7px 12px rgba(0,0,0,.55),inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.22)}
+.em.c-gold{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.5),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 120%,rgba(0,0,0,.3),rgba(0,0,0,0) 60%),#c2c5c8;
+  box-shadow:0 0 0 3px #702e3e,0 0 0 5px #1a1407,0 7px 12px rgba(0,0,0,.55),inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.3)}
+.em .e-cell,.em .e-mic{fill:#c2c5c8!important}
+.em.c-gold .e-cell{fill:#702e3e!important}
+.set.is-current .nb-in{box-shadow:0 8px 16px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.12),0 0 22px 3px rgba(194,197,200,.35)}
+.s-story{background:radial-gradient(ellipse 80% 90% at 40% 40%,#8c3a4e,#3d1420)}
+.s-story .word{color:#c2c5c8}
+/* COMING UP: the tag on the set (the ON NOW stamp in grey), and the scene: the logo, the area name, the words */
+.onnow.soon{--stamp:#5c6066;transform:rotate(-4deg);right:auto;left:-14px}
+.s-soon{background:radial-gradient(ellipse 80% 90% at 50% 40%,#4a1d29,#1a0a10)}
+.s-soon.s-sb{background:radial-gradient(ellipse 80% 90% at 50% 40%,#2d3036,#121316)}
+.s-soon .lg{position:absolute;left:50%;top:160px;width:460px;height:340px;object-fit:contain;transform:translateX(-50%);opacity:.9}
+.s-soon .h{left:0;right:0;top:560px;text-align:center;color:#F1E8D4;font-size:150px}
+.s-soon .cu{position:absolute;left:0;right:0;top:770px;text-align:center;font:800 90px/1 "Barlow Condensed";letter-spacing:.14em;color:#c2c5c8}
+#toast{position:absolute;left:50%;bottom:70px;transform:translate(-50%,20px);opacity:0;z-index:30;pointer-events:none;background:var(--paper);color:var(--ink);
+  font:800 34px/1 "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;padding:16px 26px 13px;box-shadow:0 10px 24px rgba(0,0,0,.5);transition:opacity .2s ease-out,transform .2s ease-out}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* the screen layer: two frames take turns (one on screen, one loading out of sight), full window */
+.scr{position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:50;background:#0b0907;opacity:0;pointer-events:none;transform-origin:0 0}
+.scr.on{opacity:1;pointer-events:auto}
+/* the picked TV tunes in while its screen loads: scan lines roll and the glass breathes */
+.set.tuning .glass::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 2px,rgba(0,0,0,0) 2px 5px);animation:tune .45s linear infinite}
+.set.tuning .glass{animation:tuneGlow .9s ease-in-out infinite alternate}
+@keyframes tune{from{background-position:0 0}to{background-position:0 20px}}
+@keyframes tuneGlow{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+
+/* ---------- the phone wall (2026-12-08, lib/ui/phone.js): a scrolling column of the same TVs under the sign ---------- */
+.phone body{display:block}
+.phone #stage{position:fixed;left:50%;top:50%;margin:-540px 0 0 -960px}
+.phone #view,.phone #lgfx{display:none}
+/* the phone top bar (his round 2 pick, 2026-12-08): the corner bar goes, the taped SCHEME ROOM back sits top left, DATABASE
+   and full screen top right; the screens open the phone app (phone/) over it */
+.phone .krc{display:none!important}
+#ptb{position:fixed;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(180deg,#140f1ce6 60%,#140f1c00)}
+#ptb span{flex:1}
+#ptb a,#ptb button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ptb .pt-bk{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 13px 0 10px;border-radius:3px;background:#FBF6EA;color:#241d17;
+  font:800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;box-shadow:0 3px 0 #cdbf9f,3px 7px 12px rgb(0 0 0/.45);transform:rotate(-1.2deg)}
+#ptb .pt-bk::before{content:"";position:absolute;left:-7px;top:-6px;width:34px;height:13px;background:#d8c49a;opacity:.92;transform:rotate(-28deg)}
+#ptb .pt-bk svg{width:15px;height:15px;stroke:currentColor;stroke-width:3;fill:none}
+#ptb .pt-db{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:74px;height:50px;border-radius:3px;background:#FBF6EA;color:#241d17;
+  font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;box-shadow:0 3px 0 #cdbf9f,3px 7px 12px rgb(0 0 0/.45)}
+#ptb .pt-fs{display:grid;place-items:center;width:44px;height:44px;border-radius:6px;background:#FBF6EA;box-shadow:0 3px 0 #cdbf9f,3px 7px 12px rgb(0 0 0/.45)}
+#ptb i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2d4f8c,#13254A)}
+#ptb .pt-fs i{width:30px;height:30px}
+#ptb i svg{width:13px;height:13px;stroke:#f1e7cf;stroke-width:2.4;fill:none}
+#ptb .pt-fs svg{width:16px;height:16px}
+#ptb a:focus-visible,#ptb button:focus-visible{outline:3px solid #FCCF00;outline-offset:3px}
+#pwall{position:fixed;inset:0;z-index:5;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:calc(70px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+#pwall .pw-sign{position:relative;margin:0 -14px 6px}
+.phone #pwall .sign{position:static;display:block;width:100%;height:auto;aspect-ratio:1200/300}
+#pwall .pw-list{display:flex;flex-direction:column;align-items:center;gap:22px}
+#pwall .pw-tv{position:relative;width:calc(var(--pk,.75) * 460px);height:calc(var(--pk,.75) * 318px)}
+#pwall .pw-tv .set{position:absolute;left:0!important;top:0!important;transform:scale(var(--pk,.75))!important;transform-origin:0 0;transform-style:flat}
+#pwall .set .lift{transform:none!important;transform-style:flat}
+#pwall .set .sd{display:none}
+#pwall .pw-tv.soon{opacity:.82}
+.phone #toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));font-size:24px}

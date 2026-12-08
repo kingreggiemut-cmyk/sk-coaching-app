@@ -168,3 +168,9 @@
   for = "/database/madden/logos/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# THE SCHEME ROOM (2026-12-08): the room and the Phenom site link to ../scheme-database/ as on localhost; live, the database is /database/
+[[redirects]]
+  from = "/scheme-database/*"
+  to = "/database/:splat"
+  status = 301

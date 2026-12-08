@@ -1,0 +1,258 @@
+/* drives.css: Drives round 2, A Up the field on the real field (Play Breakdown Test ?drive) with the calls as stickers. The frame is the Attack It film room's (sk-attack-r2 C). Stage 1920 x 1080,
+   type floor 28 px, the face cam box (x 1590 to 1920, y 0 to 210) stays empty on the rack and in the builder. */
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0907;color:#e9dfcd}
+#wrap{position:absolute;left:0;top:0;right:0;bottom:118px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:50% 50%;overflow:hidden;background:#1b130e;--kr-help-delay:1s;
+  --cream:radial-gradient(130% 90% at 18% 10%,#fffaf0,#f3ecdd 60%,#ebe1cb);--sp:#FCCF00;--cl:#4fbf72;--fb:#00CEFF}
+#ground{position:absolute;inset:0;overflow:hidden}
+#stage.loading #ui{visibility:hidden}
+.loadmsg{position:absolute;left:50%;top:50%;translate:-50% -50%;font:700 28px/1 "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:rgb(247 242 230/.7)}
+#stage:not(.loading) .loadmsg{display:none}
+#ui{position:absolute;inset:0}
+.static *{animation:none!important;transition:none!important}
+button{font-family:inherit}
+
+/* ---------- the Attack It frame: BACK tab, the title on team tape ---------- */
+#back{all:unset;box-sizing:border-box;position:absolute;left:28px;top:30px;display:flex;align-items:center;gap:6px;padding:16px 20px 14px 12px;cursor:pointer;rotate:-1.5deg;z-index:6;
+  color:#2A2622;font:800 30px/1 "Barlow Condensed";letter-spacing:.1em;background:var(--cream),var(--fibre,none);background-size:auto,200px;background-blend-mode:multiply;
+  box-shadow:.6px 1.4px 0 #cdbf9f,3px 6px 8px rgb(14 10 6/.45);transition:transform .16s cubic-bezier(.3,1.5,.5,1)}
+#back .tape{position:absolute;left:-14px;top:-8px;width:62px;height:24px;rotate:-24deg;background:var(--kraft-tex,none),var(--kr-kraft,#c9a77a);opacity:.95;box-shadow:1px 2px 2px rgb(30 20 10/.25)}
+#back svg{width:28px;height:28px;fill:none;stroke:var(--team);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#back:hover{transform:translateX(-4px) rotate(-.5deg)}
+#back:focus-visible,#ui button:focus-visible,#bx button:focus-visible{outline:4px solid #FCCF00;outline-offset:4px}
+#title{position:absolute;left:196px;top:20px;pointer-events:none;z-index:5}
+#title i{font-style:normal}
+#title .tc-card{position:relative;margin:58px 0 0;display:flex;align-items:flex-end;gap:36px;width:940px;box-sizing:border-box;padding:56px 30px 16px 30px;border-radius:6px;rotate:-.3deg;
+  background:var(--cream),var(--fibre,none);background-size:auto,200px;background-blend-mode:multiply;box-shadow:.6px 1.4px 0 #cdbf9f,4px 10px 16px rgb(0 0 0/.45)}
+#title .tc-q{margin:0;font:600 32px/1 Barlow;color:#2c241d;white-space:nowrap}
+#title .tc-k{margin-left:auto;font:800 28px/1 "Barlow Condensed";letter-spacing:.1em;color:var(--team);white-space:nowrap}
+#title .tc-k i{margin:0 9px;opacity:.5}
+#title .tape-h{position:absolute;left:-18px;top:0}
+.tape-h{display:inline-block;position:relative;height:96px;rotate:-1.6deg;filter:drop-shadow(1px 3px 3px rgb(30 18 6/.4));--tc:var(--team)}
+.tape-h .t-fib,.tape-h .t-tape{position:absolute;inset:0;font-style:normal}
+.tape-h .t-fib{background:color-mix(in srgb,var(--tc),#f6eedb 45%)}
+.tape-h .t-tape{background:var(--kraft-tex,none),linear-gradient(180deg,color-mix(in srgb,var(--tc),#fff 12%),var(--tc));background-blend-mode:soft-light,normal}
+.tape-h .tw{position:relative;display:inline-block;padding:0 34px;font:400 76px/96px Anton;letter-spacing:.01em;color:#FBF6EA;white-space:nowrap;text-shadow:0 1px 0 rgb(0 0 0/.25)}
+#newd{position:absolute;left:1190px;top:104px;z-index:6}
+#stage .gmb .chip,#stage .gmb .row>.rule{display:none!important}
+.gmb .ink .row{padding-left:calc(var(--px0) - var(--ii))}
+
+/* shared paper bits */
+.ghost{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:100%;padding:16px 18px;border:3px dashed currentColor;border-radius:6px;cursor:pointer;color:rgb(251 246 234/.8);transition:background .15s,color .15s}
+.ghost b{font:800 30px/1 "Barlow Condensed";letter-spacing:.08em}
+.ghost span{font:500 28px/1.2 Barlow}
+.ghost:hover{background:rgb(251 246 234/.1);color:#FBF6EA}
+.x{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font:700 32px/1 Barlow;color:#8a7d6a;flex:none}
+.x:hover{background:rgb(0 0 0/.08);color:#a0342e}
+ol{list-style:none;margin:0;padding:0}
+.scard ol li,#side .sum li{display:flex;gap:10px;align-items:baseline;margin-top:6px}
+li>b{font:400 30px/1 Anton;color:var(--team);min-width:22px}
+li>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+li em{font:700 28px/1.12 "Barlow Condensed";font-style:normal;text-transform:uppercase;color:#2a2622}
+li .br{font:700 28px/1.1 "Barlow Condensed";font-style:normal;letter-spacing:.02em}
+li .br.l{color:#2c8a47}
+li .br.r{color:#1b7fa6}
+li.more,li.empty{font:600 28px/1.2 Barlow;color:#7a6c58}
+.tl{margin:8px 0 0;font:800 28px/1 "Barlow Condensed";letter-spacing:.06em;color:#7a6c58}
+
+/* ================= A: the rack on the team table ================= */
+.v-a .rack{position:absolute;left:24px;right:24px;top:248px;bottom:22px;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
+.v-a .pk{flex:0 0 298px;width:298px;min-width:0;display:flex;flex-direction:column;min-height:0}
+.v-a .band{margin:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px;background:var(--pc);color:#FBF6EA;font:400 34px/1 Anton;letter-spacing:.02em;
+  box-shadow:inset 0 0 0 3px rgb(255 255 255/.12),0 6px 10px rgb(0 0 0/.35);mask:radial-gradient(circle at 50% 50%,#000 98%,transparent 100%)}
+.v-a .band em{font-style:normal;color:rgb(251 246 234/.7)}
+.v-a .pk.mk .band{background:transparent;border:3px dashed rgb(251 246 234/.5);color:rgb(251 246 234/.8)}
+.v-a .pin{flex:1;display:flex;flex-direction:column;gap:14px;padding:14px 10px;background:rgb(18 12 9/.55);overflow-y:auto;scrollbar-width:none;border-radius:0 0 6px 6px}
+.v-a .scard{position:relative;padding:14px 16px 16px;border-radius:5px;cursor:pointer;background:var(--cream),var(--fibre,none);background-size:auto,200px;background-blend-mode:multiply;
+  box-shadow:.6px 1.4px 0 #cdbf9f,3px 8px 12px rgb(0 0 0/.45);transition:transform .16s}
+.v-a .scard:hover{transform:translateY(-4px)}
+.v-a .scard header{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.v-a .scard h4{margin:0;font:400 34px/1.05 Anton;color:var(--team);flex:1;min-width:0}
+/* fold: + opens a script, − shuts it; the band's button does the whole pocket */
+.fold{all:unset;cursor:pointer;flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:6px;font:400 34px/1 Anton;color:#FBF6EA;background:var(--team);
+  box-shadow:0 2px 0 rgb(0 0 0/.3);transition:transform .12s}
+.fold:hover{transform:translateY(-2px)}
+.band .fold{width:38px;height:38px;margin-left:10px;background:rgb(0 0 0/.25);font-size:32px}
+.band em{margin-left:auto}
+.v-a .scard:not(.open){padding-bottom:12px}
+.embed #bar{display:none}
+.v-a .mini{display:block;width:100%;height:auto;margin-top:10px;border-radius:3px}
+/* the rack's call stickers: the field's stickers in small, white die cut border, team red, counters green, fallbacks blue */
+.chips{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.chip{display:flex;align-items:center;gap:10px;padding:7px 12px 5px 7px;border:4px solid #fff;border-radius:12px;background:var(--team);color:#FBF6EA;
+  box-shadow:0 1px 0 #d8d0c0,1px 4px 6px rgb(40 18 0/.3)}
+.chip b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#FBF6EA;color:var(--team);font:400 24px/1 Anton}
+.chip em{color:#FBF6EA;font:400 28px/1.02 Anton;font-style:normal;text-transform:uppercase;letter-spacing:.01em}
+.chip.l{margin-left:28px;background:#2c8a47}
+.chip.r{margin-left:28px;background:#1b7fa6}
+.chip.l b{color:#2c8a47}
+.chip.r b{color:#1b7fa6}
+
+/* ================= the builder, full screen over the rack ================= */
+#bx{position:absolute;inset:0;z-index:50}
+#bx[hidden]{opacity:0;pointer-events:none;z-index:-1}
+#bx[hidden] *{pointer-events:none!important}
+
+#bhead{position:absolute;left:40px;top:18px}
+#bhead .eye{display:block;font:800 28px/1 "Barlow Condensed";letter-spacing:.16em;color:#FCCF00;margin:0 0 10px 6px}
+
+#bhead .eye i{font-style:normal;opacity:.6;margin:0 6px}
+#bhead .tname{display:block;height:96px}
+#bhead .tname input{all:unset;box-sizing:border-box;position:relative;height:96px;padding:0 32px;font:400 64px/96px Anton;color:#FBF6EA;text-transform:uppercase;cursor:text}
+#bhead .tname input::placeholder{color:rgb(251 246 234/.6)}
+#bacts{position:absolute;left:1120px;top:62px;display:flex;align-items:center;gap:22px}
+#bclose{all:unset;cursor:pointer;padding:16px 22px 14px;font:800 30px/1 "Barlow Condensed";letter-spacing:.1em;color:#2A2622;rotate:1deg;background:var(--cream),var(--fibre,none);background-size:auto,200px;background-blend-mode:multiply;
+  box-shadow:.6px 1.4px 0 #cdbf9f,3px 6px 8px rgb(14 10 6/.45);transition:transform .16s}
+#bclose:hover{transform:translateY(-3px) rotate(0)}
+
+.slot{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 13px 6px;font:800 28px/1 "Barlow Condensed";letter-spacing:.06em;white-space:nowrap;
+  color:#2a2622;background:#f3ecdd;border:2px solid #cdbf9f;border-radius:3px;box-shadow:0 2px 0 rgb(0 0 0/.25);transition:transform .12s}
+.slot:hover{transform:translateY(-2px)}
+
+.slot.on{background:var(--pc);border-color:var(--pc);color:#FBF6EA}
+
+.art{display:block;overflow:hidden;background:#1d2329;border-radius:3px}
+.art svg{display:block;width:100%;height:100%}
+
+/* the script panel (all three): cream paper taped down */
+#side{position:absolute;left:1512px;top:172px;height:662px;width:384px;box-sizing:border-box;padding:24px 22px 18px;display:flex;flex-direction:column;rotate:.4deg;
+  background:var(--cream),var(--fibre,none);background-size:auto,200px;background-blend-mode:multiply;box-shadow:.8px 2px 0 #cdbf9f,6px 14px 22px rgb(0 0 0/.45);color:#2a2622}
+#side .tape{position:absolute;left:150px;top:-14px;width:96px;height:28px;rotate:-3deg;background:var(--kraft-tex,none),var(--kr-kraft,#c9a77a);opacity:.95}
+#side h3{margin:0;font:400 46px/1 Anton;color:var(--team)}
+#side .slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-bottom:14px;border-bottom:2px solid #d8ccb0}
+#side .k{margin:12px 0 0;font:800 28px/1 "Barlow Condensed";letter-spacing:.12em;color:#a0342e}
+#side .sum{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cdbf9f transparent;min-height:0;padding-bottom:8px}
+#side .sum.down{-webkit-mask:linear-gradient(#000 calc(100% - 46px),transparent);mask:linear-gradient(#000 calc(100% - 46px),transparent)}
+#side .sum.up{-webkit-mask:linear-gradient(transparent,#000 40px);mask:linear-gradient(transparent,#000 40px)}
+#side .sum.up.down{-webkit-mask:linear-gradient(transparent,#000 40px,#000 calc(100% - 46px),transparent);mask:linear-gradient(transparent,#000 40px,#000 calc(100% - 46px),transparent)}
+#side .key{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px;border-top:2px solid #d8ccb0;font:800 28px/1 "Barlow Condensed";letter-spacing:.06em}
+#side .key i{display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-1px}
+#side .key .sp{background:var(--sp)}
+#side .key .cl{background:var(--cl)}
+#side .key .fr{background:var(--fb)}
+.cats{display:flex;gap:5px}
+
+/* help and the hint slip */
+#help{position:absolute;width:540px;padding:18px 22px;background:#241d17;color:#FBF6EA;font:500 28px/1.3 Barlow;box-shadow:0 10px 24px rgb(0 0 0/.55);z-index:80;pointer-events:none!important}
+#help b{display:block;font:800 28px/1 "Barlow Condensed";letter-spacing:.1em;color:#FCCF00;margin-bottom:8px}
+#hint{position:absolute;left:50%;bottom:30px;translate:-50% 140%;padding:14px 26px 12px;border-radius:4px;background:#241d17;color:#FBF6EA;max-width:1300px;
+  font:700 30px/1.2 "Barlow Condensed";letter-spacing:.04em;box-shadow:0 10px 24px rgb(0 0 0/.55);transition:translate .3s cubic-bezier(.3,1.3,.5,1);pointer-events:none!important;z-index:90}
+#hint.on{translate:-50% 0}
+#hint:empty{display:none}
+
+/* the board bar */
+#bar{position:absolute;left:0;right:0;bottom:0;height:118px;background:#15110e;border-top:1px solid #2b241d;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px 16px;font:600 14px Barlow;box-sizing:border-box}
+#bar .kick{font:800 15px "Barlow Condensed";letter-spacing:.1em;color:#c9a77a}
+#bar .grp{display:flex;gap:4px;align-items:center}
+#bar .grp b{font:700 13px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;color:#8c7d6b;margin-right:4px}
+#bar button{background:#2a221b;color:#e9dfcd;border:1px solid #3d3228;border-radius:4px;padding:6px 10px;font:600 14px Barlow;cursor:pointer;white-space:nowrap}
+#bar button:hover{background:#3a2f25}
+#bar button.on{background:#c9a77a;color:#241d17;border-color:#c9a77a}
+#bar .keys{font:500 13px Barlow;color:#9c8e7c}
+#built{flex-basis:100%;font:500 13px Barlow;color:#9c8e7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#built b{color:#c9a77a}
+
+/* ================= the builder on the real field (round 2) ================= */
+#fld{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;background:#2a1d14}
+#bx .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(10 7 5/.72),rgb(10 7 5/0) 240px),linear-gradient(0deg,rgb(10 7 5/.55),rgb(10 7 5/0) 300px)}
+.fieldmsg{position:absolute;left:760px;top:500px;translate:-50% -50%;padding:16px 26px 13px;border-radius:4px;background:#241d17;color:#FBF6EA;font:800 30px/1 "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.field-on .fieldmsg{display:none}
+#wstage{position:absolute;inset:0;cursor:grab;touch-action:none}
+#wstage:active{cursor:grabbing}
+#wstage .strands{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
+.ts{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.ts.s-m{stroke:var(--sp)}
+.ts.s-l{stroke:var(--cl)}
+.ts.s-r{stroke:var(--fb)}
+.ts.stub{opacity:.55}
+#wstage .turf,#wstage .scr{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+/* a call: the sticker element mapped onto its spot on the turf (matrix3d from the field's camera) */
+.tn{position:absolute;left:0;top:0;transform-origin:0 0;cursor:pointer;pointer-events:auto}
+.tn::after{content:"";position:absolute;inset:-12px;border:7px solid #FCCF00;border-radius:34px;opacity:0;transition:opacity .15s;pointer-events:none}
+.tn:hover::after,.tn.menu-open::after{opacity:1}
+.sp{display:flex;flex-direction:column;width:100%;height:100%;background:#fbf8f0}
+.sp{background:var(--sc)}
+.sp b{flex:1;min-height:0;display:flex;align-items:center;overflow:hidden;padding:10px 12px 4px 64px;color:#FBF6EA;overflow-wrap:normal;
+  font:400 60px/.98 Anton;text-transform:uppercase;letter-spacing:.01em;box-sizing:border-box}
+.sp .fm{flex:none;padding:9px 16px 7px;background:rgb(0 0 0/.28);color:rgb(251 246 234/.92);font:800 40px/1 "Barlow Condensed";letter-spacing:.06em;
+  white-space:nowrap;overflow:hidden}
+.nbp{display:grid;place-items:center;width:100%;height:100%;background:var(--sc);color:#FBF6EA;font:400 46px/1 Anton}
+.lbp{display:grid;place-items:center;width:100%;height:100%;background:var(--sc);color:#FBF6EA;font:800 34px/1 "Barlow Condensed";letter-spacing:.1em}
+.dust{position:absolute;left:50%;top:50%;width:360px;height:204px;border:7px solid rgb(255 255 255/.75);border-radius:30px;pointer-events:none}
+/* an open spot: a dashed outline on the turf where the next sticker can go */
+.spot{all:unset;position:absolute;left:0;top:0;transform-origin:0 0;box-sizing:border-box;display:grid;place-items:center;cursor:pointer;pointer-events:auto;
+  border:7px dashed rgb(251 246 234/.6);border-radius:28px;background:rgb(10 7 5/.5);transition:background .15s,border-color .15s}
+.spot span{font:800 60px/1 "Barlow Condensed";letter-spacing:.08em;color:rgb(251 246 234/.85);text-shadow:0 2px 3px rgb(0 0 0/.5)}
+.spot:hover{background:rgb(10 7 5/.62);border-color:#FBF6EA}
+.spot.s-l{border-color:color-mix(in srgb,var(--cl),transparent 25%)}
+.spot.s-r{border-color:color-mix(in srgb,var(--fb),transparent 25%)}
+.spot.armed,.spot.hot{border-style:solid;border-color:#FCCF00;background:rgb(252 207 0/.22);animation:dr-spot 1.1s ease-in-out infinite}
+.spot.armed span,.spot.hot span{color:#FCCF00}
+@keyframes dr-spot{50%{background:rgb(252 207 0/.38)}}
+.tacts{position:absolute;translate:-50% 0;display:flex;gap:6px;z-index:6;pointer-events:auto}
+.tact{all:unset;cursor:pointer;padding:9px 12px 7px;font:800 28px/1 "Barlow Condensed";letter-spacing:.05em;white-space:nowrap;color:#241d17;background:#f3ecdd;border-radius:3px;box-shadow:0 3px 6px rgb(0 0 0/.4)}
+.tact.pos{background:var(--cl)}
+.tact.neg{background:var(--fb)}
+.tact.rm{background:#e0b3ad}
+.tact:hover{transform:translateY(-2px)}
+/* FIT and the caption, under the field */
+#ctl{position:absolute;left:40px;top:176px;display:flex;gap:10px;align-items:center;z-index:4}
+#bfit,.cat{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 13px 6px;font:800 28px/1 "Barlow Condensed";letter-spacing:.06em;white-space:nowrap;
+  color:#2a2622;background:#f3ecdd;border:2px solid #cdbf9f;border-radius:3px;box-shadow:0 2px 0 rgb(0 0 0/.25);transition:transform .12s}
+#bfit:hover,.cat:hover{transform:translateY(-2px)}
+.cat.on{background:#FCCF00;border-color:#d9ae00}
+#ctl .cap{padding:8px 14px 6px;font:700 28px/1 "Barlow Condensed";letter-spacing:.04em;color:#FBF6EA;background:rgb(20 14 10/.78);border-radius:3px}
+#bx.armed #ctl .cap,#bx.dragging #ctl .cap{background:#FCCF00;color:#241d17}
+/* the sticker sheet: a glossy backing sheet, every play die cut on it with a corner lifted, ready to peel */
+#sheet{position:absolute;left:40px;right:28px;top:840px;height:222px;display:flex;gap:14px;padding:10px 14px;box-sizing:border-box;border-radius:6px;z-index:3;
+  background:repeating-linear-gradient(90deg,rgb(120 140 160/.08) 0 1px,transparent 1px 40px),linear-gradient(175deg,#eef2f4,#dfe5e8 60%,#d5dce0);
+  box-shadow:inset 0 0 0 2px rgb(255 255 255/.6),0 10px 24px rgb(0 0 0/.55)}
+#sheet .cats{flex-direction:column;justify-content:center;gap:4px;flex:none}
+#sheet .cat{padding:2px 10px 0;line-height:28px}
+#sheet .list{flex:1;display:flex;gap:6px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.peel{all:unset;position:relative;flex:none;width:256px;height:196px;cursor:grab;touch-action:none}
+.peel::before{content:"";position:absolute;left:8px;top:6px;width:240px;height:172px;border-radius:22px;box-shadow:inset 0 0 0 2px rgb(110 125 140/.35)}
+.peel .st{transition:translate .16s cubic-bezier(.3,1.5,.5,1)}
+.peel:hover .st{translate:0 -6px}
+.ss{display:flex;flex-direction:column;width:100%;height:100%;background:#fbf8f0}
+.ss .art{height:84px;flex:none;border-radius:0}
+.ss b{flex:1;display:flex;align-items:center;padding:2px 10px 0;font:800 28px/1 "Barlow Condensed";text-transform:uppercase;color:#2a2622}
+.st.fly{z-index:70;pointer-events:none;transform:translate(-50%,-50%) rotate(-6deg) scale(1.12);filter:drop-shadow(6px 26px 18px rgb(0 0 0/.5))}
+.flycard{position:absolute;width:360px;height:204px;z-index:70;pointer-events:none;border:11px solid #fff;border-radius:26px;overflow:hidden;box-sizing:border-box;filter:drop-shadow(6px 26px 18px rgb(0 0 0/.45))}
+/* Download PNG: no fibre texture in the capture */
+#stage.snapping{--fibre:none;--kraft-tex:none}
+#stage.snapping *{--fibre:none;--kraft-tex:none}
+/* the gloss (round 2b, his notes: still too even, turn it down by half or more): every sticker its own kind and its
+   own numbers (shine() in drives.js: --ga angle, --gp place, --gw width, --gs strength, --g2 second line, --gk how much
+   and which way it swings with the lamp, --gt/--gdl a slow drift, --go how strong overall, 0.20 to 0.36, was 0.75) */
+@property --gd{syntax:'<number>';inherits:false;initial-value:0}
+@keyframes dr-gd{from{--gd:-.09}to{--gd:.09}}
+#stage .st-gloss{--g:calc((var(--lx,.38) - .5)*var(--gk,1) + var(--gd));--c:calc(40% + var(--gp,0%) + var(--g)*36%);
+  opacity:var(--go,.28)!important;animation:dr-gd var(--gt,9s) ease-in-out var(--gdl,0s) infinite alternate;background:
+  linear-gradient(calc(112deg + var(--ga,0deg) + var(--g)*70deg),rgba(255,255,255,0) calc(var(--c) - 8%*var(--gw,1)),rgba(255,255,255,var(--gs,.55)) var(--c),
+    rgba(255,255,255,.08) calc(var(--c) + 5%*var(--gw,1)),rgba(255,255,255,0) calc(var(--c) + 12%*var(--gw,1)),rgba(255,255,255,var(--g2,.22)) calc(var(--c) + 15%*var(--gw,1)),rgba(255,255,255,0) calc(var(--c) + 19%*var(--gw,1))),
+  radial-gradient(60% 50% at calc((.5 + var(--g))*100%) calc((var(--ly,.3) + var(--gy,0))*80%),rgba(255,255,255,.2),rgba(255,255,255,0) 70%)}
+/* soft: no line at all, one broad bloom where the lamp sits */
+#stage .g-soft .st-gloss{background:radial-gradient(calc(45% + var(--gw,1)*25%) calc(40% + var(--gw,1)*20%) at calc((.5 + var(--g)*1.4)*100%) calc((var(--ly,.3) + var(--gy,0))*100%),rgba(255,255,255,calc(var(--gs,.5) + .15)),rgba(255,255,255,0) 72%)}
+/* edge: the light catches one lifted edge of the vinyl */
+#stage .g-edge .st-gloss{background:
+  linear-gradient(calc(180deg + var(--ga,0deg)*.5),rgba(255,255,255,calc(var(--gs,.5) + .2)) 0,rgba(255,255,255,0) calc(10% + var(--gw,1)*8%)),
+  radial-gradient(40% 30% at calc((.5 + var(--g))*100%) 0,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)}
+/* satin: a wide, even wash with no hard line */
+#stage .g-satin .st-gloss{background:linear-gradient(calc(100deg + var(--ga,0deg) + var(--g)*50deg),rgba(255,255,255,0) calc(var(--c) - 30%),rgba(255,255,255,var(--gs,.5)) var(--c),rgba(255,255,255,0) calc(var(--c) + 30%))}
+/* twin: two hairlines close together, like light on a ridge */
+#stage .g-twin .st-gloss{background:linear-gradient(calc(125deg + var(--ga,0deg) + var(--g)*60deg),rgba(255,255,255,0) calc(var(--c) - 3%),rgba(255,255,255,calc(var(--gs,.5) + .2)) calc(var(--c) - 1.5%),rgba(255,255,255,0) var(--c),
+  rgba(255,255,255,0) calc(var(--c) + 2%),rgba(255,255,255,var(--gs,.5)) calc(var(--c) + 3.2%),rgba(255,255,255,0) calc(var(--c) + 4.5%))}
+@media (prefers-reduced-motion:reduce){#stage .st-gloss{animation:none}}
+#stage.snapping .st-gloss{animation:none}
+/* the sheet's arrows: a page at a time, gone at their own end; the list fades where more stickers wait */
+#sheet .sarr{all:unset;flex:none;align-self:center;display:grid;place-items:center;width:52px;height:120px;cursor:pointer;border-radius:5px;
+  font:400 64px/1 Anton;color:#241d17;background:#f3ecdd;border:2px solid #cdbf9f;box-shadow:0 3px 0 rgb(0 0 0/.25);transition:transform .12s,opacity .2s}
+#sheet .sarr:hover{transform:translateY(-2px);background:#FCCF00;border-color:#d9ae00}
+#sheet.at-start .sarr.prev,#sheet.at-end .sarr.next{opacity:0;pointer-events:none}
+#sheet .list{-webkit-mask:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 70px),transparent);mask:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 70px),transparent)}
+#sheet.at-start .list{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
+#sheet.at-end .list{-webkit-mask:linear-gradient(90deg,transparent 0,#000 40px);mask:linear-gradient(90deg,transparent 0,#000 40px)}
+#sheet.at-start.at-end .list{-webkit-mask:none;mask:none}
+#sheet.at-start .sarr.prev,#sheet.at-end .sarr.next{width:0;border-width:0;margin:0 -7px;overflow:hidden}
+.embed #wrap{bottom:0}

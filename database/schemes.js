@@ -379,7 +379,8 @@ const customSoon=()=>({ key:'custom-soon', soon:true, side:'O', name:'My Madden 
 function groupsHere(sdIn){ const sd=sdIn||(typeof SIDE==='undefined'?'O':SIDE), all=(SCHEMES||[]).filter(s=>(s.side||'O')===sd), out=[], used=new Set();
   for(const se of (typeof SERIES_ALL!=='undefined'?SERIES_ALL:[])){ if(!se||(se.side&&se.side!==sd)) continue; const ks=(se.qbs||[]).map(q=>q.key);
     const mem=all.filter(s=>s.group!=='custom'&&ks.includes(s.key)); mem.forEach(s=>used.add(s.key)); out.push({ key:se.key, title:se.title, ser:se, n:mem.length+(se.qbs||[]).filter(q=>q.soon).length }); }
-  const rest=all.filter(s=>s.group!=='custom'&&!used.has(s.key)); if(rest.length) out.push({ key:'_more', title:out.length?'More installs':'Your installs', ser:null, n:rest.length });
+  const rest=all.filter(s=>s.group!=='custom'&&!used.has(s.key)); if(rest.length){ const tm=[...new Set(rest.map(s=>String(s.name||'').split(' ')[0]))];   /* (2026-12-07, his call) installs that share one team are named for it: the three Alabama defenses read Alabama, not Your installs */
+    out.push({ key:'_more', title:tm.length===1&&tm[0]?tm[0]:out.length?'More installs':'Your installs', ser:null, n:rest.length }); }
   const cu=all.filter(s=>s.group==='custom'); if(cu.length||((typeof SK_GAMEKEY!=='undefined'&&SK_GAMEKEY==='madden27')&&sd==='O')) out.push({ key:'custom', title:'Custom offenses', ser:null, custom:true, n:cu.length||1 });
   return out; }
 const groupNow=()=>{ const G=groupsHere(); return G.find(g=>g.key===GROUP)||G[0]||null; };
@@ -458,11 +459,12 @@ function seriesPop(){
 function seriesClose(){ const el=document.getElementById('ygpop'); if(el) el.remove(); document.body.classList.remove('yg-on'); }
 document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'&&document.getElementById('ygpop')) seriesClose(); });
 function renderPicker(){
+  if(window.SK_ROOM){ SK_ROOM(''); return; }   /* (2026-12-08, his call) College Football: the Schemes section is the Scheme Room */
   const main=$('#main'); document.body.classList.add('sk-pick');
   const DECK=deckOf();
   const word=(typeof SIDE!=='undefined'&&SIDE==='D')?'defensive installs':'offensive installs';
   { const gN=groupNow(), many=groupsHere().length>1, live=DECK.filter(s=>!s.soon).length;   /* the title names the group (2026-11-09) */
-    setTitle(many&&gN?gN.title:'YOUR SCHEMES', live?(live+' '+(live===1?word.replace(/s$/,''):word)+' · pick one'):'coming with the next video'); }
+    setTitle(gN&&(many||!/installs$/i.test(gN.title))?gN.title:'YOUR SCHEMES', live?(live+' '+(live===1?word.replace(/s$/,''):word)+' · pick one'):'coming with the next video'); }
   if(!DECK.length){
     main.innerHTML=`<div class="sk-empty">No ${esc(word)} yet. Flip the side of the ball up top to see the others.</div>`;
     $('#foot').textContent=''; return;

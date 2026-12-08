@@ -391,7 +391,7 @@ function liveBoot() { liveFit(); leadBoot(); if (!window.skLive) return; const s
   const c = curPlay(); if (!c) return; const p = c.p, i = liveAt(p); if (liveId(p) !== h.dataset.live) return;
   if (skLive.adopt(h)) { if (skLive.at() !== i) skLive.go(i); return; }
   const rl = liveRules(p) ? RL(p) : null, rid = p.id + ':rules';
-  if (!rl && window.skOffFilm && skOffFilm.has(SC.key, p.id)) { const op = fieldPlays(new Set([p.id]))[p.id]; if (!op) return;   /* an offense on the film board (offense-film.js) */
+  if (!rl && window.skOffFilm && skOffFilm.has(SC.key, p.id)) { const op = runOnRoutes(fieldPlays(new Set([p.id]))[p.id]); if (!op) return;   /* an offense on the film board (offense-film.js) */
     skLive.mount(h, { scheme: SC.key, id: p.id, offense: true, play: op, blocking: BLK, reads: p.reads || [], adj: p.adjustments || [], start: i, still: LPSTILL, left: document.body.classList.contains('mob') ? 0 : .32, team: SC.film || { body: SC.c2 || '#111', trim: SC.c1 || '#fff' } }); return; }
   const fp = rl ? fieldPlays(new Set([rid]), [{ id: rid, slug: rl.slug, libFamily: rl.libFamily, libSet: rl.libSet, name: rl.title, reads: [] }])[rid] : fieldPlays(new Set([p.id]))[p.id]; if (!fp || !fp.def) return;
   const cfg = rl ? { scheme: SC.key, id: rid, name: rl.title, men: fp.men, forms: FORMS || {}, reads: rl.groups[0].items, adj: rl.groups.slice(1).flatMap((g) => g.items).map((x) => x.text), adjLabels: rl.groups.slice(1).flatMap((g) => g.items).map((x) => x.label), labels: { call: ['The rules', rl.title], key: rl.groups[0].chip || rl.groups[0].head, adj: rl.groups[1] ? (rl.groups[1].chip || rl.groups[1].head) : '' }, noRun: true, start: i, still: LPSTILL, left: document.body.classList.contains('mob') ? 0 : .2, theme: SHELLED() ? 'film' : null, team: { body: SC.c2 || '#111', trim: SC.c1 || '#fff' } }
@@ -441,7 +441,7 @@ function attackStage() { const lay = L(), top = lay.frame.y, bh = lay.foot.y + l
 function attackGo(id) { const h = '#attack/' + id; if (location.hash !== h) location.hash = h; }
 function attackFlip(d) { const l = SC.attack.threats, n = l.findIndex((x) => x.id === PLAYID); if (n < 0) { location.hash = '#attack/' + l[0].id; return; } attackGo(l[((n + d) % l.length + l.length) % l.length].id); }
 function attackBoot() { if (!window.skAttack) return; const h = $('.stagewrap .stage .sbhost[data-attack]'); if (!h) { if (SEC !== 'attack') skAttack.unmount(); return; } if (skAttack.adopt(h)) return;
-  const A = SC.attack, ids = new Set(A.threats.flatMap((t) => t.answers.map((a) => a.call))), plays = fieldPlays(ids), calls = {}; SC.plays.forEach((p) => { if (ids.has(p.id)) calls[p.id] = p; });
+  const A = SC.attack, ids = new Set(A.threats.flatMap((t) => t.answers.map((a) => a.call))), plays = fieldPlays(ids), calls = {}; Object.values(plays).forEach(runOnRoutes); SC.plays.forEach((p) => { if (ids.has(p.id)) calls[p.id] = p; });
   const cfg = { scheme: SC.key, attack: A, plays, calls, blocking: BLK, team: SC.film || { body: SC.c2, trim: SC.c1 }, mark: SC.c1, nav: attackGo };
   if (h.dataset.attack === 'wall') { skAttack.wall(h, cfg); return; }
   const Q = new URLSearchParams(location.search); skAttack.mount(h, Object.assign(cfg, { th: h.dataset.attack, still: Q.get('ats') != null ? +Q.get('ats') : null, ans: Q.get('ata') != null ? +Q.get('ata') : null })); }
@@ -555,6 +555,18 @@ function introPages() {
 }
 /* the field intro's screen: the head, then one host on all twelve columns that intro-field.js fills (four columns of principles,
    eight of field and caption). The plays go over resolved to field yards with every setup on, the way the showpiece drew them. */
+/* ROUTES GO DOWN THE FIELD (his rule 2026-12-06, memory routes-go-deep: "the routes should really never be coming up
+   short"). On the film board a route whose last leg runs up the field, past the line, keeps running to 30 yards (the
+   board's own line, YCAP in offense-film.js): posts, seams, fades, verticals off an option. Fakes, swings, slants, outs
+   and crossers are left as they are. Only for plays run on the field: the formations board's heat and depth tallies
+   still read the card's own routes. */
+function runOnRoutes(play) {
+  if (!play || play.def) return play;
+  const on = (pts) => { if (!pts || pts.length < 2) return pts; const a = pts[pts.length - 2], b = pts[pts.length - 1], dx = b[0] - a[0], dy = b[1] - a[1];
+    if (dy <= 0 || b[1] < 3 || b[1] >= 29.5 || Math.abs(dx) > dy) return pts; const u = (30 - b[1]) / dy; return pts.concat([[Math.round((b[0] + dx * u) * 10) / 10, 30]]); };
+  (play.men || []).forEach((m) => { if (m.role === 'ol') return; if (m.r) m.r = on(m.r); if (m.alts) m.alts = m.alts.map(on); });
+  return play;
+}
 function fieldPlays(ids, extra) {
   const r1 = (n) => Math.round(n * 10) / 10, out = {};
   for (const p of SC.plays.concat(extra || [])) { if (!ids.has(p.id) || !p.slug || !GEO[p.slug]) continue;

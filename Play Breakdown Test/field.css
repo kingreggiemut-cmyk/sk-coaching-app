@@ -1,0 +1,27 @@
+/* The play screen field, round 2. Stage 1920 x 1080, scaled to the window. Board chrome (#bar) sits under it. */
+html,body{margin:0;height:100%;background:#0d0b0a;color:#f3ecdd;font-family:Barlow,sans-serif;overflow:hidden}
+#wrap{position:absolute;left:0;top:0;right:0;bottom:118px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:50% 50%;overflow:hidden;background:#3a342c;--kr-help-delay:1s}
+#stage.loading>*{visibility:hidden}
+#scene,#fx{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+#fx{pointer-events:none}
+#ui{position:absolute;inset:0;pointer-events:none}
+#ui>*{pointer-events:auto}
+.slot{position:absolute}
+
+/* board chrome */
+#bar{position:absolute;left:0;right:0;bottom:0;height:118px;background:#15110e;border-top:1px solid #2b241d;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px 16px;box-sizing:border-box;font:600 14px Barlow}
+#bar .kick{font:800 15px "Barlow Condensed";letter-spacing:.1em;color:#c9a77a}
+#bar .grp{display:flex;gap:4px;align-items:center}
+#bar .grp b{font:700 13px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;color:#8c7d6b;margin-right:4px}
+#bar button{background:#2a221b;color:#e9dfcd;border:1px solid #3d3228;border-radius:4px;padding:6px 10px;font:600 14px Barlow;cursor:pointer}
+#bar button.on{background:#c9a77a;color:#241d17;border-color:#c9a77a}
+#bar .scrub{display:flex;gap:6px;align-items:center;flex:1;min-width:300px}
+#bar input[type=range]{flex:1}
+#bar output{font:700 14px "Barlow Condensed";width:56px;color:#c9a77a}
+#built{flex-basis:100%;font:500 13px Barlow;color:#9c8e7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#built b{color:#c9a77a}
+
+/* ?bare: the field alone, for Attack It */
+.bare #bar,.bare #railhost,.bare #pop,.bare .slot.h,.bare #count{display:none!important}
+.bare body,.bare{background:transparent}

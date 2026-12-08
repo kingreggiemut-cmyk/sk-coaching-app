@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phenom Offense: The Board</title>
+<meta name="claude:search" content="A design board with three working versions of a football game plan pinboard: tags like Vs Man and Money Downs sit around the team logo, plays are pinned under each tag and joined by string. Drag a play from the tray onto a tag to pin it, pan and zoom the wall, and switch between a cork board with polaroids and red string, a desk with stock sheets and twine, and a painted team wall with stickers and tape lines.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Board round 1 (Scheme Kings, the Phenom Offense Site): the member's own pinboard, the old board's job (scheme.js
+     boardStage / boardWire: tags round the scheme, plays pinned under a tag, the string between them, the tray, pan and
+     zoom) rebuilt three ways from the Vault:
+     A The Scout Wall  cork (lib/cork.js), polaroids (lib/polaroid.js), kraft tape tags, the red string, die cut sticker hub
+     B The Desk        the desk ground (sk-hp-r1 A), stock sheets with kraft tape, rubber stamped index card tags, twine
+     C The Team Wall   the painted team wall (sk-hp-r1 B), die cut vinyl tag stickers (lib/sticker.js), cards taped up,
+                       tape lines between them
+     Seeded with his Attack It answers (Phenom game plan): the board opens mid use. ?empty=1 shows the empty wall. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board.css">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="vendor/plays.js"></script>
+<script src="vendor/cork.js"></script>
+<script src="vendor/grounds-b.js"></script>
+<script src="vendor/sky.js"></script>
+<script src="vendor/polaroid.js"></script>
+<script src="vendor/sticker.js"></script>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div id="ground"><canvas id="sky"></canvas><canvas id="stars"></canvas></div>
+  <button id="back" type="button" data-help="Back to the Mississippi State TV wall."><i class="tape"></i>&lsaquo; BACK</button>
+  <div id="title"><span class="tp">THE BOARD</span></div>
+  <div id="sub"><b>Name the problem. Pin the answer.</b><i id="count"></i></div>
+  <button id="newtag" type="button" data-help="Add your own tag: a problem you keep seeing.">+ NEW TAG</button>
+  <div id="wall"><canvas id="corkbd"></canvas><div id="cv"><div id="surface"></div><svg id="web" aria-hidden="true"></svg><div id="items"></div></div><canvas id="frame" aria-hidden="true"></canvas>
+    <form id="tagform" hidden><label for="tagname">NEW TAG</label><input id="tagname" maxlength="22" placeholder="Red zone" autocomplete="off"><button type="submit">ADD</button><button type="button" id="tagx" aria-label="Cancel">&times;</button></form>
+  </div>
+  <div id="hud"><button type="button" data-z="in" aria-label="Zoom in" data-help="Zoom in.">+</button><button type="button" data-z="out" aria-label="Zoom out" data-help="Zoom out.">&minus;</button><button type="button" data-z="fit" aria-label="Fit the board" data-help="Fit the whole board.">&#8962;</button></div>
+  <div id="tray"><i class="tape"></i><div class="th"><b>YOUR PLAYS</b><em id="trayn"></em></div><div class="ts">Drag one onto a tag. Or tap a tag, then a play.</div><div id="list"></div></div>
+</div></div>
+<div id="help" hidden></div>
+<div id="bar">
+  <div class="opts">
+    <button type="button" data-v="a"><b>A</b> The Scout Wall</button>
+    <button type="button" data-v="b"><b>B</b> The Desk</button>
+    <button type="button" data-v="c"><b>C</b> The Team Wall</button>
+  </div>
+  <button id="empty" type="button">Show it empty</button>
+  <p id="built"></p>
+  <button id="dl" type="button">Download PNG</button>
+</div>
+<script src="board.js"></script>
+</body>
+</html>

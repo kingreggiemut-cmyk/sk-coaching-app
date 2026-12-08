@@ -1,0 +1,206 @@
+/* sk-rotunda-r1: the Scheme Kings front door in the sky (2026-12-05). Shared by index.html (the wall) and climb.html (the climb). */
+:root{
+  --team:#AA0000; --team2:#B3995D; --on-team:#FFFFFF;
+  --paper:#F1E8D4; --kraft:#C8AE7E; --ink:#1E1A14; --mut:#5E5546; --stamp:#B3262A; --led:#FFB547;
+  --fast:150ms; --ui:220ms; --out:cubic-bezier(.2,.8,.2,1);
+  --sh-hi:0 2px 2px rgba(0,0,0,.35),0 14px 24px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#03050f}
+body{display:flex;align-items:center;justify-content:center;font-family:Barlow,sans-serif;color:var(--ink)}
+::selection{background:var(--team);color:var(--on-team)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--paper);outline-offset:4px;border-radius:8px}
+
+#stage{position:relative;width:1920px;height:1080px;flex:none;overflow:hidden;background:#04071a}
+#sky,#stars{position:absolute;inset:0;width:1920px;height:1080px}
+#view{position:absolute;inset:0;z-index:1;perspective:900px;perspective-origin:960px 540px;overflow:hidden}
+#world{position:absolute;left:960px;top:540px;width:0;height:0;transform-style:preserve-3d}
+#world > *{position:absolute;backface-visibility:hidden}
+
+/* the map lying flat under the camera; the logo stars draw on their own canvas over the world */
+.map{transform-origin:50% 50%}
+#lgfx{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+.pushed #lgfx{visibility:hidden}
+
+/* ---------- a set (one per area of the scheme) ---------- */
+.set{cursor:pointer;transform-style:preserve-3d}
+.set .lift{position:absolute;inset:0;transform-style:preserve-3d;transition:transform var(--ui) var(--out)}
+.set.is-current .lift{transform:translateZ(54px)}
+.set:active{cursor:grabbing}
+.set:active .lift{transform:translateZ(24px);transition-duration:80ms}
+.set .cab{position:absolute;left:0;top:0}
+/* the box sides (round 2): real depth behind the front, shaded by face */
+.sd{position:absolute;display:block;pointer-events:none}
+.sd{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.25))}
+/* the flat panel glass (round 4): picture, a flat sheen, the moving glare. --pw is the panel's power (0 dark to 1.6 at
+   the turn on flash): the backlight spills onto the night behind it */
+.glass{position:absolute;overflow:hidden;background:#050607}
+.halo{position:absolute;left:-60px;top:-50px;right:-60px;bottom:-40px;pointer-events:none;transform:translateZ(-30px);
+  background:radial-gradient(ellipse 50% 50% at 50% 48%,rgba(var(--glow),calc(var(--pw,0) * .30)),rgba(var(--glow),0) 100%)}
+.set.is-current .halo{background:radial-gradient(ellipse 55% 55% at 50% 48%,rgba(var(--glow),calc(var(--pw,0) * .48)),rgba(var(--glow),0) 100%)}
+.set.is-current .pic{filter:brightness(1.08) saturate(1.06)}
+.pic{filter:brightness(1.08) saturate(1.06)}
+.pic{position:absolute;inset:0;opacity:0;transform-origin:50% 50%}
+.scene{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,0) 0 38%,rgba(255,255,255,.07) 38% 52%,rgba(255,255,255,0) 52%)}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:calc(var(--shine,.4) * .9);
+  background:radial-gradient(ellipse 46% 38% at calc(var(--lx,.35) * 100%) calc(var(--ly,.25) * 100%),rgba(255,255,255,.26),rgba(255,255,255,.05) 55%,rgba(255,255,255,0) 70%),linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%)}
+/* the name bar (round 4): a slanted glass bar across the panel's foot. A light runs round its neon edge (--a, set each
+   frame), the emblem chip breathes, a shine crosses the title. The current set's bar burns brightest. */
+.nbar{position:absolute;left:34px;width:372px;height:58px;opacity:0}
+.nb-in{position:absolute;inset:0;transform:skewX(-14deg);border-radius:8px;display:flex;align-items:center;gap:14px;padding:0 18px 0 8px;
+  background:linear-gradient(180deg,rgba(26,28,40,.96),rgba(8,9,16,.97));box-shadow:0 8px 16px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.08);
+  transition:box-shadow var(--ui)}
+.nb-in > *{transform:skewX(14deg)}
+.trace{position:absolute;inset:0;border-radius:inherit;padding:2.5px;pointer-events:none;transform:none!important;
+  background:conic-gradient(from var(--a,0deg),rgba(224,179,58,.18) 0 62%,rgba(224,179,58,.9) 80%,#fff8e6 86%,rgba(224,179,58,.18) 94%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;transition:opacity var(--ui)}
+.em{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d63a3a,var(--team) 60%,#5e0000);
+  box-shadow:0 0 0 2px #E0B33A,0 0 12px 2px rgba(255,90,70,.35)}
+.em svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nt{font:800 34px/1 "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  background:linear-gradient(100deg,#cfc6b2 0 42%,#fffdf6 50%,#cfc6b2 58% 100%) 130% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.set.is-current .nb-in{box-shadow:0 8px 16px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.12),0 0 22px 3px rgba(224,179,58,.35)}
+.set.is-current .trace{opacity:1}
+.set.is-current .nt{background-image:linear-gradient(100deg,#F4EBD6 0 42%,#fff 50%,#F4EBD6 58% 100%)}
+.onnow{position:absolute;right:-14px;top:-26px;transform:rotate(5deg);padding:6px 12px 4px;border:4px solid var(--stamp);border-radius:6px;
+  color:var(--stamp);font:800 28px/1 "Barlow Condensed";letter-spacing:.08em;background:rgba(241,232,212,.94);
+  -webkit-mask:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.82) 61%)}
+
+.vig{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(3,5,15,.78) 0,rgba(3,5,15,.25) 230px,rgba(3,5,15,0) 360px),
+  radial-gradient(ellipse 70% 80% at 50% 48%,rgba(0,0,0,0) 55%,rgba(2,3,10,.62) 100%)}
+
+/* the name sign (round 3): one canvas, drawn by sign.js; the caption hangs under it (brass under the neon, paper under the word) */
+.sign{position:absolute;z-index:10;left:360px;top:0;width:1200px;height:300px;pointer-events:none}
+.pushed .sign{visibility:hidden}
+
+/* the full screen after the push */
+#full{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;display:none;z-index:15;box-shadow:0 0 0 2px #000}
+#full .scene{transform:none}
+.back-key{position:absolute;z-index:16;left:40px;top:946px;height:52px;display:none;align-items:center;gap:10px;padding:0 18px;background:var(--paper);box-shadow:var(--sh-hi);
+  font:700 30px/1 "Barlow Condensed";color:var(--ink)}
+
+.back-key b{font:800 28px/1 "Barlow Condensed";border:2px solid var(--ink);border-radius:5px;padding:4px 7px 2px}
+.back-key:hover{background:#fff}
+.back-key:active{transform:scale(.97)}
+
+/* ================= the eight area screens (1920 x 1080, shown small on the glass and full size after the push) ================= */
+.scene .h{position:absolute;left:96px;top:72px;font:400 96px/1 Anton;color:var(--ink);letter-spacing:.01em}
+.scene .k{font:700 36px/1 "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase}
+.paperbg{background:#EFE6D2}
+.paperbg::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.9;pointer-events:none}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+/* Story */
+.s-story{background:radial-gradient(ellipse 80% 90% at 40% 40%,#B80F0F,#6E0000)}
+.s-story .word{position:absolute;left:60px;top:40px;font:400 640px/1 Anton;color:#C9A66A;letter-spacing:-.01em;opacity:.95}
+.s-story .pol{position:absolute;left:1080px;top:150px;width:640px;height:760px;background:#F6F1E4;padding:30px 30px 0;transform:rotate(4deg);box-shadow:0 18px 30px rgba(0,0,0,.5)}
+.s-story .pol img{width:580px;height:580px;object-fit:cover;object-position:50% 20%;display:block;background:#222}
+.s-story .pol span{display:block;text-align:center;font:400 72px/1 Anton;color:var(--ink);margin-top:40px}
+.s-story .ln{position:absolute;left:96px;top:760px;width:900px;font:700 64px/1.1 "Barlow Condensed";color:#fff;text-transform:uppercase}
+/* Install */
+.s-install .box{position:absolute;top:250px;width:400px;height:740px;background:#FBF6EA;box-shadow:var(--sh-hi);padding:90px 32px 0}
+.s-install .tab{position:absolute;left:24px;top:-34px;height:70px;padding:0 22px;display:flex;align-items:center;background:var(--kraft);font:700 40px/1 "Barlow Condensed";color:var(--ink);white-space:nowrap}
+.s-install .n{display:block;font:800 150px/1 "Barlow Condensed";color:var(--team);font-variant-numeric:tabular-nums}
+.s-install li{list-style:none;font:700 36px/1.15 "Barlow Condensed";color:var(--ink);padding:14px 0;border-top:2px solid rgba(30,26,20,.18)}
+/* Formations: the magnet board */
+.s-forms{background:radial-gradient(ellipse at 50% 40%,#2b5a3c,#14301f)}
+.s-forms .h{color:#F1E8D4}
+.s-forms .f{position:absolute;width:820px}
+.s-forms .f .art{height:450px;border:10px solid #e9e2d0;border-radius:6px;box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.s-forms .f span{position:absolute;left:24px;top:-30px;background:var(--paper);padding:10px 18px 8px;font:700 40px/1 "Barlow Condensed";color:var(--ink);transform:rotate(-1.5deg);box-shadow:0 3px 5px rgba(0,0,0,.3)}
+/* Call sheet */
+.s-sheet{background:#2a2118}
+.s-sheet .lam{position:absolute;left:90px;top:60px;width:1740px;height:960px;background:#F7F2E6;box-shadow:0 20px 30px rgba(0,0,0,.5)}
+.s-sheet .top{height:130px;background:var(--team);display:flex;align-items:center;gap:30px;padding:0 50px;font:400 84px/1 Anton;color:#fff}
+.s-sheet .top img{width:110px;height:110px;object-fit:contain}
+.s-sheet .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;padding:30px 40px}
+.s-sheet .cell{height:375px;border:3px solid var(--ink);padding:20px}
+.s-sheet .cell b{display:block;font:700 36px/1 "Barlow Condensed";color:var(--ink);letter-spacing:.03em}
+.s-sheet .cell i{display:block;font:800 120px/1 "Barlow Condensed";font-style:normal;color:var(--team);margin-top:24px;font-variant-numeric:tabular-nums}
+.s-sheet .cell span{display:block;font:500 30px/1.2 Barlow;color:var(--mut);margin-top:18px}
+/* Attack it: the torn split poster */
+.s-attack .half{position:absolute;top:0;bottom:0;width:960px}
+.s-attack .them{left:0;background:#1d2b44}
+.s-attack .us{left:960px;background:var(--team)}
+.s-attack .q{position:absolute;left:0;right:0;top:56px;text-align:center;font:400 96px/1 Anton;color:#fff}
+.s-attack .cov{position:absolute;left:96px;top:340px;font:400 230px/1 Anton;color:#F1E8D4}
+.s-attack .cov small{display:block;font:700 48px/1 "Barlow Condensed";letter-spacing:.06em;margin-top:24px;color:#cfd6e6}
+.s-attack .card{position:absolute;left:1050px;top:250px;width:780px;height:470px;border:10px solid #F7F2E6;box-shadow:0 14px 24px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+.s-attack .nm{position:absolute;left:1050px;top:780px;font:400 96px/1 Anton;color:#fff}
+.s-attack .why{position:absolute;left:1050px;top:900px;width:780px;font:700 36px/1.2 "Barlow Condensed";color:#F6E6E6}
+.s-attack .vs{position:absolute;left:960px;top:470px;transform:translate(-50%,0) rotate(-8deg);background:#E0B33A;color:var(--ink);font:400 110px/1 Anton;padding:16px 30px;border:8px solid #fff;border-radius:16px;box-shadow:0 10px 16px rgba(0,0,0,.4)}
+/* All plays */
+.s-all .cards{position:absolute;left:96px;top:190px;display:grid;grid-template-columns:repeat(6,270px);gap:18px 20px}
+.s-all .c .art{height:150px;border-radius:4px;overflow:hidden}
+.s-all .c span{display:block;font:700 30px/1.1 "Barlow Condensed";color:var(--ink);margin-top:10px;height:66px}
+/* Personnel */
+.s-pers .p{position:absolute;top:210px;width:820px}
+.s-pers .ph{width:820px;height:440px;background:#2a1a12;overflow:hidden;border:14px solid #F6F1E4;box-shadow:var(--sh-hi);transform:rotate(-1deg)}
+.s-pers .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.s-pers .p b{display:block;font:400 72px/1 Anton;color:var(--ink);margin-top:34px}
+.s-pers .p li{list-style:none;font:700 36px/1.2 "Barlow Condensed";color:var(--mut);margin-top:14px}
+/* Game Day */
+.s-day{background:#14110d}
+.s-day .h{color:#F1E8D4}
+.s-day .b{position:absolute;width:840px;height:390px;background:#F1E8D4;padding:30px 40px}
+.s-day .b b{display:block;font:400 84px/1 Anton;color:var(--team)}
+.s-day .b li{list-style:none;font:700 44px/1.25 "Barlow Condensed";color:var(--ink);margin-top:10px}
+
+/* board chrome (not the app, kept off the audit) */
+.bar{position:absolute;left:20px;right:20px;bottom:14px;height:52px;display:flex;align-items:center;gap:8px;z-index:20}
+.bar .kick2{font:700 22px/1 "Barlow Condensed";letter-spacing:.08em;color:var(--ink);background:var(--paper);padding:9px 12px 7px;transform:rotate(-1deg);margin-right:8px;white-space:nowrap}
+.bar .sp{flex:1}
+.bar button{font:700 22px/1 "Barlow Condensed";letter-spacing:.05em;text-transform:uppercase;padding:10px 11px 8px;border-radius:6px;white-space:nowrap;
+  color:var(--paper);background:rgba(10,12,20,.82);box-shadow:inset 0 0 0 1.5px rgba(241,232,212,.35);transition:transform 80ms,background-color var(--fast)}
+.bar button:hover{background:rgba(10,12,20,.95)}
+.bar button:active{transform:scale(.97)}
+.bar button.on{background:var(--paper);color:var(--ink)}
+.bar .gap{width:8px}
+.bar input[type=range]{width:200px;accent-color:var(--paper)}
+.bar .tt{font:800 22px/1 "Barlow Condensed";font-variant-numeric:tabular-nums;color:var(--paper);width:62px}
+.cam{position:absolute;left:1590px;top:0;width:330px;height:210px;pointer-events:none;z-index:19}
+.static *,.static *::before,.static *::after{transition:none!important}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:1ms!important}}
+
+/* the wall's new areas (his eight, 2026-12-06): Setup, Read It, Answers */
+.s-setup .book{position:absolute;left:96px;top:230px;width:620px;height:640px;background:var(--team);box-shadow:0 14px 24px rgba(0,0,0,.35);padding:48px;transform:rotate(-1.2deg)}
+.s-setup .book small{display:block;font:700 40px/1 "Barlow Condensed";letter-spacing:.1em;color:#fff}
+.s-setup .book b{display:block;font:400 96px/1.02 Anton;color:#fff;margin-top:26px}
+.s-setup .r{position:absolute;left:800px;width:1024px;height:168px;background:#F7F2E6;border-left:16px solid var(--team);box-shadow:0 6px 12px rgba(0,0,0,.18);padding:26px 36px}
+.s-setup .r b{display:block;font:400 60px/1 Anton;color:var(--ink)}
+.s-setup .r span{display:block;font:700 40px/1.15 "Barlow Condensed";color:var(--mut);margin-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-setup .ct{position:absolute;left:48px;right:48px;bottom:44px;font:700 40px/1.15 "Barlow Condensed";color:#fff}
+.s-setup .ct b{display:block;font:400 96px/1 Anton;color:#fff;margin:0 0 8px}
+.s-read .half{position:absolute;top:0;bottom:0;width:960px}
+.s-read .them{left:0;background:#1d2b44}
+.s-read .us{left:960px;background:var(--team)}
+.s-read .q{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:56px;font:400 110px/1 Anton;color:#fff}
+.s-read .col{position:absolute;top:250px;width:780px}
+.s-read .col b{display:block;font:400 150px/1 Anton;color:#F1E8D4}
+.s-read .col li{list-style:none;font:700 56px/1.2 "Barlow Condensed";color:#fff;margin-top:22px;padding-left:40px;position:relative}
+.s-read .col li::before{content:"";position:absolute;left:0;top:.42em;width:18px;height:18px;border-radius:50%;background:#E0B33A}
+.s-ans{background:#14110d}
+.s-ans .h{color:#F1E8D4}
+.s-ans .lk,.s-ans .lc{position:absolute;top:200px;font:700 36px/1 "Barlow Condensed";letter-spacing:.12em;color:#a99f8c}
+.s-ans .lk{left:96px}.s-ans .lc{left:900px}
+.s-ans .row{position:absolute;left:96px;width:1728px;height:112px}
+.s-ans .look{position:absolute;left:0;top:0;width:700px;height:112px;background:#1d2b44;color:#fff;font:400 60px/112px Anton;padding-left:36px;border-radius:6px}
+.s-ans .row i{position:absolute;left:724px;top:38px;width:56px;height:36px;background:#E0B33A;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+.s-ans .call{position:absolute;left:804px;top:0;width:924px;height:112px;background:#F1E8D4;color:var(--ink);font:400 60px/112px Anton;padding-left:36px;border-left:16px solid var(--team);border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* his eight, 2026-12-06 evening: Drives (the site's seeded scripts) and Board (the site's four tags on cork) */
+.s-drives .scr{position:absolute;top:220px;width:820px;height:800px;background:#FBF6EA;box-shadow:var(--sh-hi);padding:96px 44px 0}
+.s-drives .tab{position:absolute;left:30px;top:-36px;height:74px;padding:0 26px;display:flex;align-items:center;background:var(--kraft);font:700 44px/1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.s-drives .st{position:relative;display:flex;align-items:center;gap:26px;padding:22px 0;border-top:3px solid rgba(30,26,20,.16)}
+.s-drives .st b{flex:none;width:84px;height:84px;border-radius:50%;background:var(--team);color:#fff;display:flex;align-items:center;justify-content:center;font:800 56px/1 "Barlow Condensed"}
+.s-drives .st span{font:400 60px/1 Anton;color:var(--ink)}
+.s-drives .st em{position:absolute;right:0;top:-6px;font:700 34px/1 "Barlow Condensed";font-style:normal;color:var(--team);text-transform:uppercase}
+.s-board{background:radial-gradient(circle at 30% 30%,#c79a62,#a87842 70%,#8a5f30)}
+.s-board::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(60,35,10,.35) 1.5px,transparent 2px) 0 0/14px 14px,radial-gradient(circle,rgba(255,230,190,.25) 1px,transparent 1.5px) 7px 7px/14px 14px}
+.s-board .h{color:#fff;text-shadow:0 4px 8px rgba(0,0,0,.4)}
+.s-board .tg{position:absolute;top:230px;width:400px}
+.s-board .tg>b{display:block;padding:18px 24px;background:var(--c);color:#fff;font:700 48px/1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.03em;box-shadow:0 8px 14px rgba(0,0,0,.35)}
+.s-board .pin{position:relative;margin-top:40px;padding:40px 26px 30px;background:#FBF6EA;font:400 54px/1.05 Anton;color:var(--ink);box-shadow:0 12px 18px rgba(0,0,0,.35)}
+.s-board .pin i{position:absolute;left:50%;top:-14px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#c41a12 50%,#6e0805);box-shadow:0 6px 8px rgba(0,0,0,.4)}

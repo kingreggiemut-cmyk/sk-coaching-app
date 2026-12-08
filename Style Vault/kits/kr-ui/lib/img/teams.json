@@ -1,0 +1,84 @@
+{
+ "_note": "The four baseline teams, merged from every building block (helmet values win: checked against the real helmets). Add a team by copying one entry.",
+ "seahawks": {
+  "name": "Seahawks",
+  "city": "Seattle",
+  "short": "SEA",
+  "league": "NFL",
+  "logo": "lg-seahawks.png",
+  "primary": "#002244",
+  "secondary": "#69BE28",
+  "accent": "#A5ACAF",
+  "helmet": "#002244",
+  "mask": "#002244",
+  "stripe": [],
+  "decor": {
+   "type": "trail",
+   "color": "#A5ACAF",
+   "edge": "#FFFFFF"
+  },
+  "logoFaces": "right",
+  "finish": "gloss",
+  "pennantLogo": "tone"
+ },
+ "broncos": {
+  "name": "Broncos",
+  "city": "Denver",
+  "short": "DEN",
+  "league": "NFL",
+  "logo": "lg-broncos.png",
+  "primary": "#FB4F14",
+  "secondary": "#002244",
+  "accent": "#FFFFFF",
+  "helmet": "#0A2343",
+  "mask": "#0A2343",
+  "stripe": [],
+  "decor": {
+   "type": "triangles",
+   "color": "#FB4F14"
+  },
+  "logoFaces": "right",
+  "finish": "matte",
+  "pennantLogo": "tone"
+ },
+ "michigan": {
+  "name": "Wolverines",
+  "city": "Michigan",
+  "short": "MICH",
+  "league": "College",
+  "logo": "lg-michigan.png",
+  "primary": "#00274C",
+  "secondary": "#FFCB05",
+  "accent": "#FFFFFF",
+  "helmet": "#00274C",
+  "mask": "#00274C",
+  "maskEdge": "#6E7F92",
+  "stripe": [],
+  "decor": {
+   "type": "wings",
+   "color": "#FFCB05"
+  },
+  "wings": "#FFCB05",
+  "logoOnShell": false,
+  "finish": "gloss",
+  "pennantLogo": "silhouette"
+ },
+ "texas": {
+  "name": "Longhorns",
+  "city": "Texas",
+  "short": "TEX",
+  "league": "College",
+  "logo": "lg-texas.png",
+  "primary": "#BF5700",
+  "secondary": "#FFFFFF",
+  "accent": "#333F48",
+  "helmet": "#FFFFFF",
+  "mask": "#FFFFFF",
+  "maskEdge": "#3E4852",
+  "stripe": [],
+  "logoFaces": "none",
+  "logoScale": 0.92,
+  "finish": "gloss",
+  "pennantLogo": "silhouette"
+ }
+}

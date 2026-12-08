@@ -176,7 +176,7 @@ body.skc[data-skcview="saved"] .empty{background:var(--skc-glass);color:#fff;pad
 
 /* ---------- smaller screens ---------- */
 @media (max-width:1100px){.skc-bar{gap:16px;padding:0 20px}.skc-tabs{gap:16px}.skc-tab{font-size:20px}.skc-tab[aria-current="page"]{font-size:24px}.skc-brand small{display:none}body.skc .body{padding:0 20px 50px!important}.skc-sv{grid-template-columns:300px minmax(0,1fr)}}
-@media (max-width:760px){
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
   .skc-bar{height:auto;flex-wrap:wrap;padding:10px 14px;gap:10px 12px}
   .skc-brand b{font-size:20px}.skc-brand img{width:38px;height:38px}
   .skc-tools{margin-left:auto}.skc-find span{display:none}.skc-find{width:42px;padding:0;justify-content:center}
@@ -194,19 +194,19 @@ body.skc[data-skcview="saved"] .empty{background:var(--skc-glass);color:#fff;pad
 .skc-svdet{position:sticky;top:96px}
 body.skc.sk-pick .pk-state{background:rgba(255,255,255,.08)!important;color:var(--skc-silver)!important;box-shadow:inset 0 0 0 1px var(--skc-line)!important;border:0!important;transform:none!important;clip-path:none!important;padding:9px 12px!important;border-radius:999px!important;font-family:var(--skc-fb)!important}
 .skc-me svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-@media (max-width:760px){body.skc .vrail{gap:18px}body.skc .vw{font-size:19px!important}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){body.skc .vrail{gap:18px}body.skc .vw{font-size:19px!important}}
 
 /* ONE SIZE ON EVERY SCREEN (his note 2026-10-15: everything was squished). On a desktop the whole frame is a 1600 wide stage
    scaled to the window by console.js (zoom = the smaller of width/1600 and height/900), so the bar, the picker, the cards and
    Saved keep the same proportions on a laptop and on a 1440p monitor. The picker's own --u becomes 1px because the zoom
    already does its scaling. Phones keep the flowing layout. */
-@media (min-width:761px){
+@media (min-width:761px) and (pointer:fine),(min-width:761px) and (min-height:501px){
   body.skc .wrap{width:1600px!important;max-width:none!important;margin:0 auto!important}
   body.skc .body{max-width:none!important;padding:0 44px 60px!important}
   body.skc.sk-pick{--u:1px!important}
 }
 /* the picker's height was the window height minus the bars; on the stage it is the stage height minus the bars */
-@media (min-width:761px){body.skc.sk-pick .pk{height:718px!important;min-height:0!important}}
+@media (min-width:761px) and (pointer:fine),(min-width:761px) and (min-height:501px){body.skc.sk-pick .pk{height:718px!important;min-height:0!important}}
 
 /* ROUND 2 (his notes 2026-10-15): fit the stage, one filter row, rails on the left */
 body.skc:not(.sk-pick) .title{margin:22px 0 4px!important}
@@ -261,19 +261,19 @@ body.skc.skc-building .body{padding:0 44px 0!important}
 .skc-nav .skc-tab:nth-child(2){transition-delay:.04s}.skc-nav .skc-tab:nth-child(3){transition-delay:.08s}.skc-nav .skc-tab:nth-child(4){transition-delay:.12s}
 /* (2026-11-09) hover no longer opens the sections: .skc-nav.open, set by the arrow */
 /* phones have no hover: the sections just show */
-@media (max-width:760px){.skc-nav .skc-tabs{max-width:none;opacity:1}.skc-nav .skc-tab{opacity:1;transform:none}.skc-here,.skc-chev{display:none!important}.skc-bar{background:rgba(8,10,18,.9)!important}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.skc-nav .skc-tabs{max-width:none;opacity:1}.skc-nav .skc-tab{opacity:1;transform:none}.skc-here,.skc-chev{display:none!important}.skc-bar{background:rgba(8,10,18,.9)!important}}
 @media (prefers-reduced-motion:reduce){.skc-chev{animation:none}}
 
 /* (2026-10-19, the phone check) inside a formation on a phone the playbook rail sits ABOVE the plays as one sideways row of
    chips, not a column beside them that squeezed the play cards to a sliver */
-@media (max-width:760px){
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
   body.skc .body:has(#railbooks .bookrail){display:block}
   body.skc .body:has(#railbooks .bookrail)>#railbooks{position:static}
   body.skc #railbooks .bookrail{display:flex!important;flex-wrap:nowrap;gap:8px;overflow-x:auto!important;overflow-y:hidden!important;max-height:none;padding:10px!important;margin-bottom:12px}
   body.skc #railbooks .bookrail h4{flex:none;max-width:120px!important;font-size:15px!important}
   body.skc #railbooks .bk{flex:none}
 }
-@media (max-width:760px){
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
   body.skc #railbooks .bookrail{width:100%!important;box-sizing:border-box}
   body.skc #main .grid{grid-template-columns:minmax(0,1fr)!important}
   body.skc #main .grid>.card{min-width:0!important;width:auto!important;max-width:100%}
@@ -281,11 +281,11 @@ body.skc.skc-building .body{padding:0 44px 0!important}
 
 /* (2026-10-19, his ask) Full screen beside Find on the bar; phones keep it in the account menu */
 .skc-find.skc-fs{white-space:nowrap}
-@media (max-width:760px){.skc-find.skc-fs{display:none}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.skc-find.skc-fs{display:none}}
 
 /* (2026-10-19, his call) the O/D switcher spelled out: Offense / Defense */
 .skc-side button{width:auto;padding:0 16px;font:800 13px/1 var(--skc-fb);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-@media (max-width:760px){.skc-side button{padding:0 11px;font-size:11.5px}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.skc-side button{padding:0 11px;font-size:11.5px}}
 
 /* ===== 2026-11-09: the arrow opens and closes on a click, the Custom tab, the speed pass ===== */
 .skc-chev{animation:none!important;border:0;cursor:pointer;padding:0;box-shadow:0 0 0 1px rgba(243,178,34,.6),0 0 16px rgba(243,178,34,.35)!important}
@@ -297,7 +297,7 @@ body.skc.skc-building .body{padding:0 44px 0!important}
 .skc-nav.open .skc-tab{opacity:1;transform:none;pointer-events:auto}
 .skc-nav.open .skc-here{opacity:0;max-width:0;margin-left:-14px;pointer-events:none}
 .skc-nav.open .skc-chev{transform:rotate(180deg)}
-@media (max-width:760px){.skc-nav .skc-tabs,.skc-nav .skc-tab{pointer-events:auto}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.skc-nav .skc-tabs,.skc-nav .skc-tab{pointer-events:auto}}
 /* the gold edge runs three laps when it arrives, then rests */
 .skc-go::before,body.skc .yg-go::before{animation-iteration-count:3!important}
 /* frosted glass only on the big panels; the small chips, arrows and rails get a solid tint (blur is the dearest thing an iPad draws) */
@@ -324,7 +324,7 @@ body.skc[data-skcsec="custom"] :is(#hunt,#filters,#vrail,#railbooks,#foot){displ
 .skc-cu img{width:100%;aspect-ratio:1;object-fit:contain}.skc-cusoon img{width:110px;height:110px;opacity:.55;filter:grayscale(.4)}
 .skc-cu b,.skc-cusoon b{font:italic 800 26px/1 var(--skc-fc);text-transform:uppercase}
 .skc-cu small,.skc-cusoon small{font:600 14px/1.2 var(--skc-fb);color:var(--skc-mute)}
-@media (max-width:760px){.skc-cus{grid-template-columns:1fr}.skc-byo{padding:22px}.skc-byo b{font-size:38px}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.skc-cus{grid-template-columns:1fr}.skc-byo{padding:22px}.skc-byo b{font-size:38px}}
 
 /* ===== 2026-11-09 b: the group switch on Schemes, where "3 offensive installs · pick one" was ===== */
 body.sk-pick .title span:has(.pk-gsw):before{content:none}
@@ -335,7 +335,7 @@ body.sk-pick .title span:has(.pk-gsw):before{content:none}
 .pk-g.on{background:var(--skc-gold,#F3B222);color:#14161f;box-shadow:none}
 .pk-g.on i{background:rgba(20,22,31,.16)}
 .pk-g:focus-visible{outline:2px solid var(--skc-gold,#F3B222);outline-offset:3px}
-@media (max-width:760px){.pk-gsw{display:flex;flex-wrap:wrap;margin:10px 0 0}.pk-g{font-size:15px;height:36px}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.pk-gsw{display:flex;flex-wrap:wrap;margin:10px 0 0}.pk-g{font-size:15px;height:36px}}
 body.skc.sk-pick .title span:has(.pk-gsw)::before{content:none!important}
 
 /* ===== 2026-11-09 c: the Schemes dropdown, the screen blurs behind it ===== */
@@ -362,11 +362,11 @@ body.skc.skc-ddon .skc-bgimg{filter:blur(14px) brightness(.45)}
 .skc-ddt small{display:block;margin-top:5px;font:600 14px/1.2 var(--skc-fb);color:var(--skc-mute)}
 .skc-ddi i{font:800 11px/1 var(--skc-fc);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--skc-gold)}
 .skc-ddi em{font:600 26px/1 var(--skc-fb);font-style:normal;color:var(--skc-mute)}
-@media (max-width:760px){.skc-dd{position:fixed;left:12px!important;right:12px;width:auto;margin-top:0;max-height:calc(100vh - 140px);overflow-y:auto}.skc-ddi{grid-template-columns:96px 1fr auto}.skc-ddt b{font-size:21px}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.skc-dd{position:fixed;left:12px!important;right:12px;width:auto;margin-top:0;max-height:calc(100vh - 140px);overflow-y:auto}.skc-ddi{grid-template-columns:96px 1fr auto}.skc-ddt b{font-size:21px}}
 
 /* ===== 2026-11-09 d: the bar on a phone. Row one: the crown, Find, Offense / Defense, the account. Row two: the four tabs, all of them
    on screen (Saved and Build Your Own were pushed off the edge) ===== */
-@media (max-width:760px){
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
   body.skc .skc-bar{flex-wrap:wrap!important;height:auto!important;row-gap:10px;column-gap:8px;padding:10px 12px 8px!important}
   body.skc .skc-nav{display:contents!important}
   body.skc .skc-brand{order:1}
@@ -391,3 +391,84 @@ body.skc.skc-building.skc-ddon .wrap{z-index:21}
 .skc-nav .skc-tab{opacity:1!important;transform:none!important;pointer-events:auto!important}
 .skc-tab[data-skc="build"]{white-space:normal;text-align:left;font-size:19px;line-height:.95;color:rgba(242,243,245,.5)}
 .skc-tab[data-skc="build"][aria-current="page"]{font-size:22px;color:#fff}
+
+/* ===== 2026-12-07: THE PHONE PASS (measured in a muted headless phone at 390 x 844 and on its side at 844 x 390).
+   Every tap target 44 px tall, the small print on the cards up to 11 to 13 px, each filter row its own sideways row (Skim /
+   Peek / Deep was squeezed to 0 px wide at the end of the conference chips, Sort and Group by were cut off), Build Your Own
+   Offense not offered (it is a computer feature), no keyboard hints. The desktop never reads this block. ===== */
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+  body.skc .skc-tab[data-skc="build"]{display:none!important}
+  body.skc .skc-tab{min-height:44px;min-width:44px;display:inline-flex!important;align-items:center}
+  body.skc .skc-brand img{width:44px!important;height:44px!important}
+  body.skc .skc-tabs{justify-content:flex-start!important;gap:26px!important;padding:0 2px 4px!important}
+  body.skc .skc-bar{row-gap:4px!important}
+  body.skc .skc-tools .skc-find,body.skc .skc-tools .skc-side button,body.skc .skc-tools .skc-me{height:44px!important}
+  body.skc .skc-tools .skc-find,body.skc .skc-tools .skc-me{width:44px!important}
+  body.skc .skc-menu .skwho-btn,body.skc .skc-mi{min-height:44px}
+  body.skc .vw{min-height:44px;display:inline-flex!important;align-items:center}
+  body.skc .filters{flex-wrap:wrap!important;overflow:visible!important;row-gap:8px}
+  body.skc .filters .bar{flex:0 0 100%!important;max-width:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;align-items:center}
+  body.skc .filters .bar::-webkit-scrollbar{display:none}
+  body.skc .filters .bar[hidden],body.skc .filters .bar:empty{display:none!important}
+  body.skc .chip{min-height:44px;display:inline-flex!important;align-items:center;flex:none}
+  body.skc .skc-dens{flex:none;margin-left:0}
+  body.skc .skc-dens button{min-height:44px;padding:0 20px!important}
+  body.skc .back{min-height:44px;padding:0 14px;font-size:14px}
+  body.skc .crumb{flex-wrap:wrap;row-gap:6px}
+  body.skc .back{white-space:nowrap}
+  body.skc .crumb em{font-size:12px;flex:0 0 100%}
+  body.skc #railbooks .bk{min-height:44px}
+  /* the play cards in a formation: the star keeps its size and gets a 44 px reach, the small print grows */
+  body.skc #main .card .star::after{content:"";position:absolute;inset:-10px}
+  body.skc #main .card .calls,body.skc #main .card .tag{font-size:11px}
+  /* All plays */
+  body.skc .brow{min-height:44px}
+  body.skc .board .hfam{font-size:12px}
+  body.skc .bhead span{font-size:11px}
+  /* the formation call cards */
+  body.skc .skc-fc .pers small,body.skc .skc-fc .cnt u{font-size:11px}
+  body.skc .skc-fc .nmw span{font-size:12px}
+  body.skc .tabs .tab.tab span{font-size:12px!important}
+  /* Deep: the stat back of a playbook, one card across so it can be read */
+  body.skc[data-skcdens="deep"] .books.skc-tc{grid-template-columns:1fr!important}
+  body.skc[data-skcdens="deep"] .skc-card{aspect-ratio:auto;width:100%;min-height:330px}
+  body.skc[data-skcdens="deep"] .skc-card .bars>span{grid-template-columns:118px 1fr 34px}
+  body.skc[data-skcdens="deep"] .skc-card .bars em,body.skc[data-skcdens="deep"] .skc-card .splitl,body.skc[data-skcdens="deep"] .skc-card .bestb,body.skc[data-skcdens="deep"] .skc-card .gnote{font-size:13px}
+  body.skc[data-skcdens="deep"] .skc-card .bars b{font-size:18px}
+  body.skc[data-skcdens="deep"] .skc-card .gnote{white-space:normal}
+  /* Saved: the open play sits under the list (a tap on the list scrolls to it, console.js) */
+  .skc-svdet{position:static!important;scroll-margin-top:118px}
+  body.skc .filters .lbl{white-space:nowrap}
+  .skc-acts .skc-go,.skc-acts .skc-ghost{min-height:44px}
+  .skc-link{min-height:44px;padding:0 6px}
+  /* the play */
+  body.skc #playpop{overscroll-behavior:contain}
+  body.skc #playpop .pp-key{display:none}
+  body.skc #playpop .pp{height:auto!important;overflow:visible!important;align-content:start}
+  body.skc #playpop .pp-meta .sb,body.skc #playpop .pp-close,body.skc #playpop .tbtn,body.skc #playpop .pp-adj button.hb,body.skc #playpop .pp-rail .bk,body.skc #playpop .pp-adj .aback{min-height:44px}
+  /* Find: no keyboard hints on a phone */
+  .skc-pfoot{display:none!important}
+  .skc-pr{min-height:44px;align-items:center}
+}
+/* a phone held upright: the play field is as tall as the drawing (a fixed 470 px left empty field above and below it) */
+@media (max-width:760px){body.skc #playpop .pp-fld{height:auto!important;aspect-ratio:620/400!important}}
+/* a phone on its side: one bar row, more cards across, the play field fits the screen height */
+@media (pointer:coarse) and (max-height:500px) and (min-width:561px){
+  body.skc .skc-bar{flex-wrap:nowrap!important;padding:6px 14px!important}
+  body.skc .skc-tabs{order:2!important;width:auto!important;flex:1 1 auto;padding:0!important;margin-left:10px}
+  body.skc .skc-tools{order:3!important}
+  body.skc #main .books.skc-tc{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  body.skc[data-skcdens="skim"] #main .books.skc-tc{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  body.skc[data-skcdens="deep"] #main .books.skc-tc{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.skc #main .fgrid.skc-fgrid,body.skc #main .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.skc #playpop .pp-fld{aspect-ratio:auto!important;height:calc(100vh - 30px)!important}
+  .skc-sv{grid-template-columns:minmax(0,300px) minmax(0,1fr)!important;gap:14px}
+  .skc-svfld{height:calc(100vh - 150px)!important;min-height:180px}
+}
+
+/* (2026-12-08, his call) the Schemes section is the Scheme Room (console.js SK_ROOM): a click darkens the database for a
+   beat, then the room fades up out of the same dark (Scheme Room/index.html #arrive) */
+body.skc::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(19,37,74,.55),#05070d);transition:opacity 260ms ease-in}
+body.skc.skc-toroom::after{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){body.skc::after{transition:none}}

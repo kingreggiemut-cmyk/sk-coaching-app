@@ -17,6 +17,8 @@
   const D = document, B = D.body, side = (typeof SIDE !== 'undefined' ? SIDE : 'O');
   const PAGE_O = 'index.html', PAGE_D = 'defense.html';   /* (2026-10-19) the console IS the database now: index.html and defense.html */
   B.classList.add('skc');
+  /* (2026-12-07) one test for a phone: narrow, or a touch screen on its side (the same test as the phone CSS) */
+  const PHONE = matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)');
   const el = (h) => { const t = D.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
 
   /* ---------- the office behind everything ---------- */
@@ -43,6 +45,8 @@
         <div class="skc-menu" id="skcmenu" hidden><div class="skc-menuwho" data-skwho></div><button class="skc-mi" data-fullscreen>&#x26F6; Full screen</button><div class="skc-lib" id="skclib"></div></div></div>
     </div></header>`);
   const head = D.querySelector('.head'); head.prepend(bar);
+  /* (2026-12-07) iPhone Safari has no full screen for a page: outside the site's frame the button only changed its own label */
+  if (!(D.fullscreenEnabled || D.webkitFullscreenEnabled) && !(typeof SK_EMBED !== 'undefined' && SK_EMBED.framed)) bar.querySelectorAll('[data-fullscreen]').forEach((b) => b.remove());
   /* the clean top: the brand, the section you are on and a glowing arrow; hover the group and the sections slide out (hover only, his call) */
   { const nav = el('<div class="skc-nav"></div>'), brand = bar.querySelector('.skc-brand'), tabs = bar.querySelector('.skc-tabs');
     bar.insertBefore(nav, brand); nav.appendChild(brand);
@@ -54,6 +58,15 @@
     const setNav = (v) => { open = v; nav.classList.toggle('open', v); const c = nav.querySelector('#skcchev'); c.setAttribute('aria-expanded', v); c.title = v ? 'Hide the sections' : 'Show the sections'; try { localStorage.setItem('skc_nav', v ? '1' : '0'); } catch (e) {} };
     setNav(true);   /* (2026-11-20, his call) people could not find things: the sections always show, no arrow to slide them out */
     nav.addEventListener('click', (e) => { if (e.target.closest('#skcchev, #skchere')) { e.preventDefault(); setNav(!open); } }); }
+  /* ---------- THE SCHEME ROOM IS THE SCHEMES SECTION (2026-12-08, his call): on College Football the Schemes tab, every
+     dropdown item and any way back to the old picker go to the Scheme Room (the pack rack, ../Scheme Room). A group lands
+     with its pack already off the hook and turned over, ready to tear (?pack=). Madden keeps its own picker. ---------- */
+  const ROOM = MADDEN ? null : '../Scheme%20Room/index.html';
+  const packOf = (g, sd) => ({ veernshoot: 'veernshoot', custom: 'custom', phenom: 'phenom', _more: sd === 'D' ? 'alabama' : '' })[g] || '';
+  window.SK_ROOM = ROOM ? (pack) => { if (window.__skRoomGo) return true; window.__skRoomGo = true;
+    B.classList.add('skc-toroom'); setTimeout(() => { location.href = ROOM + (pack ? '?pack=' + encodeURIComponent(pack) : ''); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260); return true; } : null;
+  window.SK_ROOM_PACK = (g, sd) => packOf(g, sd || side);
+  addEventListener('pageshow', (e) => { if (e.persisted) { window.__skRoomGo = false; B.classList.remove('skc-toroom'); } });
   /* ---------- THE SCHEMES DROPDOWN (2026-11-09, his call): every group, one tap away; the screen blurs behind it ---------- */
   { const nav = bar.querySelector('.skc-nav'), schTab = bar.querySelector('[data-skc="schemes"]'), dd = el('<div class="skc-dd" id="skcdd" role="menu" aria-label="Pick your schemes" hidden></div>');
     nav.appendChild(dd); schTab.setAttribute('aria-haspopup', 'true'); schTab.setAttribute('aria-expanded', 'false');
@@ -68,14 +81,17 @@
     function paint() { if (typeof groupsHere !== 'function') return; const cur = (typeof groupNow === 'function' && groupNow()) || {}, here = !BUILD && typeof VIEW !== 'undefined' && VIEW === 'schemes' && !(typeof SCHEME !== 'undefined' && SCHEME);
       const block = (sd) => { const G = groupsHere(sd); if (!G.length) return ''; return `<div class="skc-ddh">${sd === 'O' ? 'Offense' : 'Defense'}</div>` + G.map((g) => { const on = here && sd === side && g.key === cur.key;
         return `<button class="skc-ddi${on ? ' on' : ''}" role="menuitem" data-ddg="${esc(g.key)}" data-dds="${sd}"><span class="skc-ddc">${crestsOf(g, sd)}</span><span class="skc-ddt"><b>${esc(g.title)}</b><small>${esc(metaOf(g, sd))}</small></span>${on ? '<i>Here</i>' : '<em aria-hidden="true">&rsaquo;</em>'}</button>`; }).join(''); };
-      dd.innerHTML = block(side) + block(side === 'O' ? 'D' : 'O'); }
+      dd.innerHTML = block(side) + block(side === 'O' ? 'D' : 'O');
+      if (ROOM) { const ph = `<button class="skc-ddi" role="menuitem" data-ddg="phenom" data-dds="O"><span class="skc-ddc">${['msu', 'bama', 'mia'].map((t) => `<img src="../Scheme%20Room/img/lg_${t}.png" alt="">`).join('')}</span><span class="skc-ddt"><b>The Phenom Offense</b><small>1 install · 2 coming soon</small></span><em aria-hidden="true">&rsaquo;</em></button>`;
+        const hs = [...dd.querySelectorAll('.skc-ddh')].find((h) => h.textContent === 'Offense'); let last = hs; while (last && last.nextElementSibling && !last.nextElementSibling.classList.contains('skc-ddh')) last = last.nextElementSibling;
+        if (last) last.insertAdjacentHTML('afterend', ph); else dd.insertAdjacentHTML('beforeend', '<div class="skc-ddh">Offense</div>' + ph); } }
     let T = 0;
-    const show = (v) => { if (v === !dd.hidden) return; if (v) { paint(); dd.style.left = Math.max(0, schTab.offsetLeft - 14) + 'px'; dd.style.top = innerWidth <= 760 ? Math.round(schTab.getBoundingClientRect().bottom + 8) + 'px' : ''; } dd.hidden = !v; B.classList.toggle('skc-ddon', v); schTab.setAttribute('aria-expanded', v); };
+    const show = (v) => { if (v === !dd.hidden) return; if (v) { paint(); dd.style.left = Math.max(0, schTab.offsetLeft - 14) + 'px'; dd.style.top = PHONE.matches ? Math.round(schTab.getBoundingClientRect().bottom + 8) + 'px' : ''; } dd.hidden = !v; B.classList.toggle('skc-ddon', v); schTab.setAttribute('aria-expanded', v); };
     if (FINE) [schTab, dd].forEach((n) => { n.addEventListener('mouseenter', () => { clearTimeout(T); T = setTimeout(() => show(true), 110); }); n.addEventListener('mouseleave', () => { clearTimeout(T); T = setTimeout(() => show(false), 260); }); });
     bar.addEventListener('click', (e) => {
-      if (e.target.closest('[data-skc="schemes"]')) { e.stopImmediatePropagation(); clearTimeout(T); show(FINE ? true : dd.hidden); return; }
+      if (e.target.closest('[data-skc="schemes"]')) { e.stopImmediatePropagation(); clearTimeout(T); if (ROOM) { show(false); SK_ROOM(''); return; } show(FINE ? true : dd.hidden); return; }
       const it = e.target.closest('[data-ddg]'); if (!it) return; e.stopImmediatePropagation(); show(false);
-      const k = it.dataset.ddg, sd = it.dataset.dds; if (sd !== side) { location.href = (sd === 'D' ? PAGE_D : PAGE_O) + '?group=' + encodeURIComponent(k); return; }
+      const k = it.dataset.ddg, sd = it.dataset.dds; if (ROOM) { SK_ROOM(packOf(k, sd)); return; } if (sd !== side) { location.href = (sd === 'D' ? PAGE_D : PAGE_O) + '?group=' + encodeURIComponent(k); return; }
       closeBuild(); if (typeof groupPick === 'function') groupPick(k); VIEW = 'schemes'; SCHEME = null; FAM = null; SET = null; BOOK = null; CONCEPT = null; FAMPICK = null;
       buildRail(); render(); scrollTo({ top: 0 }); }, true);
     D.addEventListener('click', (e) => { if (!dd.hidden && !e.target.closest('#skcdd, [data-skc="schemes"]')) show(false); });
@@ -140,7 +156,11 @@
 
   /* ---------- hook the engine: every rail rebuild and render resyncs the frame ---------- */
   const _buildRail = buildRail; buildRail = function () { if (VIEW === 'map') VIEW = 'books'; _buildRail.apply(this, arguments); sync(); };
-  const _render = render; render = function () { const r = _render.apply(this, arguments); sync(); return r; };
+  /* (2026-12-07) on a phone, going into a book, a formation or a play starts at its top: the engine kept the old scroll, so a
+     book tapped far down the list opened 3,000 px down its formations */
+  let PLACEK = '';
+  const _render = render; render = function () { const r = _render.apply(this, arguments); sync();
+    const k = [VIEW, BOOK, FAM, SET, typeof CONCEPT !== 'undefined' ? CONCEPT : ''].join('|'); if (PHONE.matches && PLACEK && k !== PLACEK) scrollTo(0, 0); PLACEK = k; return r; };
 
   /* ---------- SAVED: the list on the left, the open play on the right ---------- */
   let SVSEL = null;
@@ -169,7 +189,8 @@
         return `<div class="skc-lg">${lb.logo ? `<img src="logos/${esc(lb.logo)}.png" alt="" onerror="this.remove()">` : ''}<span>${esc(lb.t)}</span><i>${g.items.length}</i></div>${g.items.map(item).join('')}`; }).join('')}</div>
       ${detail(flat.find((p) => p.slug === SVSEL))}</div>`;
     D.getElementById('railbooks').innerHTML = ''; D.getElementById('foot').textContent = '';
-    const pick = (slug) => { SVSEL = slug; main.querySelectorAll('.skc-li').forEach((x) => x.setAttribute('aria-selected', x.dataset.svsel === slug)); const d = D.getElementById('skcsvdet'); d.outerHTML = detail(list.find((p) => p.slug === slug)); };
+    const pick = (slug) => { SVSEL = slug; main.querySelectorAll('.skc-li').forEach((x) => x.setAttribute('aria-selected', x.dataset.svsel === slug)); const d = D.getElementById('skcsvdet'); d.outerHTML = detail(list.find((p) => p.slug === slug));
+      if (PHONE.matches) { const n = D.getElementById('skcsvdet'), r = n.getBoundingClientRect(); if (r.top > innerHeight * .4 || r.top < 0) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
     main.onclick = (e) => {
       const b = e.target.closest('[data-svby]'); if (b) { SAVEDBY = b.dataset.svby; try { localStorage.setItem('sk_savedby', SAVEDBY); } catch (x) {} showSaved(list, geo); return; }
       const s = e.target.closest('[data-svsel]'); if (s) return pick(s.dataset.svsel);
@@ -199,7 +220,7 @@
     if (q) { SETS.filter((s) => (s.family + ' ' + s.set).toLowerCase().replace(/_/g, ' ').includes(q)).slice(0, 5).forEach((s) => out.push(['Formations', s.set, String(s.family).replace(/_/g, ' ') + ' · ' + s.n + ' plays', () => go(() => { VIEW = 'formations'; BOOK = null; FAM = s.family; SET = s.set; CONCEPT = null; FAMPICK = null; buildRail(); render(); })]));
       const seen = new Set(); IDX.plays.filter((p) => !p.drill && mine(p) && (p._s || p.name.toLowerCase()).includes(q)).some((p) => { const k = p.name + '|' + p.set; if (seen.has(k)) return false; seen.add(k);
         out.push(['Plays', p.name, String(p.family).replace(/_/g, ' ') + ' ' + p.set, () => go(async () => { VIEW = 'formations'; BOOK = null; FAM = p.family; SET = p.set; CONCEPT = null; FAMPICK = null; buildRail(); render(); const g = await cardsFor(p.family, p.set); openPlay(p, g); })]); return seen.size >= 8; }); }
-    [['Schemes', 'schemes'], ['Playbooks', 'library'], ['Saved plays', 'saved']].concat([['Build your own offense', 'build']]).forEach(([l, k]) => { if (!q || l.toLowerCase().includes(q)) out.push(['Go to', l, '', () => go(() => bar.querySelector(`[data-skc="${k}"]`).click())]); });
+    [['Schemes', 'schemes'], ['Playbooks', 'library'], ['Saved plays', 'saved']].concat(PHONE.matches ? [] : [['Build your own offense', 'build']]).forEach(([l, k]) => { if (!q || l.toLowerCase().includes(q)) out.push(['Go to', l, '', () => go(() => bar.querySelector(`[data-skc="${k}"]`).click())]); });
     return out.slice(0, 26); }
   function paint() { PR = items(D.getElementById('skcpin').value); PI = Math.min(PI, Math.max(0, PR.length - 1)); let g = '', h = '';
     PR.forEach(([grp, l, s], i) => { if (grp !== g) { g = grp; h += `<div class="skc-pg">${grp}</div>`; } h += `<button class="skc-pr" role="option" data-i="${i}" aria-selected="${i === PI}"><span>${esc(l)}</span><small>${esc(s)}</small></button>`; });
@@ -223,7 +244,7 @@
 
   /* one size on every screen: the frame is a 1600 x 900 stage scaled to the window (phones flow instead) */
   const wrap = D.querySelector('.wrap');
-  function fit() { const cw = D.documentElement.clientWidth, ch = D.documentElement.clientHeight, s = cw <= 760 ? 1 : Math.min(cw / 1600, ch / 900); wrap.style.zoom = s === 1 ? '' : s.toFixed(4); D.documentElement.style.setProperty('--skc-s', s); }
+  function fit() { const cw = D.documentElement.clientWidth, ch = D.documentElement.clientHeight, s = PHONE.matches ? 1 : Math.min(cw / 1600, ch / 900); wrap.style.zoom = s === 1 ? '' : s.toFixed(4); D.documentElement.style.setProperty('--skc-s', s); }
   addEventListener('resize', fit); fit();
 
   sync();

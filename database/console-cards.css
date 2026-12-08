@@ -78,7 +78,7 @@ body.skc .tabs .tab.on span{color:#555!important}
 /* ---------- 3. the play call screen ---------- */
 body.skc #playpop{--rail:0px}
 body.skc #playpop.on{display:grid!important;grid-template-columns:minmax(0,1400px);justify-content:center;align-content:start;gap:0;padding:28px 24px 40px;overflow-y:auto}
-@media (min-width:761px){body.skc #playpop{zoom:var(--skc-s,1);width:calc(100vw / var(--skc-s,1));height:calc(100vh / var(--skc-s,1))}}
+@media (min-width:761px) and (pointer:fine),(min-width:761px) and (min-height:501px){body.skc #playpop{zoom:var(--skc-s,1);width:calc(100vw / var(--skc-s,1));height:calc(100vh / var(--skc-s,1))}}
 body.skc #playpop .pp-scrim{background:rgba(5,7,12,.86)!important;backdrop-filter:blur(12px)}
 body.skc #playpop .pp{order:1;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#0B0B0D!important;clip-path:none!important;box-shadow:0 0 0 1px var(--skc-line),0 40px 70px -30px #000!important;border-radius:0!important;transform:none!important}
 body.skc #playpop .pp::before,body.skc #playpop .pp::after{display:none!important}
@@ -116,7 +116,7 @@ body.skc #playpop .pp-adj button.hb .apct{color:var(--skc-silver)!important}
 body.skc #playpop .pp-adj .aback{background:var(--skc-gold)!important;color:#111!important}
 body.skc #playpop .pp-rail .bk img{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
 body.skc #playpop .pp-rail .bk span{font:inherit!important;color:inherit!important}
-@media (max-width:760px){
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
   body.skc .books.skc-tc{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   body.skc[data-skcdens="skim"] .books.skc-tc{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   body.skc .fgrid.skc-fgrid{grid-template-columns:1fr!important}
@@ -130,7 +130,7 @@ body.skc #playpop .pp>*{grid-column:1/-1}
 body.skc #playpop .pp>.pp-tools{grid-column:1;border-top:1px solid var(--skc-line)}
 body.skc #playpop .pp>.pp-ft{grid-column:2;border-top:1px solid var(--skc-line);padding-left:4px!important}
 body.skc #playpop .pp-fld{height:470px}
-@media (max-width:760px){body.skc #playpop .pp>.pp-tools,body.skc #playpop .pp>.pp-ft{grid-column:1/-1}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){body.skc #playpop .pp>.pp-tools,body.skc #playpop .pp>.pp-ft{grid-column:1/-1}}
 .skc-fc .pers.def,body.skc #playpop .skc-pers.def{font-size:30px}
 /* scheme books with no logo and no grades: the front name is the art, no rarity */
 .skc-card[data-tier="none"]{--rim:rgba(255,255,255,.35)}
@@ -145,7 +145,7 @@ body.skc #playpop .pp-rail>*{flex:none!important}
 body.skc #playpop .pp{grid-column:2;grid-row:1}
 body.skc #playpop .pp-adj{grid-column:2;grid-row:2;display:flex!important}
 .skc-pvtabs{display:none!important}
-@media (max-width:760px){body.skc #playpop.on{grid-template-columns:1fr!important}body.skc #playpop .pp-rail{grid-column:1;grid-row:3;position:static!important;max-height:none}body.skc #playpop .pp,body.skc #playpop .pp-adj{grid-column:1}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){body.skc #playpop.on{grid-template-columns:1fr!important}body.skc #playpop .pp-rail{grid-column:1;grid-row:3;position:static!important;max-height:none}body.skc #playpop .pp,body.skc #playpop .pp-adj{grid-column:1}}
 .skc-card .num small{max-width:110px;line-height:1.15}
 .skc-card .gnote{font:600 10px/1.3 var(--skc-fb);color:var(--skc-mute)}
 

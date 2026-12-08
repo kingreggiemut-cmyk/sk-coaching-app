@@ -1,0 +1,94 @@
+/* pop.css: the card that comes out of the rail (round 4, his pick Option 3). One card for the whole screen: it slides
+   out from under the rail when a step is picked, and a new step turns the words over inside the same card.
+   Built from: A paper notes in Overlays (gameday-r5 parts/overlays.js: the card stock sheet that slides up with weight,
+   kraft tape corners, the contact shadow tightening as it lands) and the taped name strip of the Panel (gameday-r3
+   parts/panel.js), in team ink. Type: Anton title 46 px, Barlow body 28 px, Barlow Condensed labels 28 px (the floor). */
+#pop{position:absolute;left:180px;top:268px;width:452px;z-index:40;pointer-events:none}
+#pop.hid{opacity:0;transition:opacity .18s}
+.pc-sheet{position:relative;pointer-events:auto;padding:46px 30px 26px 32px;border-radius:2px;color:#2c241d;
+  background:radial-gradient(130% 90% at 18% 10%,#fffaf0,var(--kr-stock,#f3ecdd) 60%,#ebe1cb),var(--fibre,none);background-size:auto,200px;background-blend-mode:multiply;
+  box-shadow:.6px 1.4px 0 #cdbf9f,1.2px 2.6px 0 #b3a281,3px 6px 6px rgb(14 10 6/.4),9px 20px 22px rgb(14 10 6/.26);transform:rotate(-.6deg);transform-origin:0 40%;opacity:0}
+/* two kraft tape corners hold it on the field */
+.pc-sheet::before,.pc-sheet::after{content:"";position:absolute;width:84px;height:28px;background:var(--kraft-tex,none),var(--kr-kraft,#c9a77a);opacity:.95;box-shadow:1px 2px 2px rgb(30 20 10/.25);z-index:2}
+.pc-sheet::before{left:-18px;bottom:-8px;transform:rotate(24deg)}
+.pc-sheet::after{right:-16px;top:-10px;transform:rotate(18deg)}
+/* the name strip: die cut team ink tape across the top edge, half on and half off the card */
+.pc-strip{position:absolute;left:22px;top:-22px;transform:rotate(-2deg);filter:drop-shadow(1px 2px 1px rgb(20 10 4/.35)) drop-shadow(3px 6px 6px rgb(20 10 4/.2))}
+.pc-strip span{display:block;padding:9px 22px 7px;background:var(--team);color:#fff;font:800 28px/1 var(--kr-font-label,"Barlow Condensed");letter-spacing:.1em;
+  clip-path:polygon(0 8%,3% 0,97% 5%,100% 0,99% 50%,100% 100%,96% 94%,4% 100%,0 92%,1% 50%)}
+.pc-sheet h3{margin:0 0 12px;font:400 46px/1.02 Anton,sans-serif;text-transform:uppercase;color:#241d17;letter-spacing:.005em}
+.pc-sheet p{margin:0;font:500 28px/1.3 Barlow,sans-serif;color:#2c241d}
+/* Setup: the hot route checklist, each box ticks as its route draws in */
+.pc-list{list-style:none;margin:16px 0 0;padding:0}
+/* each box ticks when its item happens on the field (field.js syncItems); the one playing is marked; click one to play it again */
+.pc-list li{display:flex;align-items:center;gap:14px;padding:9px 10px;margin:0 -10px;font:600 28px/1.15 Barlow,sans-serif;border-top:2px dashed rgb(36 29 23/.16);cursor:pointer;color:#5b5047;transition:color .2s ease-out,background-color .2s ease-out}
+.pc-list li:hover{background:rgb(36 29 23/.06)}
+.pc-list li.on{color:#241d17}
+.pc-list li.now{background:color-mix(in srgb,var(--team) 14%,transparent);color:#241d17}
+.pc-list .bx{flex:none;width:34px;height:34px;border:3px solid #3a3129;border-radius:4px;background:#fffaf0;display:grid;place-items:center}
+.pc-list li.now .bx{border-color:var(--team)}
+.pc-list svg{width:30px;height:30px;fill:none;stroke:var(--team);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .32s cubic-bezier(.3,.7,.4,1)}
+.pc-list li.on svg{stroke-dashoffset:0}
+/* the pair: a kraft chip and one line */
+.pc-pair{display:flex;align-items:center;gap:12px;margin-top:16px;font:600 28px/1.2 Barlow,sans-serif;color:#3a3129}
+.pc-pair .kt{flex:none;padding:5px 10px 3px;background:var(--kraft-tex,none),var(--kr-kraft,#c9a77a);font:800 28px/1 var(--kr-font-label,"Barlow Condensed");letter-spacing:.08em;color:#241d17;transform:rotate(-2deg);
+  clip-path:polygon(0 6%,5% 0,95% 4%,100% 0,100% 94%,95% 100%,5% 96%,0 100%)}
+/* the buttons: printed blocks, team ink and cream (Gameday main button) */
+.pc-btns{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.pb{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:3px;font:800 28px/1 var(--kr-font-label,"Barlow Condensed");letter-spacing:.03em;text-transform:uppercase;
+  transition:transform .15s cubic-bezier(.3,1.35,.5,1),box-shadow .15s}
+.pb .ic{width:30px;height:30px;flex:none}
+.pb .ic .p1{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.pb .ic .p2{fill:currentColor;opacity:.25}
+/* gold plated (his note 12-08, the thumbnail plates): a gold bevel rim with a dark inner line round the team block, the film icon in gold */
+.pb-film{border:6px solid transparent;border-radius:6px;padding:6px 10px;background:linear-gradient(var(--team),var(--team)) padding-box,linear-gradient(150deg,#fff1bf,#e6bb4f 26%,#8d6619 50%,#f3d27a 70%,#a87b22) border-box;color:#fff;box-shadow:inset 0 0 0 1px rgb(0 0 0/.4),0 2px 0 #6b4c12,2px 5px 8px rgb(14 10 6/.3)}
+.pb-film .ic{color:#f3cf6a}
+.pb-sheet,.pb-back{background:#fffaf0;color:#241d17;box-shadow:inset 0 0 0 3px #3a3129,0 2px 0 #b3a281,2px 5px 8px rgb(14 10 6/.2)}
+.pb:active{transform:translateY(2px);box-shadow:0 0 0 #000}
+.pb:focus-visible{outline:4px solid #FCCF00;outline-offset:4px}
+.pb-sheet.done{background:var(--team2);color:#241d17}
+/* Film: a polaroid style screen with the play name, one link out */
+.pc-film{display:block;text-decoration:none;margin-top:4px}
+.pf-scr{position:relative;display:flex;align-items:flex-end;justify-content:space-between;height:200px;padding:16px;border:10px solid #fffaf0;border-bottom-width:16px;background:linear-gradient(160deg,#1d2a20,#0c120e);
+  box-shadow:1px 2px 0 #cdbf9f,3px 6px 8px rgb(14 10 6/.3);transform:rotate(1deg)}
+.pf-t{font:400 34px/1 Anton,sans-serif;color:#fff;text-transform:uppercase;max-width:70%}
+.pf-scr .ic{width:56px;height:56px}.pf-scr .ic .p1{fill:none;stroke:#fff;stroke-width:1.8}.pf-scr .ic .p2{fill:var(--team)}
+.pf-l{display:block;margin-top:12px;font:600 28px/1.2 Barlow,sans-serif;color:#8a0000;text-decoration:underline;text-underline-offset:4px}
+
+/* motion, round 5 (his note: the pop-outs need better animation and more life).
+   Out: the card is pulled out of the rail tab like a sheet from a folder: it unmasks from the rail edge with a paper
+   overshoot, then its parts land in order: the name strip slaps on, the title stamps, the words rise, the buttons
+   spring. Its top follows the tab you picked (a soft spring). Swap: the old words drop away, the sheet gives a small
+   tug, the new words land in the same order. In: picking the same step again tucks the card back into the rail. */
+#pop{transition:top .45s cubic-bezier(.3,1.25,.45,1)}
+#pop.in .pc-sheet{animation:pc-pull .52s both}
+@keyframes pc-pull{0%{opacity:1;clip-path:inset(-40px 100% -40px -40px);transform:translateX(-46px) rotate(-3deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  62%{clip-path:inset(-40px -60px -40px -40px);transform:translateX(10px) rotate(.4deg);animation-timing-function:cubic-bezier(.5,0,.6,1)}
+  100%{opacity:1;clip-path:inset(-40px -60px -40px -40px);transform:rotate(-.6deg)}}
+#pop.swap .pc-sheet{opacity:1;animation:pc-tug .42s both}
+@keyframes pc-tug{0%{transform:rotate(-.6deg)}30%{transform:translateX(-14px) rotate(-1.6deg)}70%{transform:translateX(5px) rotate(0)}100%{transform:rotate(-.6deg)}}
+#pop.gone .pc-sheet{opacity:1;animation:pc-tuck .3s both cubic-bezier(.55,0,.8,.3)}
+@keyframes pc-tuck{0%{clip-path:inset(-40px -60px -40px -40px);transform:rotate(-.6deg)}100%{clip-path:inset(-40px 100% -40px -40px);transform:translateX(-60px) rotate(-3deg)}}
+#pop.gone{pointer-events:none}
+#pop.dropping .pc-sheet>*{transition:opacity .12s,transform .12s;opacity:0;transform:translateY(10px)}
+/* the parts land one after another (--i is the part's place on the card) */
+#pop.in .pc-sheet>*,#pop.swap .pc-sheet>*{animation:pc-rise .34s calc(.16s + var(--i,0) * .07s) backwards cubic-bezier(.25,1.3,.5,1)}
+#pop.in .pc-strip,#pop.swap .pc-strip{animation:pc-slap .3s .12s backwards cubic-bezier(.3,1.5,.5,1)!important}
+#pop.in .pc-sheet h3,#pop.swap .pc-sheet h3{animation:pc-stamp .3s .2s backwards cubic-bezier(.3,1.4,.5,1)!important}
+#pop.in .pb,#pop.swap .pb{animation:pc-spring .4s calc(.3s + var(--i,0) * .08s) backwards cubic-bezier(.3,1.6,.5,1)}
+@keyframes pc-rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes pc-slap{0%{opacity:0;transform:translate(-10px,-18px) rotate(-9deg) scale(1.35)}100%{opacity:1;transform:rotate(-2deg)}}
+@keyframes pc-stamp{0%{opacity:0;transform:scale(1.22);letter-spacing:.06em}100%{opacity:1;transform:none}}
+@keyframes pc-spring{0%{opacity:0;transform:translateX(-24px) scale(.9)}100%{opacity:1;transform:none}}
+/* the buttons keep moving a little: the film screen on the Watch button blinks its play triangle */
+.pb-film .ic path:nth-of-type(1){transform-origin:16px 15px;animation:pc-beat 1.4s ease-in-out infinite}
+@keyframes pc-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.pb:hover{transform:translateY(-3px) rotate(-.6deg)}
+.static #pop .pc-sheet,#stage.static .pc-sheet{animation:none!important;opacity:1;transform:rotate(-.6deg)}
+.static #pop *,#stage.static #pop *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.pc-sheet,.pc-sheet *{animation:none!important;opacity:1!important}}
+
+/* the title keeps only the kicker and the play name (the band and fact sit on the card and the rail stamp) */
+.slot.h .gh3-band,.slot.h .gh3-fact{display:none}
+/* the open rail: reads show the step name only (no lead face), tool rows carry one line */
+.ts .k-pos .face.nil{display:none}
+.ts .k-tool .wide em{display:none}

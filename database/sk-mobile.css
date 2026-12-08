@@ -5,8 +5,14 @@
    under it), the view chips scroll, every grid is one or two across, the
    picker runs at a phone unit, the play pop-up fills the screen.
    ===================================================================== */
-@media (max-width:759px){
-  html,body{overflow-x:hidden}
+@media (max-width:759px),(pointer:coarse) and (max-height:500px){
+  /* (2026-12-07, the phone pass) also a phone on its side (a touch screen under 500 px tall): the desktop stage scaled to
+     0.43 there and every word fell under 12 px. The page itself scrolls, not the body: with both hidden the body became
+     the scroller, so every "back to the top" (scrollTo) missed and a book opened 3,000 px down its formations. clip keeps
+     the sideways lock without making a scroll box (hidden stays as the fallback for an older Safari). */
+  html,body{overflow-x:hidden;overflow-x:clip}
+  html,body{height:auto}
+  body{min-height:100%}
   /* the picker's own grid (body.sk-pick .wrap) outranks these, so they insist */
   .wrap,body.sk-pick .wrap{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto 1fr!important}
   .rail{display:none!important}

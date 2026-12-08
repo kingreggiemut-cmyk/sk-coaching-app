@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phenom Offense: the section</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The Install's section screen as its OWN screen (his note 2026-12-06): step 2 of the Install click through, between the
+     Formations screen and Play 1, the way the playbook database does it (scheme.js leadStage). Nothing from the play
+     screen's stadium or field. Three ideas, each on a real Vault ground with the section's paper as real props:
+       A  Team table   (grd-table)  hero: the plays draw themselves onto their cards, the run then its play action
+       B  Painted wall (grd-wall)   hero: START WITH THE RUN painted across the blocks, the lamp comes up on it
+       C  Cork board   (grd-cork)   hero: red string pulls from each run to the play action that starts the same
+     Shared with the play screen: only the kit (sticker title, Tab Snap rail, card stock, tape, type). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@800;900&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&family=Oswald:wght@500;600;700&family=Graduate&family=Yellowtail&family=Bowlby+One&family=Permanent+Marker&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../Play Breakdown Test/vendor/tokens.css">
+<link rel="stylesheet" href="../../../Play Breakdown Test/vendor/tabsnap.css">
+<link rel="stylesheet" href="../../../Play Breakdown Test/rail.css">
+<link rel="stylesheet" href="section.css">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<style>.embed #bar{display:none}.embed #wrap{bottom:0}</style>
+</head>
+<body>
+<div id="wrap"><div id="stage" class="loading">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="ui">
+    <div id="hots"></div>
+    <div id="count"><button type="button" class="ct-b" data-go="-1" aria-label="Back to the formations"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span><b>2</b> OF 27</span><button type="button" class="ct-b" data-go="1" aria-label="Next: play 1"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div id="hint" role="status"></div>
+  </div>
+  <div id="railhost"></div>
+  <div class="loadmsg">Setting the room</div>
+</div></div>
+<div id="bar">
+  <span class="kick">SECTION R3</span>
+  <span class="grp" data-g="team"><b>Team</b></span>
+  <span class="grp" data-g="v"><b>Idea</b></span>
+  <span class="scrub"><button id="replay" type="button">Replay</button><input id="t" type="range" min="0" max="1000" value="1000" aria-label="Scrub the entrance"><output id="tv">done</output><button id="dl" type="button">Download PNG</button></span>
+  <div id="built"></div>
+</div>
+<script src="../../../Play Breakdown Test/vendor/paper.js"></script>
+<script src="../../../Play Breakdown Test/vendor/shine.js"></script>
+<script src="../../../Play Breakdown Test/vendor/tabsnap.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/grounds/gen/cork.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/grounds/gen/grounds-b.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/grounds/gen/grounds-a.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/polaroid.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/sticker.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/pennant.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/sk-section-r2/title.js"></script>
+<script src="../../../Play Breakdown Test/data.js"></script>
+<script src="../../install-steps.js"></script>
+<script src="../../../Play Breakdown Test/engine/sk-cards.js"></script>
+<script src="../../../Play Breakdown Test/engine/intro-field.js"></script>
+<script src="../../../Play Breakdown Test/engine/live-play.js"></script>
+<script src="../../../Play Breakdown Test/engine/offense-film.js"></script>
+<script src="../../../Play Breakdown Test/engine/geo.js"></script>
+<script src="../../data/sheet-data.js"></script>
+<script src="../../sheet-store.js"></script>
+<script type="module" src="section.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* net.css: the Kingmaker TV network's changes on the 49ers rotunda (round 7 at the foot; round 6, 2026-12-07, from ck-network-r1). Only what differs from rot.css. */
+/* the glass's own glint, crossing now and then on its own clock */
+.glint{position:absolute;top:-20%;left:0;width:46px;height:140%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.2) 45%,rgba(255,255,255,.32) 50%,rgba(255,255,255,.2) 55%,rgba(255,255,255,0))}
+.pic{will-change:transform}
+/* no backlight popping up on hover: the current set steps forward in white light */
+.set.is-current .halo{background:radial-gradient(ellipse 50% 50% at 50% 48%,rgba(var(--glow),calc(var(--pw,0) * .30)),rgba(var(--glow),0) 100%)}
+.set.is-current .lift{transform:translateZ(84px)}
+.set.is-current .pic{filter:brightness(1.12) saturate(1.05)}
+.set.is-current .glass{box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 28px 2px rgba(255,255,255,.16)}
+.set.is-current .trace{opacity:1;background:conic-gradient(from var(--a,0deg),rgba(255,255,255,.14) 0 60%,rgba(255,255,255,.95) 80%,#fff 86%,rgba(255,255,255,.14) 94%)}
+.set.is-current .nb-in{box-shadow:0 8px 16px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.3)}
+/* the sign a quarter smaller, so the TVs lead */
+.sign{left:510px;top:4px;width:900px;height:225px}
+/* the name bar hangs under the 16:9 glass; the emblem pin sits over its left end */
+.nbar{left:26px;width:410px;height:50px}
+.nb-in{gap:12px;padding:0 16px 0 0}
+.nt{font-size:30px;letter-spacing:.04em}
+/* the emblem pin: enamel in 49ers red, a gold rim, the printed two plate emblem */
+.em{width:62px;height:62px;margin-left:-18px;border-radius:50%;
+  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.42),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 120%,rgba(0,0,0,.35),rgba(0,0,0,0) 60%),var(--team);
+  box-shadow:0 0 0 3px #E0B33A,0 0 0 5px #1a1407,0 7px 12px rgba(0,0,0,.55),inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.22)}
+.em svg{width:48px;height:48px;overflow:visible;fill:none;stroke:none}
+.em .p1,.em .p1 *{fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.em .p2,.em .p2 *{fill:rgba(255,255,255,.3);stroke:none}
+.em .e-cell{fill:#E0B33A!important;stroke:none!important}
+/* each emblem keeps one small part moving (idle, slow, never in step) */
+.em .idle{transform-box:fill-box;transform-origin:50% 50%}
+.e-page{transform-origin:0 50%!important;animation:e-page 5.2s ease-in-out infinite}
+.e-tick{animation:e-glint 3.6s ease-in-out infinite}
+.e-card{animation:e-flip 6s ease-in-out infinite}
+.e-strike{animation:e-strike 3s cubic-bezier(.65,0,.35,1) infinite}
+.e-cell{animation:e-blink 1.6s steps(2,jump-none) infinite}
+.e-run{animation:e-run 3.4s ease-in-out infinite}
+.e-pin{animation:e-bob 3.8s ease-in-out .6s infinite}
+.e-num{animation:e-glint 4.4s ease-in-out 1s infinite}
+@keyframes e-page{0%,70%,100%{transform:scaleX(1)}82%{transform:scaleX(-.15)}90%{transform:scaleX(1)}}
+@keyframes e-flip{0%,78%,100%{transform:scaleX(1)}86%{transform:scaleX(.05)}94%{transform:scaleX(1)}}
+@keyframes e-strike{0%,60%,100%{transform:translate(0,0)}75%{transform:translate(2.4px,-2.4px)}85%{transform:translate(0,0)}}
+@keyframes e-run{0%,100%{transform:translate(0,0)}50%{transform:translate(1.4px,-1.6px)}}
+@keyframes e-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes e-glint{0%,60%,100%{opacity:1}75%{opacity:.25}}
+@keyframes e-blink{0%{opacity:1}100%{opacity:.3}}
+.static .em .idle{animation:none}
+/* one Map tile top left, the Tab Snap rail's paper with only the Map row in it */
+#mapHost{z-index:30;opacity:0;transform:translateX(-30px);transition:opacity 260ms var(--out),transform 320ms var(--out)}
+#mapHost.on{opacity:1;transform:none}
+#mapHost:not(.on) .ts{pointer-events:none}
+#mapHost .ts{left:28px;top:28px}
+#mapHost .rail{padding:16px 0 10px}
+#mapHost .zone.home{margin:0 10px;padding:0;border:0}
+#mapHost .zone.home .row.out{height:76px;margin:0}
+#mapHost .k-map .in{width:112px;gap:5px}
+#mapHost .k-map .ic{width:38px;height:38px}
+#mapHost .lb{font-size:28px}
+#mapTile:active .in{transform:scale(.92)!important;transition-duration:60ms}
+#mapTile:active{filter:brightness(.96)}
+.pushed #mapHost{visibility:hidden}
+.map-tip{position:absolute;left:176px;top:40px;width:340px;padding:14px 18px 15px;border-radius:4px;opacity:0;transform:translateX(-6px);pointer-events:none;
+  background:#fbf6ea;color:#0C1B3D;box-shadow:2px 3px 0 #b3a281,8px 14px 26px rgb(3 7 18/.5);transition:opacity 160ms var(--out),transform 220ms var(--out)}
+.map-tip.on{opacity:1;transform:none}
+.map-tip b{display:flex;align-items:center;gap:10px;font:800 30px/1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.03em}
+.map-tip kbd{font:800 20px/1 "Barlow Condensed";padding:4px 7px 2px;border:2px solid currentColor;border-radius:5px}
+.map-tip span{display:block;margin-top:6px;font:600 28px/1.15 Barlow}
+#upKey{top:946px}
+
+/* ================= round 7 (2026-12-07, his OK on my notes) ================= */
+/* every area on its own ground, so the wall is not one cream colour: Story 49ers red, Install the cream playbook paper,
+   All Plays a dark film room, Attack It a chalkboard, Call Sheet the laminated sheet on a dark table, Drives the field,
+   Board cork, History & Personnel gold jersey mesh */
+.s-all{background:radial-gradient(ellipse 90% 80% at 50% 30%,#1b2a48,#0b1224 75%)}
+.s-all::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,rgba(0,0,0,0) 2px 5px)}
+.s-all .h{color:#F1E8D4}
+.s-all .c .art{border:6px solid #e9e2d0;box-shadow:0 8px 14px rgba(0,0,0,.5)}
+.s-all .c span{color:#d8cfbb}
+.s-ans{background:radial-gradient(ellipse 90% 80% at 45% 35%,#2f4038,#1a2621 80%)}
+.s-ans::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 30% 12% at 25% 20%,rgba(255,255,255,.06),rgba(255,255,255,0)),radial-gradient(ellipse 40% 14% at 70% 75%,rgba(255,255,255,.05),rgba(255,255,255,0))}
+.s-ans .lk,.s-ans .lc{color:#c9d2c4}
+.s-drives{background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 182px,rgba(255,255,255,.55) 182px 190px),repeating-linear-gradient(90deg,#3f7d3a 0 95px,#46863f 95px 190px)}
+.s-drives .h{color:#fff;text-shadow:0 4px 8px rgba(0,0,0,.4)}
+.s-pers{background:radial-gradient(circle,rgba(0,0,0,.16) 2px,rgba(0,0,0,0) 2.6px) 0 0/12px 12px,radial-gradient(ellipse 90% 80% at 40% 35%,#C9AE78,#A88A50 80%)}
+.s-pers .p b{color:#1B1712}
+.s-pers .p li{color:#3a2f1e}
+/* Story's word whole, clear of the photo */
+.s-story .word{font-size:470px;top:70px}
+/* on the TV only what reads at wall size: the big numbers, titles and pictures. The small words stay for the full screen */
+.tv .s-install li,.tv .s-all .c span,.tv .s-sheet .cell span,.tv .s-pers li,.tv .s-drives .st em{visibility:hidden}
+.tv .s-all .cards{top:210px;grid-template-columns:repeat(6,270px);gap:34px 20px}
+.tv .s-all .c .art{height:210px}
+/* the emblem enamels: red (white print), gold and white (ink print) */
+.em.c-gold{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.5),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 120%,rgba(0,0,0,.3),rgba(0,0,0,0) 60%),#C9A66A;
+  box-shadow:0 0 0 3px #AA0000,0 0 0 5px #1a1407,0 7px 12px rgba(0,0,0,.55),inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.3)}
+.em.c-white{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.9),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 120%,rgba(0,0,0,.22),rgba(0,0,0,0) 60%),#F4EBD6}
+.em.c-gold .p1,.em.c-gold .p1 *,.em.c-white .p1,.em.c-white .p1 *{stroke:#1B1712}
+.em.c-gold .p2,.em.c-gold .p2 *{fill:rgba(255,255,255,.45)}
+.em.c-white .p2,.em.c-white .p2 *{fill:rgba(170,0,0,.28)}
+.em .e-mic{fill:#E0B33A!important;stroke:none!important}
+.em.c-gold .e-cell{fill:#AA0000!important}
+.e-mic{animation:e-blink 1.4s steps(2,jump-none) infinite}
+.e-draw{stroke-dasharray:1;animation:e-draw 3.6s cubic-bezier(.65,0,.35,1) infinite}
+.e-sway{transform-origin:50% 0!important;animation:e-sway 3.2s ease-in-out infinite}
+@keyframes e-draw{0%{stroke-dashoffset:1}45%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.4}}
+@keyframes e-sway{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(.8px) scaleY(1.25)}}
+.static .e-draw{stroke-dashoffset:0}
+/* round 7 fixes after the first shot */
+.s-story .word{font-size:430px;top:90px}
+.s-story .pol{left:1160px}
+.tv .s-install li{visibility:visible;font:400 52px/1.1 Anton;padding:16px 0}
+.tv .s-install li:nth-child(n+4){display:none}
+.tv .s-all .c span{display:none}
+
+/* Attack It (2026-12-07): the film room's own look on the TV: the Bulldogs table, the title on team tape, the questions on
+   a cream call sheet in their three groups */
+.s-atk{background:radial-gradient(ellipse 90% 80% at 45% 30%,#7d3646,#4a1a25 80%)}
+.s-atk .tp{position:absolute;left:110px;top:70px;padding:6px 46px 0;font:400 150px/170px Anton;color:#FBF6EA;background:#702e3e;rotate:-1.6deg;
+  box-shadow:0 0 0 4px color-mix(in srgb,#702e3e,#f6eedb 45%),6px 12px 20px rgba(0,0,0,.45);clip-path:polygon(0 4%,2% 0,98% 6%,100% 0,100% 96%,98% 100%,2% 94%,0 100%)}
+.s-atk .qs{position:absolute;left:110px;right:110px;top:330px;bottom:90px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:44px 40px;
+  background:radial-gradient(130% 90% at 18% 10%,#fffaf0,#f3ecdd 60%,#ebe1cb);box-shadow:8px 16px 30px rgba(0,0,0,.5);rotate:-.4deg}
+.s-atk .gb{display:flex;justify-content:space-between;padding:14px 22px 8px;background:#702e3e;color:#FBF6EA;font:800 56px/1 "Barlow Condensed";letter-spacing:.08em}
+.s-atk .gb em{font:400 60px/1 Anton;font-style:normal;color:#c2c5c8}
+.s-atk .q{margin-top:26px;padding-left:8px;font:400 62px/1.05 Anton;color:#2c241d}
+/* Drives: the first script's calls as stickers up a strip of turf */
+.s-drv{background:repeating-linear-gradient(0deg,transparent 0 186px,rgb(255 255 255/.32) 186px 192px),radial-gradient(ellipse 90% 80% at 50% 40%,#3f7a3a,#1f4a20 85%)}
+.s-drv .tp{position:absolute;left:90px;top:60px;padding:6px 40px 0;font:400 120px/140px Anton;color:#FBF6EA;background:#702e3e;rotate:-1.6deg;box-shadow:0 10px 20px rgb(0 0 0/.4)}
+.s-drv .spine{position:absolute;left:1046px;top:340px;bottom:80px;width:22px;background:#FCCF00;border-radius:11px}
+.s-drv .st{position:absolute;left:820px;width:620px;height:150px;display:flex;align-items:center;gap:22px;padding:0 26px;box-sizing:border-box;border:12px solid #fff;border-radius:30px;
+  background:#702e3e;color:#FBF6EA;box-shadow:4px 14px 18px rgb(0 0 0/.45)}
+.s-drv .st b{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#FBF6EA;color:#702e3e;font:400 58px/1 Anton}
+.s-drv .st span{font:400 62px/1 Anton}
+.s-drv .st.cn{left:200px;width:560px;height:130px;background:#2c8a47;rotate:-2deg}
+.s-drv .st.cn b{color:#2c8a47}
+.s-drv .st.cn span{font-size:52px}
+/* History & Personnel: The Desk in small (the tape bars at true length, the position stickers) */
+.s-hp{background:radial-gradient(ellipse 90% 80% at 50% 40%,#5a2230,#2a0f16 85%)}
+.s-hp .tp{position:absolute;left:90px;top:60px;padding:6px 40px 0;font:400 104px/124px Anton;color:#FBF6EA;background:#702e3e;rotate:-1.6deg;box-shadow:0 10px 20px rgb(0 0 0/.4);z-index:2}
+.s-hp .sh{position:absolute;left:110px;top:230px;width:1180px;height:620px;padding:40px 50px;box-sizing:border-box;background:#f3ecdd;rotate:-.6deg;box-shadow:6px 16px 26px rgb(0 0 0/.5)}
+.s-hp .sh b{display:block;font:400 72px/1 Anton;color:#702e3e}
+.s-hp .tb{height:120px;margin-top:40px;background:#702e3e;display:flex;align-items:center;padding-left:34px;box-sizing:border-box;clip-path:polygon(0 4%,99% 0,100% 50%,98.6% 100%,.6% 96%,0 60%)}
+.s-hp .tb.w{width:1000px}.s-hp .tb.o{width:408px;background:#6d7178}
+.s-hp .tb span{font:400 84px/1 Anton;color:#FBF6EA}
+.s-hp .sh i{display:block;margin-top:14px;font:800 54px/1 "Barlow Condensed";font-style:normal;letter-spacing:.08em;color:#6e5f4c}
+.s-hp .pk{position:absolute;left:1360px;top:230px;width:460px;display:flex;flex-wrap:wrap;gap:26px}
+.s-hp .pk span{width:200px;height:120px;display:grid;place-items:center;border:12px solid #fff;border-radius:26px;box-sizing:border-box;background:#f3ecdd;color:#702e3e;font:400 72px/1 Anton;box-shadow:4px 14px 18px rgb(0 0 0/.45)}
+.s-hp .pk span.on{background:#702e3e;color:#FBF6EA}
+/* the channels (2026-12-08): one thing big (the play, the question, the position), the deep dive frame, the coach */
+.scene-wrap.tv{position:absolute;inset:0}
+.s-one{background:radial-gradient(ellipse 90% 80% at 50% 40%,#5a2230,#2a0f16 85%)}
+.s-one .tp{position:absolute;left:90px;top:60px;padding:6px 40px 0;font:400 104px/124px Anton;color:#FBF6EA;background:#702e3e;rotate:-1.6deg;box-shadow:0 10px 20px rgb(0 0 0/.4);z-index:2}
+.s-one .big{position:absolute;left:110px;top:260px;width:980px;font:400 156px/1 Anton;color:#FBF6EA;text-transform:uppercase}
+.s-one .sub{position:absolute;left:114px;bottom:110px;width:960px;font:800 68px/1.1 "Barlow Condensed";letter-spacing:.05em;color:#f0c9d3;text-transform:uppercase}
+.s-one .pc{position:absolute;left:1120px;top:280px;width:720px;padding:24px;background:#f3ecdd;rotate:1.6deg;box-shadow:6px 16px 26px rgb(0 0 0/.5)}
+.s-one .pc .art img{display:block;width:100%;height:auto}
+.s-poster img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-poster .stk{position:absolute;left:80px;bottom:80px;display:flex;align-items:center;gap:30px;padding:18px 40px;background:#702e3e;border:14px solid #fff;border-radius:34px;rotate:-2deg;box-shadow:6px 16px 24px rgb(0 0 0/.5)}
+.s-poster .stk b{font:400 84px/1 Anton;color:#FBF6EA}.s-poster .stk span{font:400 96px/1 Anton;color:#FBF6EA;white-space:nowrap}
+.s-poster .stk i{font:400 80px/1 Anton;font-style:normal;padding:8px 22px 4px;border-radius:12px;background:#FBF6EA;color:#702e3e}
+/* the Board TV: the Scout Wall in small (screens/board), the framed cork from the Vault grounds */
+.s-pinb{background:#b98a5a url(img/board-cork.jpg) center/cover;box-shadow:inset 0 0 0 40px #702e3e,inset 0 0 0 46px #3e1620,inset 0 0 50px 50px rgb(40 15 0/.45)}
+.s-pinb svg{position:absolute;inset:0;width:100%;height:100%}
+.s-pinb svg path{fill:none;stroke:#b3262e;stroke-width:9;filter:drop-shadow(5px 8px 3px rgb(0 0 0/.35))}
+.s-pinb .hub{position:absolute;left:960px;top:565px;width:250px;height:180px;margin:-90px 0 0 -125px;display:grid;place-items:center;background:#fbf6ea;border-radius:40px;rotate:-4deg;box-shadow:0 10px 20px rgb(0 0 0/.45)}
+.s-pinb .hub img{width:210px}
+.s-pinb .tg{position:absolute;transform:translate(-50%,-50%);padding:10px 34px 2px;background:#fbf6ea;border-bottom:12px solid var(--tc);font:400 80px/1.05 Anton;color:var(--tc);white-space:nowrap;box-shadow:0 8px 14px rgb(0 0 0/.4);z-index:2}
+.s-pinb .pol{position:absolute;width:260px;padding:14px 14px 0;background:#fbf8f0;box-shadow:4px 12px 18px rgb(0 0 0/.45)}
+.s-pinb .pol .art{background:#111;aspect-ratio:1/1;overflow:hidden}.s-pinb .pol .art img{width:100%;height:100%;object-fit:cover;display:block}
+.s-pinb .pol span{display:block;padding:8px 0 10px;font:400 38px/1 Anton;color:#1d1410;text-align:center}
+.s-pinb .pol::before{content:"";position:absolute;left:50%;top:-12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 40%),#c2262e;box-shadow:0 4px 6px rgb(0 0 0/.5);z-index:2}
+

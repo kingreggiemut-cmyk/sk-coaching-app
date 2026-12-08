@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phenom Offense: The Story</title>
+<meta name="claude:search" content="A design board with three ways to present one embedded history video as the hero of a football scheme site's Story section. Switch between a big TV screen with a lifted player cut-out, a giant die cut word the screen breaks through, and a desk with a stock sheet, a curtain reveal and a polaroid. A scrubber replays each entrance and a button saves the frame as a PNG.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Story round 1 (Scheme Kings, the Phenom Offense Site): the one video in the Story section, the deep dive (MSU Phenom
+     Deep Dive, 2:40, https://youtu.be/ut3el7ZR0AI), presented three ways from the Vault:
+     A The Big Screen (the TV network's set grown to full size, the name bar, the sky, hp-spot Lift out),
+     B Through the Word (hp-spot Word: die cut PHENOM, the doors swing, the screen breaks through; hp-type Fold title),
+     C The Desk (sk-hp-r1 A ground, stock sheet and kraft tape, hp-story Curtain, the polaroid).
+     The board plays a clip of his footage in the screen (a published board cannot frame YouTube); in the site the
+     screen is the YouTube player. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+</head>
+<body>
+<div id="wrap"><div id="stage" class="v-a">
+  <div id="ground"><canvas id="sky" width="1920" height="1080"></canvas></div>
+  <div id="scene"></div>
+  <button id="back" type="button" data-help="Back to the Mississippi State TV wall."><i class="tape"></i>&lsaquo; BACK</button>
+</div></div>
+<div id="help" hidden></div>
+<div id="bar">
+  <div class="opts">
+    <button type="button" data-v="a"><b>A</b> The Big Screen</button>
+    <button type="button" data-v="b"><b>B</b> Through the Word</button>
+    <button type="button" data-v="c"><b>C</b> The Desk</button>
+  </div>
+  <div class="scrub">
+    <button id="pp" type="button" aria-label="Play or pause the entrance">&#9654;</button>
+    <input id="sc" type="range" min="0" max="1" step="0.01" value="0" aria-label="Scrub the entrance">
+    <span id="tc">0.0 s</span>
+  </div>
+  <p id="built"></p>
+  <button id="dl" type="button">Download PNG</button>
+</div>
+<script src="story.js"></script>
+</body>
+</html>

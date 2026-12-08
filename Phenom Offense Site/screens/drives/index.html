@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phenom Offense: Drives</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Phenom Offense Drives: copied forward from the Vault's sk-drives-r2 by src/build-drives.py. In the network it runs
+     with ?embed=1 (no test bar, Back goes to the wall). Drives round 2 (his notes 2026-12-07): A Up the field on the play breakdown field itself (Play Breakdown Test ?drive,
+     in a frame under the builder), every call a Vault sticker (lib/sticker.js) that you peel off the sheet and stick
+     down on the turf. The wiring of scheme-database/scheme.js kept. ?open=<drive id>|new. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../Play Breakdown Test/vendor/tokens.css">
+<link rel="stylesheet" href="drives.css">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="wrap"><div id="stage" class="loading">
+  <div id="ground"></div>
+  <div id="ui"></div>
+  <div id="bx" hidden></div>
+  <div id="help" hidden></div>
+  <div id="hint" role="status"></div>
+  <div class="loadmsg">Opening the script rack</div>
+</div></div>
+<div id="bar">
+  <span class="kick">PHENOM OFFENSE: DRIVES</span>
+  <span class="grp"><button id="openb" type="button">Open the builder</button><button id="reset" type="button">Reset the scripts</button><button id="dl" type="button">Download PNG</button></span>
+  <span class="keys">Click a script to open it in the builder. In the builder: drag a sticker off the sheet onto the field, click a call to branch it, drag the field to move, scroll to zoom.</span>
+  <div id="built"></div>
+</div>
+<script src="../../../Play Breakdown Test/vendor/paper.js"></script>
+<script src="../../../Play Breakdown Test/vendor/shine.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/ui/labels.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/sticker.js"></script>
+<script>window.GD = { parts: {}, kit: {}, register() {} };</script>
+<script src="../../../Style Vault/kits/kr-ui/gameday-r3/parts/main-button.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/grounds/gen/cork.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/grounds/gen/grounds-b.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/grounds/gen/grounds-a.js"></script>
+<script src="../../../Play Breakdown Test/data.js"></script>
+<script src="../../../Play Breakdown Test/engine/sk-cards.js"></script>
+<script src="../../../Play Breakdown Test/engine/geo.js"></script>
+<script type="module" src="drives.js"></script>
+</body>
+</html>

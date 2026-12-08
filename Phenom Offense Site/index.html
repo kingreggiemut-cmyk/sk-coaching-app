@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phenom Offense: the Mississippi State network</title>
+<!--
+  THE PHENOM OFFENSE SITE (2026-12-07, local only). The Scheme Kings TV network (Style Vault kits/kr-ui/sk-rotunda-r3,
+  THE default) is the main navigation: the climb (first visit only, no map, college logos) lands on the wall of eight TVs,
+  and each built area opens its screen over the wall:
+    #install     the formations (sk-forms-r1, copied to screens/forms)
+    #install/N   section N's lead in (sk-section-r3, copied to screens/section)
+    #play/<id>   the play breakdown (Play Breakdown Test, embed mode)
+    #plays       All Plays (sk-plays-r1, copied to screens/plays)
+    #sheet       the call sheet (sk-sheet-r1, copied to screens/sheet)
+  Data: src/build-site.py -> data/net-data.js, data/sheet-data.js (from Play Breakdown Test/data.js).
+  Runs from the Scheme Kings Playbook folder (the screens load the Style Vault libs and the Play Breakdown Test engine).
+  URL: ?climb=1 plays the climb again  ?t=<seconds> freezes the climb  ?static=1
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Style Vault/kits/kr-ui/lib/ui/tokens.css">
+<link rel="stylesheet" href="../Style Vault/kits/kr-ui/lib/nav/tabsnap.css">
+<link rel="stylesheet" href="./rot.css">
+<link rel="stylesheet" href="./net.css">
+<link rel="stylesheet" href="./site.css">
+<script src="../Style Vault/kits/kr-ui/lib/ui/phone.js"></script>
+<script src="../Style Vault/kits/kr-ui/lib/ui/paper.js"></script>
+<script src="../Style Vault/kits/kr-ui/lib/nav/corner.js"></script>
+<script src="./grounds-a.js"></script>
+<script src="./grounds-b.js"></script>
+<script src="./shine.js"></script>
+<script src="./finish2.js"></script>
+<script src="./sign.js"></script>
+<script src="./sk-cards.js"></script>
+<script src="./data/net-data.js"></script>
+<script src="./data/attack-data.js"></script>
+<script src="./screens/hp/hp-data.js"></script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="sky" width="1920" height="1080"></canvas>
+  <canvas id="stars" width="1920" height="1080"></canvas>
+  <div id="view"><div id="world"></div></div>
+  <canvas id="lgfx" width="1920" height="1080"></canvas>
+  <div class="vig"></div>
+  <canvas class="sign" id="sign" width="1200" height="300" role="img" aria-label="Phenom Offense"></canvas>
+  <div id="toast" role="status"></div>
+</div>
+<iframe class="scr" id="scrA" title="Phenom Offense" src="about:blank" allow="fullscreen"></iframe>
+<iframe class="scr" id="scrB" title="Phenom Offense" src="about:blank" allow="fullscreen"></iframe>
+<script src="./net.js"></script>
+</body>
+</html>

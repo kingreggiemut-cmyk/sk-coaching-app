@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Breakdown Test: Mississippi State</title>
+<!-- The FIELD for the play screen, round 2 (2026-12-06; round 1 is sk-play-field-r1): one papercraft scene, one camera, one lamp. Round 2: a flatter camera (33.5 deg), parallax on the pop-up pieces, a stepped bowl with a press box, a printed night sky and a framed board, the stadium as a slot template (stadium-generic.js). A printed card field
+     lies on a printed ground; pop-up card stands, a video board, light towers and pennants fold up in the distance and
+     sit in the lens blur. Everything team specific comes from one team spec (field.js, TEAMS). The play is the site's own
+     engine (engine/, unchanged), projected through the same three.js camera that draws the field. The rail and the title
+     are the round 2 pieces, here as static context. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@800;900&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&family=Graduate&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/tokens.css">
+<link rel="stylesheet" href="vendor/labels.css">
+<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="vendor/tabsnap.css">
+<link rel="stylesheet" href="pop.css">
+<link rel="stylesheet" href="rail.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<style>.embed #bar{display:none}.embed #wrap{bottom:0}
+/* the install counter (sk-forms-r1 #count), top right corner, in the face cam box (his call 12-07: they do not need to see the clicks), in the network's install only */
+#count{position:absolute;right:16px;top:16px;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:6px;background:#FBF6EA;pointer-events:auto;
+  box-shadow:0 3px 0 #cdbf9f,4px 10px 16px rgb(0 0 0/.5);font:800 28px/1 "Barlow Condensed";letter-spacing:.1em;color:#241d17;z-index:6}
+#count b{font:400 34px/1 Anton;color:var(--team)}
+/* the network's full screen tab (lib/nav/corner.js) owns the corner: the counter sits beside it (2026-12-08) */
+.embed #count{right:92px}
+#count .ct-b{all:unset;cursor:pointer;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--team);transition:transform .15s cubic-bezier(.3,1.5,.5,1)}
+#count .ct-b svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#count .ct-b:hover{transform:scale(1.08)}#count .ct-b:active{transform:scale(.94)}</style>
+</head>
+<body>
+<div id="wrap"><div id="stage" class="loading">
+  <canvas id="scene" width="1920" height="1080"></canvas>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+  <div id="ui"></div>
+  <div id="pop" aria-live="polite"><div class="pc-sheet"></div></div>
+  <div id="railhost"></div>
+</div></div>
+<div id="bar">
+  <span class="kick">BREAKDOWN TEST</span>
+  <span class="grp" data-g="play"><b>Play</b></span>
+  <span class="grp" data-g="team"><b>Team</b></span>
+  <span class="grp" data-g="title"><b>Title</b></span>
+  <span class="grp" data-g="step"><b>Step</b></span>
+  <span class="scrub"><button id="play" type="button">Pause</button><button id="replay" type="button">Replay</button><button id="par" type="button">Parallax on</button><input id="t" type="range" min="0" max="1000" value="0" aria-label="Scrub the play"><output id="tv">0.0 s</output></span>
+  <div id="built"></div>
+</div>
+<script>window.GD = { parts: {}, kit: {}, register(id, def) { this.parts[id] = Object.assign({ id }, def); } };</script>
+<script src="vendor/paper.js"></script>
+<script src="vendor/shine.js"></script>
+<script>if (/[?&]static/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) KRShine.still && KRShine.still(true);</script>
+<script src="vendor/labels.js"></script>
+<script src="vendor/sticker.js"></script>
+<script src="vendor/header.js"></script>
+<script src="vendor/core.js"></script>
+<script src="vendor/tabsnap.js"></script>
+<script src="vendor/pennant.js"></script>
+<script src="title.js"></script>
+<script src="data.js"></script>
+<script src="engine/sk-cards.js"></script>
+<script src="engine/intro-field.js"></script>
+<script src="engine/live-play.js"></script>
+<script src="engine/offense-film.js"></script>
+<script src="engine/staging.js"></script>
+<script src="engine/staging-wide.js"></script>
+<script src="engine/staging-yoff.js"></script>
+<script src="engine/staging-dstack.js"></script>
+<script src="engine/staging-bunch.js"></script>
+<script src="engine/deepen.js"></script>
+<script src="engine/geo.js"></script>
+<script src="engine/heat.js"></script>
+<script src="../Phenom Offense Site/data/sheet-data.js"></script>
+<script src="../Phenom Offense Site/sheet-store.js"></script>
+<script src="../Phenom Offense Site/install-steps.js"></script>
+<script type="module" src="field.js"></script>
+</body>
+</html>

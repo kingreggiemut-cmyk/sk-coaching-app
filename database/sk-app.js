@@ -25,7 +25,8 @@ const SKG = SK_GAMEKEY ? '_' + SK_GAMEKEY : '', SKPRE = SK_GAMEKEY ? SK_GAMEKEY 
 const PAGE = 200; let SHOWN = PAGE; let SORT = 'az';
  let FAMPICK = null, CONCEPT = null, SIDE = (typeof SK_SIDE !== 'undefined' ? SK_SIDE : 'O');
 /* the college pages land on their installs (the offense got its first, the Veer N Shoot, 2026-09-21); the Madden pages land on the playbooks as before */
-let IDX = null, VIEW = 'schemes', FAM = null, SET = null, TYPE = 'all', Q = '', BOOK = null;
+/* (2026-12-08) College Football opens on the Playbooks front page: its Schemes section is the Scheme Room now (console.js SK_ROOM) */
+let IDX = null, VIEW = SK_GAMEKEY ? 'schemes' : 'books', FAM = null, SET = null, TYPE = 'all', Q = '', BOOK = null;
 const CARDS = new Map();                    // setKey -> geometry
 const SAVED = new Set(JSON.parse(localStorage.getItem('sk_saved' + SKG) || '[]'));
 const saveStars = () => { try { localStorage.setItem('sk_saved' + SKG, JSON.stringify([...SAVED])); localStorage.setItem('sk_saved_meta' + SKG, JSON.stringify(SAVEDMETA)); } catch(e){} };
@@ -195,11 +196,16 @@ async function boot(){
   { const q=new URLSearchParams(location.search), k=q.get('scheme');
     if(k&&SCHEMES.some(s=>s.key===k)){ await ensureScheme(k); VIEW='schemes'; SCHEME=k; SEC=q.get('sec')||'home'; } }
   /* back to where he was in this tab (see REOPEN WHERE YOU LEFT OFF) */
-  { const pl = new URLSearchParams(location.search).get('scheme') ? null : placeRead();
+  /* (2026-12-08) ?view=books (the Scheme Room's DATABASE tile) opens that view fresh; an old ?group= link goes to its pack in the Scheme Room */
+  const VQ=new URLSearchParams(location.search), VQV=VQ.get('view');
+  if(window.SK_ROOM&&VQ.get('group')&&!VQ.get('scheme')){ SK_ROOM(SK_ROOM_PACK(VQ.get('group'))); return; }
+  if(VQV&&['books','formations','plays','saved'].includes(VQV)) VIEW=VQV;
+  { const pl = (new URLSearchParams(location.search).get('scheme')||VQV) ? null : placeRead();
     if(pl){ try{ if(pl.SCHEME&&SCHEMES.some(s=>s.key===pl.SCHEME)){ await ensureScheme(pl.SCHEME); SCHEME=pl.SCHEME; SEC=pl.SEC||'home'; INSTALL=pl.INSTALL||0; }
         if(pl.VIEW&&!(pl.VIEW==='search'&&!pl.Q)) VIEW=pl.VIEW; FAM=pl.FAM||null; SET=pl.SET||null; TYPE=pl.TYPE||'all'; BOOK=pl.BOOK||null; SORT=pl.SORT||SORT; SHOWN=Math.max(PAGE,pl.SHOWN||PAGE); FAMPICK=pl.FAMPICK||null; CONCEPT=pl.CONCEPT||null; Q=pl.Q||'';
         if(Q){ $('#q').value=Q; const qc=$('#qclear'); if(qc) qc.hidden=false; } PLACE_BACK=pl; }catch(e){} } }
-  const placeHome=()=>{ VIEW='schemes'; FAM=SET=BOOK=FAMPICK=CONCEPT=null; TYPE='all'; Q=''; SCHEME=null; PLACE_BACK=null; };
+  if(!SK_GAMEKEY&&VIEW==='schemes'&&!SCHEME) VIEW='books';   /* the old picker is the Scheme Room now: a saved place there opens the front page */
+  const placeHome=()=>{ VIEW=SK_GAMEKEY?'schemes':'books'; FAM=SET=BOOK=FAMPICK=CONCEPT=null; TYPE='all'; Q=''; SCHEME=null; PLACE_BACK=null; };
   if(sectionOf(VIEW)!=='schemes'||SCHEME) await ensureIndex();
   if(PLACE_BACK&&BOOK&&IDX&&!IDX.books.some(b=>b.key===BOOK)) placeHome();
   buildRail(); try{ render(); }catch(e){ if(!PLACE_BACK) throw e; placeHome(); buildRail(); render(); }   /* a place that no longer draws falls back to the front door */
@@ -739,138 +745,6 @@ function playFacts(p,g){
   if(men.some(m=>m.mot||m.mpath)) out.push('pre-snap motion');
   return out;
 }
-/* ---------------- run it, and change it ----------------
-   hot-routes.json (build-hot-routes.js) carries the game's own 136 hot
-   routes, each already resolved to real geometry, bucketed into the four
-   positions the game itself names: outside receiver, slot, tight end, back. */
-let HOTR=null;
-async function hotRoutes(){
-  if(HOTR) return HOTR;
-  try{ HOTR=await (await fetch('hot-routes.json')).json(); }catch(e){ HOTR={routes:[],choices:[],menu:{}}; }
-  HOTR.byKey=new Map(HOTR.routes.map(r=>[r.key,r]));
-  HOTR.choiceBy=new Map((HOTR.choices||[]).map(c=>[c.key,c]));
-  return HOTR;
-}
-/* THE DEFENSIVE MENU, and it is measured rather than shipped. The game has no
-   defensive hot-route asset at all: all 136 HotRouteDefine records are
-   offensive routes, and none of the six dumps carries a DefHotRoute, audible
-   or coverage-adjust record. So def-adjust.json (build-def-adjust.js) is built
-   from what the game actually asks each position to do across every defensive
-   play, at the rate it asks: an end rushes on 90% of his snaps, a corner plays
-   man on 36% and a deep third on 30%, a nose tackle does almost nothing else
-   but rush. Every option is a job that exists in the data, drawn with the
-   geometry the cards already use. */
-let DEFADJ=null;
-async function defAdjust(){
-  if(DEFADJ) return DEFADJ;
-  try{ DEFADJ=await (await fetch('def-adjust.json')).json(); }catch(e){ DEFADJ={positions:{}}; }
-  DEFADJ.byKey=new Map();
-  for(const [pos,list] of Object.entries(DEFADJ.positions||{}))
-    (list||[]).forEach((o,i)=>{ o.key=pos+':'+i; DEFADJ.byKey.set(o.key,o); });
-  return DEFADJ;
-}
-/* the tile carries the game's own position; where it fell back to geometry a
-   bare S is read as a strong safety, which is the wider of the two */
-const DEFFALL={S:'SS'};
-function defPosOf(p,i){
-  const shape=FORMS&&FORMS[slug(p.family)+'__'+slug(p.set)];
-  const q=shape&&shape[i]; const raw=(q&&q.p)||null;
-  if(!raw) return null;
-  const pos=DEFFALL[raw]||raw;
-  return (DEFADJ&&DEFADJ.positions&&DEFADJ.positions[pos])?pos:null;
-}
-/* put one defender on a different job. The underneath side rule from the card
-   build applies here too: he plays the flat on the side he is standing on. */
-function applyDef(m,o){
-  const rd=v=>Math.round(v*10)/10;
-  delete m.zone; delete m.zk; delete m.zj; delete m.man; delete m.rush; delete m.pts; delete m.gap;
-  if(o.kind==='rush'){
-    m.rush=1;
-    m.pts=[[rd(-Math.sign(m.x||1)*1.1),rd(-Math.min(4.6,3.0+Math.max(0,m.y-1.2)*0.18))]];
-    m.lb='Rush the passer'; return;
-  }
-  if(o.kind==='man'){ m.man=0; m.lb='Man coverage'; return; }
-  if(!o.at) return;
-  let zx=o.at[0];
-  if(o.family!=='deep'&&Math.abs(m.x)>5&&Math.abs(zx)>5&&Math.sign(zx)!==Math.sign(m.x)) zx=-zx;
-  m.zone=[rd(zx-m.x),rd(o.at[1]-m.y),o.at[2],o.at[3]];
-  m.zk=o.family; m.zj=o.job; m.lb=o.label;
-}
-/* WHICH MENU A MAN GETS. The game's own position wins wherever he stands, so
-   a tight end split outside still gets the tight end's routes. Only among the
-   receivers on his own side does width decide outside from slot, which is what
-   makes the inverted sets read right: in 54 of 706 formation sides a tight end
-   is split WIDER than the receiver, so widest does not mean outside. */
-function bucketOf(p,g,i){
-  const m=g.men[i]; if(!m||m.qb) return null;
-  const shape=FORMS&&FORMS[slug(p.family)+'__'+slug(p.set)];
-  const pos=shape&&shape[i]&&shape[i].p;
-  if(pos==='OL') return null;
-  if(pos==='TE') return 'TE';
-  if(pos==='RB'||pos==='FB') return 'RB';
-  if(pos==='QB') return null;
-  const wr=[];
-  if(shape) shape.forEach((s,j)=>{ if(s.p==='WR'&&Math.sign(s.x)===Math.sign(m.x)) wr.push(j); });
-  if(pos==='WR'&&wr.length){
-    const widest=wr.reduce((a,b)=>Math.abs(shape[b].x)>Math.abs(shape[a].x)?b:a);
-    return i===widest?'OutsideWR':'SlotWR';
-  }
-  /* no personnel for this set: fall back to where he stands */
-  if(m.b) return null;
-  if(m.y<=-3.5&&Math.abs(m.x)<=8) return 'RB';
-  const same=g.men.filter(q=>!q.b&&!q.qb&&Math.sign(q.x)===Math.sign(m.x));
-  const widest=same.reduce((a,b)=>Math.abs(b.x)>Math.abs(a.x)?b:a,same[0]||m);
-  return Math.abs(m.x)>9.5?(m===widest?'OutsideWR':'SlotWR'):(Math.abs(m.x)<=9.5&&m.y>-1.8?'TE':'SlotWR');
-}
-/* WHICH WAY IS OUT. His own sideline: the side of the ball he plays from. A
-   man in motion runs from where the motion lands him, so the landing spot
-   decides; a back straight behind the quarterback goes right, as the game's
-   own menu does. */
-function outSide(m){
-  const x=m.mpath&&m.mpath.length?m.mpath[m.mpath.length-1][0]:m.x;
-  return x<-0.25?-1:1;
-}
-/* THE ROUTE HE IS HANDED. Every standard route carries a canonical shape in
-   inside/outside terms (build-hot-routes.js, CANON): x toward his own sideline,
-   so one table reads right on both sides of the ball. The game's own left and
-   right halves are kept only for the blocks, because its naming is split - some
-   halves are named by the man's side, some by the way the route runs - which is
-   what mirrored the drag, slant, curl, post-sit and sluggo. */
-/* the numbers on the far side of the frame: a route that heads for the
-   sideline runs up it here rather than off the edge of the card */
-const HOT_EDGE=22.5;
-function hotPts(choice,m,bucket,qb){
-  if(choice.io){
-    /* the game's own shape for his position (build-hot-routes.js), mirrored
-       to his side of the ball */
-    const io=Array.isArray(choice.io)?choice.io:(choice.io[bucket]||choice.io.OutsideWR||Object.values(choice.io)[0]);
-    const o=outSide(m), L=m.mpath&&m.mpath.length?m.mpath[m.mpath.length-1]:[m.x,m.y], sx=L[0], sy=L[1];
-    let pts=io.map(([x,y])=>{ let dx=x*o; if(Math.abs(sx+dx)>HOT_EDGE&&Math.sign(sx+dx)===o) dx=o*HOT_EDGE-sx; return [dx,y]; });
-    /* A SIT ROUTE SETTLES FACING THE QUARTERBACK (his call on the Post Sit):
-       the last step turns toward the passer instead of back down its own line */
-    if(choice.sit&&qb&&pts.length>=2){
-      const a=pts[pts.length-2], b=pts[pts.length-1];
-      const len=Math.max(1.4,Math.min(2,Math.hypot(b[0]-a[0],b[1]-a[1])));
-      const dx=qb.x-(sx+a[0]), dy=qb.y-(sy+a[1]), d=Math.hypot(dx,dy)||1;
-      pts[pts.length-1]=[a[0]+dx/d*len, a[1]+dy/d*len];
-    }
-    return {key:choice.key,pts:pts.map(([x,y])=>[Math.round(x*10)/10,Math.round(y*10)/10])};
-  }
-  const want=outSide(m)<0?'L':'R';
-  const key=choice.sides[want]||choice.sides[want==='L'?'R':'L']||choice.sides.X;
-  const r=HOTR.byKey.get(key);
-  return r?{key,pts:(r.pts||[]).map(([x,y])=>[x,y])}:null;
-}
-/* a drawn route, simplified so a freehand stroke keeps its cuts and loses the
-   wobble (Ramer-Douglas-Peucker, half a yard) */
-function simplifyPts(pts,eps=0.5){
-  if(pts.length<3) return pts.slice();
-  const d=(p,a,b)=>{ const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1e-9; return Math.abs(dy*p[0]-dx*p[1]+b[0]*a[1]-b[1]*a[0])/L; };
-  let idx=0,max=0; for(let i=1;i<pts.length-1;i++){ const v=d(pts[i],pts[0],pts[pts.length-1]); if(v>max){max=v;idx=i;} }
-  if(max<=eps) return [pts[0],pts[pts.length-1]];
-  const L=simplifyPts(pts.slice(0,idx+1),eps), R=simplifyPts(pts.slice(idx),eps);
-  return L.slice(0,-1).concat(R);
-}
 /* true while a custom route is being drawn: Escape leaves the drawing, not the play */
 let SK_DRAWING=false;
 /* PRESS PLAY. Every route draws itself in at one speed and each man walks
@@ -884,6 +758,8 @@ function runPlay(box,btn){
   if(ok){ ANIM=1; btn.textContent='Stop'; }
 }
 const RUN_LABEL='&#9654; Animate play call';
+/* (2026-12-07) a touch screen taps, a mouse clicks */
+const TAPCLICK = matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Click';
 function openPlay(p,geo){ PLACE_PLAY = (p&&p.slug)||null; placeSoon();
   if(!p) return;
   const el=$('#playpop'), box=el.querySelector('.pp');
@@ -896,7 +772,7 @@ function openPlay(p,geo){ PLACE_PLAY = (p&&p.slug)||null; placeSoon();
         <span class="nm">${esc(bookPlayName(p))}${bookPlayName(p)!==p.name?` <small style="opacity:.6">· ${esc(p.name)} in the files</small>`:''}</span></div>
       <div class="pp-meta">
         <button class="sb${SAVED.has(p.slug)?' on':''}" data-star="${esc(p.slug)}">&#9733; ${SAVED.has(p.slug)?'Saved':'Save'}</button>
-        <button class="pp-close">Close &nbsp;Esc</button>
+        <button class="pp-close">Close<span class="pp-key"> &nbsp;Esc</span></button>
       </div>
     </div>
     <div class="pp-fld">${drawCard(g)}</div>
@@ -925,32 +801,7 @@ function openPlay(p,geo){ PLACE_PLAY = (p&&p.slug)||null; placeSoon();
     const CHANGED=()=>HOT.size>0||!!MOTION;
     /* the formation's own motion menu, written by the card build */
     const MOMENU=(geo&&geo['_mo_'+slug(p.family)+'__'+slug(p.set)])||null;
-    function rebuild(){
-      LIVE=JSON.parse(ORIG);
-      if(MOTION){
-        /* only one man moves before the snap, so any motion the play already
-           had is cancelled first */
-        for(const m of LIVE.men){ delete m.mpath; delete m.mot; delete m.mk; delete m.shift; }
-        const m=LIVE.men[MOTION.i];
-        /* `to` is an offset from where he lines up, not a spot on the field */
-        const rd=v=>Math.round(v*10)/10, EDGE=26.5;
-        if(m){ m.mpath=[[Math.max(-EDGE,Math.min(EDGE,rd(m.x+MOTION.to[0]))),rd(m.y+MOTION.to[1])]];
-          m.mot=1; m.mk='mtn'; }
-      }
-      for(const [i,key] of HOT){
-        const m=LIVE.men[i]; if(!m) continue;
-        if(LIVE.def){ const o=DEFADJ&&DEFADJ.byKey.get(key); if(o) applyDef(m,o); continue; }
-        const c=HOTR&&HOTR.choiceBy.get(key); if(!c) continue;
-        delete m.opt; delete m.dd; delete m.stem;
-        /* a drawn route: whatever he has been given so far, even nothing */
-        if(c.draw){ delete m.b; delete m.bk; delete m.rel; m.pts=(CUSTOM.get(i)||[]).map(p=>p.slice()); continue; }
-        /* an option route draws the game's option shape (the stick: hitch, or the out) */
-        if(c.opt){ delete m.b; delete m.bk; delete m.rel; m.opt=c.opt; m.stem=c.stem||0; m.pts=[]; continue; }
-        const hp=hotPts(c,m,bucketOf(p,LIVE,i),LIVE.men.find(q=>q.qb)); if(!hp) continue;
-        if(c.block){ m.b=1; m.bk=/run|lead/i.test(c.key)?'r':'p'; m.rel=hp.pts; delete m.pts; }
-        else { delete m.b; delete m.bk; delete m.rel; m.pts=hp.pts; }
-      }
-    }
+    function rebuild(){ LIVE=skApplyAdjust(ORIG,{hot:HOT,custom:CUSTOM,motion:MOTION},p); }   /* sk-cards.js */
     const fld=box.querySelector('.pp-fld');
     const runBtn=box.querySelector('[data-run]');
     const mark=()=>{ fld.querySelectorAll('.mvr').forEach(gm=>gm.classList.toggle('pick',+gm.dataset.i===PICK)); };
@@ -993,8 +844,8 @@ function openPlay(p,geo){ PLACE_PLAY = (p&&p.slug)||null; placeSoon();
       PICK=null; mark();
       adj.innerHTML='<h4>Adjustments</h4>'
         +(LIVE.def
-          ?'<span class="ahint">Click a defender on the play to change his job.</span>'
-          :'<span class="ahint">Click a player icon on the play to change what he runs.</span>')
+          ?'<span class="ahint">'+TAPCLICK+' a defender on the play to change his job.</span>'
+          :'<span class="ahint">'+TAPCLICK+' a player icon on the play to change what he runs.</span>')
         +(CHANGED()?'<button class="aback" data-reset="1">Put the play back</button>':'')
         +(LIVE.def?'':motionList());
     }

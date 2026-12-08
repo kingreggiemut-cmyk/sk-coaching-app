@@ -1,0 +1,130 @@
+/* board.css: Board round 1. A 1920x1080 stage scaled to the window, the board bar under it.
+   VOICE: a coach's own wall, worked on, a little messy, readable from across the room.
+   IDEA: the problem is a tag, the answer is a play pinned under it, and the string shows the web.
+   PICTURE: the wall itself, 1380 x 800, the plays as real objects (polaroid, stock sheet, taped card).
+   COLOUR and TYPE: Mississippi State maroon #702e3e and cream; each tag keeps its own ink; Anton names, Barlow Condensed labels.
+   LAYOUT: title top left beside BACK, the wall left, the tray of plays right, the face cam box top right left empty. */
+:root{--team:#702e3e;--cream:#f3ecdd;--ink:#1d1410;--kraft:#c9a77a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0c0a12;overflow:hidden;font:500 16px/1.4 Barlow,system-ui,sans-serif;color:#fff}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:118px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#1b130e}
+#ground{position:absolute;inset:0}
+button{font:inherit;color:inherit;cursor:pointer}
+#ground canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.v-a #ground{background:#03061a}.v-a #ground canvas{display:block}
+.v-b #ground{background:#1b130e url(vendor/ground-desk.jpg) center/cover no-repeat}
+.v-c #ground{background:#2a0f16 url(vendor/ground-wall.jpg) center/cover no-repeat}
+
+/* ---------- the frame: BACK, the title on team tape, the cream line (the H&P and Story frame) ---------- */
+#back{position:absolute;left:30px;top:86px;z-index:20;height:66px;padding:0 26px 0 22px;border:0;border-radius:4px;background:var(--cream);color:var(--ink);
+  font:800 34px/66px "Barlow Condensed";letter-spacing:.08em;rotate:-1.2deg;box-shadow:0 6px 12px rgb(0 0 0/.35);transition:transform .15s ease-out}
+#back:hover{transform:translateY(-2px)}#back:active{transform:translateY(1px) scale(.98)}
+.tape{position:absolute;left:-14px;top:-8px;width:62px;height:24px;rotate:-24deg;background:var(--kraft-png,none),var(--kraft);opacity:.95;box-shadow:1px 2px 2px rgb(30 20 10/.25)}
+#title{position:absolute;left:190px;top:66px;z-index:3}
+#title .tp{display:inline-block;padding:4px 40px 0;font:400 92px/112px Anton;color:#FBF6EA;background:var(--team);rotate:-1.6deg;box-shadow:0 10px 20px rgb(0 0 0/.4)}
+#sub{position:absolute;left:220px;top:190px;padding:12px 30px;background:var(--cream);color:var(--ink);rotate:-.4deg;box-shadow:0 8px 16px rgb(0 0 0/.35);display:flex;gap:34px;align-items:baseline;white-space:nowrap;z-index:3}
+#sub b{font:500 34px/1 Barlow}#sub i{font:800 32px/1 "Barlow Condensed";font-style:normal;letter-spacing:.1em;color:var(--team)}
+#newtag{position:absolute;left:1092px;top:178px;z-index:4;height:72px;padding:0 30px;border:8px solid #fff;border-radius:18px;background:var(--team);color:#FBF6EA;
+  font:400 40px/1 Anton;letter-spacing:.02em;rotate:2deg;box-shadow:3px 10px 16px rgb(0 0 0/.45);transition:transform .15s ease-out}
+#newtag:hover{transform:translateY(-3px)}#newtag:active{transform:translateY(1px) scale(.97)}
+
+/* ---------- the wall (the viewport onto the board) ---------- */
+#wall{position:absolute;left:40px;top:262px;width:1380px;height:796px;overflow:hidden;cursor:grab;touch-action:none;border-radius:6px}
+#wall.panning{cursor:grabbing}
+#cv{position:absolute;left:0;top:0;transform-origin:0 0}
+#surface{position:absolute;left:-1700px;top:-1100px;width:3400px;height:2200px}
+#web{position:absolute;left:-1060px;top:-660px;width:2120px;height:1320px;overflow:visible;pointer-events:none}
+#items{position:absolute;left:0;top:0}
+.it{position:absolute;transform:translate(-50%,-50%);cursor:grab;user-select:none;touch-action:none}
+.it.drag{cursor:grabbing;z-index:50}
+.it.dim,.str.dim{opacity:.28;transition:opacity .2s ease-out}
+.it,.str{transition:opacity .2s ease-out}
+.it .x{position:absolute;right:-18px;top:-18px;width:52px;height:52px;border-radius:50%;border:4px solid #fff;background:#a0342e;color:#fff;font:400 34px/40px Anton;display:none;z-index:3;box-shadow:0 4px 8px rgb(0 0 0/.4)}
+.it.pin:hover .x{display:block}
+.it.tag.armed{filter:drop-shadow(0 0 18px rgb(255 240 200/.9))}
+.it.tag.hot{transform:translate(-50%,-50%) scale(1.08)}
+#hud{position:absolute;left:1212px;top:258px;display:flex;gap:10px;z-index:6}   /* on the frame rail, off the cork */
+#hud button{width:56px;height:56px;border:0;border-radius:8px;background:var(--cream);color:var(--ink);font:400 34px/1 Anton;box-shadow:0 4px 10px rgb(0 0 0/.4)}
+#hud button:active{transform:translateY(1px)}
+#tagform{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--cream);color:var(--ink);rotate:-.6deg;box-shadow:0 12px 24px rgb(0 0 0/.5)}
+#tagform[hidden]{display:none}
+#tagform label{font:800 30px/1 "Barlow Condensed";letter-spacing:.12em;color:var(--team)}
+#tagform input{width:380px;height:60px;padding:0 14px;border:3px solid #cdbfa6;border-radius:6px;background:#fffdf7;font:400 36px/1 Anton;color:var(--ink)}
+#tagform button:active{transform:translateY(1px)}
+#tagform button{height:60px;padding:0 22px;border:0;border-radius:6px;background:var(--team);color:#FBF6EA;font:400 32px/1 Anton}
+#tagform #tagx{width:60px;padding:0;background:#6e5f4c}
+
+/* ---------- the tray (your plays) ---------- */
+#tray{position:absolute;left:1452px;top:262px;width:432px;height:796px;padding:26px 22px 0 26px;background:var(--cream);color:var(--ink);rotate:.5deg;box-shadow:4px 16px 28px rgb(0 0 0/.55)}
+#tray>.tape{left:150px;top:-14px;width:130px;height:40px;rotate:2deg}
+#tray .th{display:flex;align-items:center;gap:14px}
+#tray .th b{font:400 52px/1 Anton;color:var(--team)}
+#tray .th em{font:400 34px/1 Anton;font-style:normal;padding:4px 12px 2px;border-radius:6px;background:var(--team);color:#FBF6EA}
+#tray .ts{margin:10px 0 12px;font:600 28px/1.15 Barlow;color:#5d4f3e}
+#list{height:620px;overflow:auto;padding-right:6px;scrollbar-width:thin}
+.row{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:14px;padding:8px 4px;border-top:2px solid #e0d4bd;cursor:grab;touch-action:none;user-select:none}
+.row:hover{background:#ece2cd}.row:active{cursor:grabbing}
+.row img{width:120px;height:66px;object-fit:cover;border-radius:4px;display:block}
+.row b{display:block;font:400 32px/1.05 Anton;color:var(--ink)}
+.row i{display:block;font:800 28px/1.1 "Barlow Condensed";font-style:normal;letter-spacing:.04em;color:#6e5f4c}
+.row .n{min-width:40px;height:40px;border-radius:50%;background:var(--team);color:#FBF6EA;display:grid;place-items:center;font:400 28px/1 Anton}
+.ghost{position:fixed;z-index:60;pointer-events:none;padding:10px 18px;border-radius:8px;background:var(--team);color:#FBF6EA;font:400 26px/1 Anton;box-shadow:0 10px 24px rgb(0 0 0/.5);transform:translate(-50%,-50%) rotate(-3deg)}
+
+/* ---------- A The Scout Wall: cork, polaroids, kraft tape tags, the red string ---------- */
+/* the board itself never moves: the framed cork (grounds-b ground.cork, wood frame in team maroon) is fixed on the wall;
+   only the camera inside it (#cv: the string and the items) pans and zooms, and slides under the frame rail */
+#corkbd,#frame{position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none}
+.v-a #wall{background:#b98a5a;border-radius:0;box-shadow:0 30px 60px rgb(0 0 0/.7),0 8px 16px rgb(0 0 0/.5)}
+.v-a #corkbd,.v-a #frame{display:block}
+.v-a #frame{z-index:5}
+.v-a .hub .hubtape{margin-top:-14px;padding:8px 24px 4px;background:#fbf6ea;font:400 46px/1 Anton;color:var(--team);rotate:-2deg;white-space:nowrap;text-align:center;box-shadow:0 4px 8px rgb(0 0 0/.35)}
+.v-a .tag .tg{position:relative;padding:10px 30px 4px;background:#fbf6ea;border-bottom:8px solid var(--tc);font:400 56px/1.05 Anton;color:var(--tc);white-space:nowrap;box-shadow:0 6px 10px rgb(0 0 0/.4)}
+.v-a .tag .tg::before{content:"";position:absolute;left:50%;top:-16px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 40%),var(--tc);box-shadow:0 4px 6px rgb(0 0 0/.5)}
+.v-a .pin .nm{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%) rotate(-1.5deg);padding:8px 18px 4px;background:#fbf6ea;font:400 44px/1.02 Anton;color:var(--ink);text-align:center;width:max-content;max-width:330px;box-shadow:0 4px 8px rgb(0 0 0/.35)}
+.cart{width:100%;height:100%;display:grid;place-items:center;background:#0b0e14}
+.cart img{width:100%;display:block}
+
+/* ---------- B The Desk: stock sheets, kraft tape, rubber stamped index cards, twine ---------- */
+.v-b #wall{background:transparent;box-shadow:none}
+.v-b #surface{background:rgb(0 0 0/.0)}
+.v-b .hub .card{width:380px;padding:26px 26px 22px;background:#e7cf9c;border-radius:4px 22px 4px 4px;box-shadow:4px 14px 22px rgb(0 0 0/.5);text-align:center;rotate:-1deg}
+.v-b .hub img{width:230px}.v-b .hub b{display:block;margin-top:8px;font:400 52px/1 Anton;color:var(--team)}
+.v-b .tag .tg{min-width:330px;padding:18px 28px 14px;background:#fffdf7 repeating-linear-gradient(180deg,transparent 0 46px,#bcd3e6 46px 48px);border-top:6px solid #e08a8a;box-shadow:3px 10px 18px rgb(0 0 0/.45);text-align:center}
+.v-b .tag .tg span{display:inline-block;padding:6px 18px 2px;border:6px solid var(--tc);border-radius:8px;font:400 54px/1 Anton;color:var(--tc);rotate:-3deg;mix-blend-mode:multiply;opacity:.92}
+.v-b .pin .sheet{width:330px;padding:16px 16px 14px;background:var(--cream);box-shadow:3px 12px 20px rgb(0 0 0/.5)}
+.v-b .pin .sheet .tape{left:120px;top:-14px;width:96px;height:32px;rotate:3deg}
+.v-b .pin img{width:100%;display:block;border-radius:2px}
+.v-b .pin b{display:block;margin-top:10px;font:400 44px/1.02 Anton;color:var(--team)}
+.v-b .pin i{display:block;font:800 28px/1.1 "Barlow Condensed";font-style:normal;letter-spacing:.06em;color:#6e5f4c}
+
+/* ---------- C The Team Wall: die cut vinyl tag stickers, cards taped up, tape lines ---------- */
+.v-c #wall{background:transparent}
+.v-c .hub .hubw{display:flex;flex-direction:column;align-items:center;width:320px}
+.v-c .hub .hubw b{margin-top:-6px;padding:8px 30px 2px;background:#FBF6EA;color:var(--team);font:400 56px/1 Anton;rotate:-2deg;box-shadow:0 6px 12px rgb(0 0 0/.45)}
+.v-c .pin .card{position:relative;width:340px;background:#0b0e14;border:10px solid #fbf6ea;box-shadow:3px 14px 22px rgb(0 0 0/.55)}
+.v-c .pin .card img{width:100%;display:block}
+.v-c .pin .card .wt{position:absolute;width:110px;height:34px;background:rgb(250 248 240/.86);box-shadow:0 2px 3px rgb(0 0 0/.25)}
+.v-c .pin .card .wt.l{left:-40px;top:-12px;rotate:-34deg}.v-c .pin .card .wt.r{right:-40px;top:-12px;rotate:34deg}
+.v-c .pin .nm{margin-top:-4px;padding:8px 14px 4px;background:var(--team);color:#FBF6EA;font:400 44px/1.02 Anton;text-align:center;width:340px;box-shadow:0 8px 14px rgb(0 0 0/.45)}
+.v-c .tag .stk{display:block}
+
+/* ---------- help (opens after the pointer rests 1 s) ---------- */
+#help{position:fixed;z-index:70;max-width:420px;padding:14px 18px;border-radius:8px;background:#FBF6EA;color:var(--ink);font:500 16px/1.4 Barlow;box-shadow:0 10px 26px rgb(0 0 0/.45);pointer-events:none}
+
+/* ---------- the board bar ---------- */
+#bar{position:absolute;left:0;right:0;bottom:0;height:118px;display:flex;align-items:center;gap:20px;padding:0 22px;background:#16121c;border-top:1px solid #2c2534}
+.opts{display:flex;gap:8px;flex:none}
+.opts button,#empty{height:52px;padding:0 16px;border:1px solid #3a3244;border-radius:8px;background:#211a29;font:700 18px/1 "Barlow Condensed";letter-spacing:.04em;flex:none}
+.opts button b{margin-right:6px;color:#e2b6c2}
+.opts button.on,#empty.on{background:var(--team);border-color:#a8566a}
+#built{flex:1;margin:0;font:500 14px/1.35 Barlow;color:#cbbfd3;max-height:96px;overflow:auto}
+#built b{color:#fff}
+#dl{flex:none;height:52px;padding:0 20px;border:0;border-radius:8px;background:#FBF6EA;color:var(--ink);font:800 18px/1 "Barlow Condensed";letter-spacing:.06em}
+#bar button:focus-visible,#stage button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#stage.snapping #hud,#stage.snapping #tagform{display:none}
+@media (prefers-reduced-motion:reduce){.it,.str,#back,#newtag{transition:none}}
+@media (max-width:900px){#bar{height:auto;flex-wrap:wrap;padding:10px}#built{flex-basis:100%;order:5}}
+/* in the Phenom Offense Site (?embed=1): no board bar */
+.embed #bar{display:none}
+.embed #wrap{bottom:0}

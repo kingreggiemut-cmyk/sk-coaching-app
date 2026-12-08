@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phenom Offense: the call sheet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The Call Sheet as a fold out pamphlet on the cork board (his ask 2026-12-07). The wiring is the database's own
+     (scheme-database/gp-sheet-offense.js): the ten sections and their sizes, the picker per section with his line, the
+     play menu (open, pin up to 2 tags, take it off), the explainers, use the recommended sheet, save, clear, one saved
+     sheet per scheme. The data is built from scheme-database/madden/schemes/niners.json by src/build-data.py.
+     The look is new, three ideas on the 3D cork board (grounds-r2 wallcork, lib/grounds cork):
+       A  The map fold    the Trail Pamphlet's own fold (pamphlet-r2): a cover pinned on the cork opens into 8 panels
+       B  The accordion   stands in a zigzag with a tab per fold; a tab swings its fold flat; the calls you can add
+                          are pinned along the bottom of the board and get stapled in
+       C  The gatefold    a program: two doors open from the middle; the calls written in marker on printed lines -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Alfa+Slab+One&family=Archivo:wght@800;900&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&family=Oswald:wght@500;600;700&family=Graduate&family=Yellowtail&family=Bowlby+One&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../Play Breakdown Test/vendor/tokens.css">
+<link rel="stylesheet" href="../../../Play Breakdown Test/vendor/tabsnap.css">
+<link rel="stylesheet" href="../../../Play Breakdown Test/rail.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<style>.embed #bar{display:none}.embed #wrap{bottom:0}</style>
+</head>
+<body>
+<div id="wrap"><div id="stage" class="loading">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="ui">
+    <div id="scene"></div>
+    <div id="pick" hidden></div>
+    <div id="smenu" hidden></div>
+    <div id="help" hidden></div>
+    <div id="hint" role="status"></div>
+  </div>
+  <div id="railhost"></div>
+  <div class="loadmsg">Pinning the board</div>
+</div></div>
+<div id="bar">
+  <span class="kick">CALL SHEET R1</span>
+  <span class="grp" data-g="team"><b>Team</b></span>
+  <span class="grp" data-g="v"><b>Idea</b></span>
+  <span class="grp" data-g="fill"><b>Sheet</b></span>
+  <span class="grp" data-g="title"><b>Title</b></span>
+  <span class="scrub"><button id="replay" type="button">Replay</button><button id="fold" type="button">Fold it up</button><input id="t" type="range" min="0" max="1000" value="1000" aria-label="Scrub the entrance"><output id="tv">done</output><button id="dl" type="button">Download PNG</button></span>
+  <div id="built"></div>
+</div>
+<script src="../../../Play Breakdown Test/vendor/paper.js"></script>
+<script src="../../../Play Breakdown Test/vendor/shine.js"></script>
+<script src="../../../Play Breakdown Test/vendor/tabsnap.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/grounds/gen/cork.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/grounds/gen/grounds-b.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/grounds/gen/grounds-a.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/polaroid.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/paper-r1/paperkit.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/paper-r1/sticker.js"></script>
+<script src="../../../Style Vault/kits/kr-ui/lib/pennant.js"></script>
+<script src="../../../Play Breakdown Test/data.js"></script>
+<script src="../../data/sheet-data.js"></script>
+<script type="module" src="sheet.js"></script>
+</body>
+</html>
