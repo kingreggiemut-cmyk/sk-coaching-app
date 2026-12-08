@@ -357,3 +357,13 @@ button{font:inherit;color:inherit}
 .pols img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .pols figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 15px/1 "Permanent Marker";color:#2b2b2b}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Drives (2026-12-08): the saved scripts, read only */
+.qg a.gh{min-height:0;border-top:0;color:var(--cream);text-decoration:none}
+.dslot{padding:8px 14px 2px}
+.qg a .dbr{display:block;margin-top:3px;font:700 14px/1.2 "Barlow Condensed";letter-spacing:.04em;text-transform:none;color:#8c6f5a}
+.qg a:has(.dbr){padding-top:8px;padding-bottom:8px}
+.dcall{margin-top:14px}
+.dcall .fld{margin-top:10px}
+.chip.dbc{all:unset;cursor:pointer;display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:15px;background:#ece3cf;color:var(--ink);font:800 14px/1 "Barlow Condensed";letter-spacing:.06em;white-space:nowrap}
+.chips:has(.dbc){display:flex;flex-wrap:wrap;gap:6px}

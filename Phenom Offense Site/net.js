@@ -484,8 +484,8 @@
      the one on screen and the one loading. ---------------- */
   const PBT = '../Play Breakdown Test/index.html';
   /* a phone gets the phone app (phone/, his pick after the sk-phone-r1 rounds, 2026-12-08): one column per screen, the same
-     data; Drives and the Board stay on the computer */
-  const PHONE_AT = { plays: 'plays', sheet: 'sheet', attack: 'attack', hp: 'hp', story: 'story' };
+     data; the Board stays on the computer, Drives opens read only (building a drive is on the computer) */
+  const PHONE_AT = { plays: 'plays', sheet: 'sheet', attack: 'attack', hp: 'hp', story: 'story', drives: 'drives' };
   function urlOf(h) {
     const [a, b] = h.split('/');
     if (PHONE) { const r = a === 'install' ? (b ? 'set-' + b : 'install') : a === 'play' && b ? 'play-' + b : PHONE_AT[a];
@@ -584,7 +584,7 @@
     const fsb = ptb.querySelector('.pt-fs'); if (fsb) fsb.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); };
     pw.querySelector('.pw-sign').appendChild($('#sign'));
     const list = pw.querySelector('.pw-list');
-    const OFF = ['drives', 'board'];   // not on a phone (his call 12-08: Drives does not work there; the Board has no phone layout)
+    const OFF = ['board'];   // not on a phone (his call 12-08: the Board stays on the computer). Drives opens the saved scripts, read only (phone/app.js vDrives)
     AREAS.forEach((a, i) => { if (OFF.includes(a.go)) SETS[i].el.style.display = 'none'; });
     AREAS.map((a, i) => i).filter(i => !OFF.includes(AREAS[i].go)).sort((a, b) => (AREAS[a].soon ? 1 : 0) - (AREAS[b].soon ? 1 : 0)).forEach(i => {
       const w = document.createElement('div'); w.className = 'pw-tv' + (AREAS[i].soon ? ' soon' : ''); list.appendChild(w); w.appendChild(SETS[i].el); });

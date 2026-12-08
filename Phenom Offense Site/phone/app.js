@@ -7,7 +7,7 @@
    The call sheet is the desktop's own saved sheet (localStorage 'sk-sheet-r2-' + SHEET.key, screens/sheet/sheet.js), so a
    sheet built on a phone is the sheet on the computer.
    img/ holds pictures baked from the real screens (the packs, the cards, the sign, the grounds, the story desk).
-   Routes: install, set-KEY (a section), step-N, play-ID, plays, sheet, attack, atk-ID, room, room-KEY, hp, story; "wall" goes back to the network. */
+   Routes: install, set-KEY (a section), step-N, play-ID, plays, sheet, attack, atk-ID, room, room-KEY, hp, story, drives, drv-ID; "wall" goes back to the network. */
 (function () {
 'use strict';
 const I = window.INSTALL, S = window.SHEET, A = window.ATTACK.threats, HP = window.HP, PK = window.PACKS, PICK = window.PICK;
@@ -41,7 +41,7 @@ let from = 'wall', ctx = null, tabPending = null, curPlay = null;
 const EMBED = window.top !== window && !!(function () { try { return window.top.__net; } catch (e) { return null; } })();
 function toNetwork() { if (EMBED) window.top.location.hash = ''; else location.href = '../index.html'; }
 const DB = '../../scheme-database/index.html?view=books';
-function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+function toast(t, ms = 2200) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), ms); }
 const FS_OK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 function goFull() { const d = document; try { if (d.fullscreenElement) d.exitFullscreen(); else (d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen).call(d.documentElement).catch(() => toast('Full screen is blocked in this preview')); } catch (e) { toast('Full screen is blocked in this preview'); } }
 const fsBtn = () => FS_OK ? `<button class="fs" data-act="full" aria-label="Full screen"><i>${ICON.full}</i></button>` : '';
@@ -89,7 +89,7 @@ function vPlay(p, n) {
   ground.className = ''; curPlay = p;
   const inInstall = !!n, tabs = [['call', 'CALL'], ['setup', 'SETUP']].concat(p.reads.map((r, i) => ['r' + i, '', i + 1])), tname = k => k === 'call' ? 'THE CALL' : k === 'setup' ? 'SETUP' : 'READ ' + (+k.slice(1) + 1);
   if (inInstall) top('step-' + (STEPS[n - 1].si != null ? STEPS.findIndex(x => x.k === 'sec' && x.si === STEPS[n - 1].si) + 1 : 1), 'SECTION', counter(n));
-  else top(from, { plays: 'ALL PLAYS', attack: 'ATTACK IT', atk: 'ATTACK IT', hp: 'HISTORY', sheet: 'CALL SHEET', wall: 'NETWORK' }[from.split('-')[0]] || 'BACK');
+  else top(from, { plays: 'ALL PLAYS', attack: 'ATTACK IT', atk: 'ATTACK IT', hp: 'HISTORY', sheet: 'CALL SHEET', drives: 'DRIVES', drv: 'DRIVES', wall: 'NETWORK' }[from.split('-')[0]] || 'BACK');
   scr.innerHTML = `<div class="pp"><div class="lg"></div><div class="t"><div class="k">THE PHENOM OFFENSE</div><h1>${hx(p.name)}</h1><span class="f">${hx((p.libFamily + ' ' + p.formation).toUpperCase())}</span></div><button class="wb" data-act="film" aria-label="Watch the full breakdown"><i>${ICON.tv}</i><b>WATCH</b><small>BREAKDOWN</small></button></div>
     ${fieldHTML(p)}<div class="tabs" id="tabs">${tabs.slice(0, 2).map(([k, l]) => `<button data-tab="${k}">${l}</button>`).join('')}<div class="rg"><small>READS</small><div>${tabs.slice(2).map(([k, l, b]) => `<button class="n" data-tab="${k}" aria-label="Read ${b}">${b}</button>`).join('')}</div></div></div><div class="panel" id="panel"></div>`;
   const fld = scr.querySelector('.fld'), panel = $('#panel');
@@ -249,6 +249,45 @@ function vRoomOpen(p) {
   bottom('');
 }
 
+/* ---------------- Drives: the saved scripts, read only (his call 2026-12-08: a phone opens the saved drives; building one
+   is on the computer, BUILD A DRIVE says so). The scripts are the Drives screen's own save (localStorage 'phenom-drives',
+   screens/drives/drives.js), else its starter scripts (seedPlan there, the same three below). Each call keeps its counters
+   (left) and fallbacks (right), branches inside branches flattened in order. ---------------- */
+const DRIVE_SLOTS = { opening: ['Opening Drive', '#2e7d43'], redZone: ['Red Zone', '#c2554e'], thirdLong: ['3rd & Long', '#7a5cc2'], twoMinute: ['Two-Minute', '#1E54B7'], shortField: ['Short Field', '#b98a1c'] };
+const dn = (play, left = [], right = []) => ({ play, left, right });
+function drivePlan() {
+  const P = store.get('phenom-drives', null);
+  if (P && Array.isArray(P.drives) && P.drives.some(d => d.main && d.main.length)) return P;
+  return { pockets: [], drives: [
+    { id: 'dr-open', title: 'Opening Script', slot: 'opening', main: [dn('rpo-alert-power'), dn('pa-slot-cross'), dn('rpo-glance-post'), dn('empty-bubble-screen', [dn('empty-fk-bubble-post')])] },
+    { id: 'dr-rz', title: 'Red Zone Script', slot: 'redZone', main: [dn('empty-bubble-screen', [dn('empty-bubble-spot')]), dn('duo'), dn('rpo-alert-qb-draw')] },
+    { id: 'dr-2min', title: 'Two-Minute Script', slot: 'twoMinute', main: [dn('stick-z-comeback', [dn('strong-flood')]), dn('pa-choice-comebacks', [dn('pa-choice-vert-comebacks')]), dn('deep-choice', [], [dn('empty-bubble-spot')])] } ] };
+}
+const drivesOf = () => { const P = drivePlan(); return P.drives.filter(d => d.main && d.main.some(n => PLAY[n.play])).map(d => ({ ...d, main: d.main.filter(n => PLAY[n.play]) })); };
+function slotOf(P, id) { if (DRIVE_SLOTS[id]) return DRIVE_SLOTS[id]; const q = (P.pockets || []).find(x => x.id === id); return q ? [q.label, q.c] : null; }
+function branches(n) { const out = []; const walk = (k, kind) => { if (PLAY[k.play]) out.push({ kind, id: k.play }); (k.left || []).forEach(x => walk(x, 'COUNTER')); (k.right || []).forEach(x => walk(x, 'FALLBACK')); };
+  (n.left || []).forEach(x => walk(x, 'COUNTER')); (n.right || []).forEach(x => walk(x, 'FALLBACK')); return out; }
+const buildBtn = '<button class="btn lt" data-act="buildpc">BUILD A DRIVE</button>';
+function vDrives() {
+  ground.className = ''; top('wall', 'NETWORK');
+  const P = drivePlan(), D = drivesOf();
+  scr.innerHTML = `<h1 class="plate">Drives</h1><div class="strip">${D.length} ${D.length === 1 ? 'SCRIPT' : 'SCRIPTS'}</div>` + D.map(d => { const sl = slotOf(P, d.slot);
+    return `<div class="card plain qg" style="padding:0"><a class="gh" href="#drv-${encodeURIComponent(d.id)}" style="text-transform:uppercase">${hx(d.title)}<b>${d.main.length}</b></a>${sl ? `<div class="dslot"><span class="chip" style="background:${sl[1]};color:#fff">${hx(sl[0].toUpperCase())}</span></div>` : ''}`
+      + d.main.map((n, i) => { const br = branches(n); return `<a href="#drv-${encodeURIComponent(d.id)}"><i>${i + 1}</i><span>${hx(PLAY[n.play].name)}${br.length ? `<small class="dbr">${br.map(b => `${b.kind === 'COUNTER' ? 'Counter' : 'Fallback'}: ${hx(PLAY[b.id].name)}`).join(' · ')}</small>` : ''}</span>${ICON.next}</a>`; }).join('') + '</div>'; }).join('');
+  bottom(buildBtn);
+}
+function vDrive(d) {
+  ground.className = ''; top('drives', 'DRIVES');
+  const P = drivePlan(), D = drivesOf(), i = D.findIndex(x => x.id === d.id), sl = slotOf(P, d.slot), nx = D[(i + 1) % D.length];
+  scr.innerHTML = `<h1 class="plate sm">${hx(d.title)}</h1><div class="qline">${d.main.length} CALLS IN ORDER<span>DRIVES${sl ? ' · ' + hx(sl[0].toUpperCase()) : ''} · ${i + 1} OF ${D.length}</span></div>`
+    + d.main.map((n, k) => { const p = PLAY[n.play], br = branches(n);
+      return `<div class="card dcall"><div class="rdk"><b>${k + 1}</b><div><div class="kick">${hx(p.formation)}</div><div class="hd" style="margin:2px 0 0">${hx(p.name)}</div></div></div>${fieldHTML(p)}`
+        + (br.length ? `<div class="chips" style="margin:10px 0 0">${br.map(b => `<button class="chip dbc" data-act="openplay" data-pid="${b.id}">${b.kind}: ${hx(PLAY[b.id].name.toUpperCase())}</button>`).join('')}</div>` : '')
+        + `<div class="acts"><button class="btn" data-act="openplay" data-pid="${p.id}">OPEN THE CALL${ICON.next}</button></div></div>`; }).join('');
+  paintAll();
+  bottom(buildBtn + (D.length > 1 ? `<button class="btn" data-go="drv-${encodeURIComponent(nx.id)}">NEXT: ${hx(nx.title.toUpperCase())}${ICON.next}</button>` : ''));
+}
+
 /* ---------------- History & Personnel: the Desk pages, one column, three taped tabs ---------------- */
 let hpTab = 'offense';
 function vHP() {
@@ -304,6 +343,8 @@ function route() {
   else if ((m = h.match(/^room-(.+)$/)) && PK.packs.find(p => p.key === m[1])) vRoomOpen(PK.packs.find(p => p.key === m[1]));
   else if (h === 'hp') { from = 'hp'; vHP(); }
   else if (h === 'story') vStory();
+  else if (h === 'drives') { from = 'drives'; vDrives(); }
+  else if ((m = h.match(/^drv-(.+)$/)) && drivesOf().find(d => d.id === decodeURIComponent(m[1]))) { from = h; vDrive(drivesOf().find(d => d.id === decodeURIComponent(m[1]))); }
   else vSection(1, STEPS[0]);
   scr.scrollTop = 0;
   window.__ready = true;
@@ -320,6 +361,7 @@ document.addEventListener('click', e => {
   else if (act === 'run') { const svg = a.parentElement.querySelector('svg'); if (svg) skRunCard(svg); }
   else if (act === 'film') { if (curPlay && curPlay.videoUrl) open(curPlay.videoUrl, '_blank', 'noopener'); else toast('The full breakdown video goes here when it is out'); }
   else if (act === 'addsheet') addToSheet(d.pid);
+  else if (act === 'buildpc') toast('Build new drives on a computer: open this site there and pick Drives', 3600);
   else if (act === 'opencall') { from = location.hash.slice(1); tabPending = 'r' + (+d.read - 1); location.hash = 'play-' + d.pid; }
   else if (act === 'openplay') { closeSheet(); from = location.hash.slice(1) || 'wall'; location.hash = 'play-' + d.pid; }
   else if (['form', 'rm', 'rmpair', 'rec', 'clear', 'pick', 'add', 'pickpair', 'addpair', 'callmenu', 'stk'].includes(act)) sheetDo(act, d);
