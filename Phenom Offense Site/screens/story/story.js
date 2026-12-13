@@ -3,6 +3,7 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const Q = new URLSearchParams(location.search), STATIC = Q.get('static') === '1';
+const NETW = (() => { let w = window; try { while (w !== w.parent) { w = w.parent; if (w.__net) return w; } } catch (e) {} return null; })();   // the network's own window, never the page around it (on Squarespace window.top is Squarespace, 2026-12-13)
 const EMBED = Q.get('embed') === '1'; if (EMBED) document.documentElement.classList.add('embed');
 const V = /^[abc]$/.test(Q.get('v')) ? Q.get('v') : EMBED ? 'c' : 'a';
 /* in the site (or ?yt=1) Play puts the YouTube player in the screen; the published board cannot frame YouTube, so it plays a clip */
@@ -176,7 +177,7 @@ function fit() {
 }
 addEventListener('resize', fit);
 /* Back: in the site it returns to the TV wall (the Drives pattern) */
-$('#back').onclick = () => { if (EMBED && window.top !== window) window.top.location.hash = ''; };
+$('#back').onclick = () => { if (NETW) NETW.location.hash = ''; };
 
 /* the kraft tape tooth, drawn once to a PNG (an SVG noise tile exports black through html-to-image) */
 function kraft() {

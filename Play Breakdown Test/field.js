@@ -66,7 +66,8 @@ const DRIVE = Q.has('drive');
 let VIEW = null, BOARD_TXT = null;   // the drive builder's shot and the script name on the video board
 const BARE = Q.has('bare') || DRIVE;
 if (BARE) document.documentElement.classList.add('bare');
-const GO = h => { if (window.top !== window) { window.top.location.hash = h; return true; } return false; };
+const NETW = (() => { let w = window; try { while (w !== w.parent) { w = w.parent; if (w.__net) return w; } } catch (e) {} return null; })();   // the network's own window, never the page around it (on Squarespace window.top is Squarespace, 2026-12-13)
+const GO = h => { if (NETW) { NETW.location.hash = h; return true; } return false; };
 const STATIC = Q.has('static') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage = $('#stage'), UI = $('#ui');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;

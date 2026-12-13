@@ -13,7 +13,8 @@ const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.queryS
 const Q = new URLSearchParams(location.search);
 const STATIC = Q.has('static');
 const EMBED = Q.get('embed') === '1'; if (EMBED) document.documentElement.classList.add('embed');
-const GO = h => { if (window.top !== window) { window.top.location.hash = h; return true; } return false; };
+const NETW = (() => { let w = window; try { while (w !== w.parent) { w = w.parent; if (w.__net) return w; } } catch (e) {} return null; })();   // the network's own window, never the page around it (on Squarespace window.top is Squarespace, 2026-12-13)
+const GO = h => { if (NETW) { NETW.location.hash = h; return true; } return false; };
 const PBT = '../../../Play Breakdown Test/index.html';
 const stage = $('#stage');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

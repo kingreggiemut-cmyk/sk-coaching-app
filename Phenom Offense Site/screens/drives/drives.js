@@ -10,6 +10,7 @@
    ?open=<drive id>|new  ?menu=<key>  ?arm=<chain>  ?fresh  ?static  ?field=<url of the breakdown field> */
 const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const Q = new URLSearchParams(location.search);
+const NETW = (() => { let w = window; try { while (w !== w.parent) { w = w.parent; if (w.__net) return w; } } catch (e) {} return null; })();   // the network's own window, never the page around it (on Squarespace window.top is Squarespace, 2026-12-13)
 const STATIC = Q.has('static');
 const V = 'a';
 const stage = $('#stage'); stage.classList.add('v-' + V);
@@ -152,7 +153,7 @@ function renderRack() {
   ui.innerHTML = head() + rackA();
   tearTapes(ui);
   mainBtn($('#newd'), '+ SCRIPT A DRIVE', '›', 41, () => openBuilder(null, null));
-  $('#back').onclick = () => { if (EMBED && window.top !== window) window.top.location.hash = ''; else toast('Back to the Mississippi State network'); };
+  $('#back').onclick = () => { if (NETW) NETW.location.hash = ''; else toast('Back to the Mississippi State network'); };
 }
 $('#ui').addEventListener('click', e => {
   const fd = e.target.closest('[data-fold]'); if (fd) { e.stopPropagation(); const d = PLAN.drives.find(x => x.id === fd.dataset.fold); d.open = !d.open; save(); renderRack(); return; }

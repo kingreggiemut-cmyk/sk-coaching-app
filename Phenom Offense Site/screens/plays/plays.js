@@ -38,7 +38,8 @@ const TK = TT[Q.get('team')] ? Q.get('team') : 'msstate', TEAM = TT[TK];
 /* THE PHENOM SITE (2026-12-07): in the network (index.html) the screen runs with ?embed=1: no test bar, the whole window,
    and its doors set the network's route (GO) instead of a toast. Standalone it still works as the Vault board. */
 const EMBED = Q.get('embed') === '1'; if (EMBED) document.documentElement.classList.add('embed');
-const GO = h => { if (window.top !== window) { window.top.location.hash = h; return true; } return false; };
+const NETW = (() => { let w = window; try { while (w !== w.parent) { w = w.parent; if (w.__net) return w; } } catch (e) {} return null; })();   // the network's own window, never the page around it (on Squarespace window.top is Squarespace, 2026-12-13)
+const GO = h => { if (NETW) { NETW.location.hash = h; return true; } return false; };
 
 const V = ['a', 'b', 'c'].includes(Q.get('v')) ? Q.get('v') : 'c';   /* C, the filmstrip, is the one (his pick 2026-12-07); A and B stay for the record */
 const INK = lifted(TEAM.primary), ACC = TEAM.secondary;

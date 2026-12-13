@@ -2,12 +2,15 @@
    approved 2026-12-04; consolidated and made fast in lib/grounds 2026-12-04). Read ../README.md (Grounds section) first.
 
    const st = await GroundStage.create(canvasOrEl, {
-     ground: 'table' | 'paper' | 'wall' | 'cork' | 'mesh' | 'felt' | any registered plug-in,  team,  framing: 'menu' | 'hero',
+     ground: 'table' | 'paper' | 'wall' | 'cork' | 'mesh' | 'felt' | 'turf' | any registered plug-in,  team,  framing: 'menu' | 'hero',
      mode: 'surface' (the live 3D ground, default) | 'backdrop' (the same ground baked into soft drifting layers, see backdrop.js),
      groundOpts: {...}          passed to the plug-in (layout, word, wear, depth ...)
      sheets: [{ ground, team, opts, at:[px,py], size:[wPx,hPx], rot, delay }]   grounds that lie ON the ground (a paper sheet on a table)
      props:  [{ kind, at:[px,py], size:px, rot, finish, bend, curl, delay, pins, ... }]  lib parts on thin bent cards
      lights: [{ from:[px,py], to:[px,py] }]   light lines (glowing tubes) lying on the ground
+     gobo: { draw(ctx, t, info), from: 'lamp' | 'top', k, size, fps, radius, angle, ambient (0..1 dims the room light) }   a pattern thrown by the spot light
+                (window blinds, contour lines: gobos.js). The canvas colours tint the light; draw() runs at fps (15) with the
+                scene clock. info = { S, R, team, toUV(px, py) menu pixel -> gobo canvas pixel (from 'top' only) }
      dof: true | {...lens options},  parallax: true,  static: false,  at: seconds (freezes the clock), width: 1920, height: 1080,
      driftFps: 30   how often the slow drift redraws once everything has landed (the pointer and the entrance always get every frame)
      drift: true    false = after the entrance nothing redraws until the pointer moves (fully on demand)
@@ -44,6 +47,7 @@ import wall from './plugins/wall.js';
 import cork from './plugins/cork.js';
 import mesh from './plugins/mesh.js';
 import felt from './plugins/felt.js';
+import turf from './plugins/turf.js';
 
 const BASE = new URL('./', import.meta.url).href;
 const now = () => performance.now();
@@ -300,6 +304,7 @@ class Stage {
     enableSoftShadows(key, { softness: .06, maxPenumbra: 3.2, minPenumbra: .04, sheet: .2 });
     const spot = this.spot = new THREE.SpotLight(0xffe9cf, 0, 0, .46, 1, 0); this.scene.add(spot, spot.target);
     spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -0.0004; spot.shadow.normalBias = .05; spot.shadow.camera.near = 60; spot.shadow.camera.far = 600;
+    if (o.gobo) this.setGobo(o.gobo);
     this.fill = new THREE.DirectionalLight(0xc4d6ff, .35); this.fill.position.set(140, 90, 120); this.scene.add(this.fill);
     this.hemi = new THREE.HemisphereLight(0xfff1de, 0x202020, .22); this.scene.add(this.hemi);
     this.scene.environment = studioEnv(r, o.env); this.scene.environmentIntensity = 1;
@@ -505,6 +510,30 @@ class Stage {
     tube.castShadow = false; this.world.add(g); this.lines.push(g);
   }
 
+  /* GOBO: a canvas pattern on the spot light (three SpotLight.map). 'lamp' throws it from the key lamp's direction
+     (blinds rake across the relief), 'top' from straight above, so the canvas lies flat on the ground and toUV maps a
+     menu pixel to it (contours over data). The light stays put while a gobo is on; only the pattern moves. */
+  setGobo(g) {
+    const S = g.size || 1024, c = U.canvas(S, S), tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    this.spot.map = tex; this.spot.color.set(0xffffff); this.spot.penumbra = g.penumbra ?? .2;
+    if (g.from === 'top') this.spot.shadow.camera.up.set(0, 0, -1);
+    this.gobo = { g, c, x: c.getContext('2d'), tex, slot: -1, S };
+  }
+  poseGobo(t, up, T, kd) {
+    const G = this.gobo, g = G.g, sp = this.spot;
+    if (g.from === 'top') { const R = g.radius || 150, h = g.height || 330; G.R = R;
+      sp.position.set(T.x, h, T.z); sp.target.position.set(T.x, 0, T.z); sp.angle = Math.atan(R / h); }
+    else { const hot = new THREE.Vector3(T.x + (g.at ? g.at[0] : -10), 0, T.z + (g.at ? g.at[1] : -6));
+      sp.position.copy(hot).addScaledVector(kd, 260); sp.target.position.copy(hot); sp.angle = g.angle || .5; }
+    sp.target.updateMatrixWorld(); sp.intensity = (g.k ?? 5) * up;
+    if (g.ambient != null) { this.scene.environmentIntensity = up * g.ambient; this.hemi.intensity = .22 * g.ambient; this.fill.intensity = .35 * g.ambient; }
+    const fps = g.fps || 15, slot = Math.floor(t * fps);
+    if (slot === G.slot) return; G.slot = slot;
+    if (!G.info) G.info = { S: G.S, R: G.R, team: this.o.team, toUV: (px, py) => { const p = this.toWorld(px, py), R = G.R || 150;
+      return [((p.x - T.x) / (2 * R) + .5) * G.S, ((p.z - T.z) / (2 * R) + .5) * G.S]; } };
+    g.draw(G.x, slot / fps, G.info); G.tex.needsUpdate = true;
+  }
   setFraming(name, quiet) { this.renderer.shadowMap.needsUpdate = true; this.framing = name; this.F = this.FR[name]; Object.assign(this.post.o, this.F.lens); this.post.apply(); this.dirty = true; if (!quiet && this.o.static) this.frame(); }
   replay() { this.t0 = now(); this._lt = 0; this.dirty = true; this.settleUntil = 0; }
   /* state of the world at time t (seconds since replay). static = everything settled, the light at rest. */
@@ -525,6 +554,7 @@ class Stage {
     this.spot.target.updateMatrixWorld(); this.spot.intensity = (this.o.spotK || 2.4) * up;
     this.scene.environmentRotation.y = .07 * Math.sin(drift * 2 * Math.PI / 18);
     this.scene.environmentIntensity = up;
+    if (this.gobo) this.poseGobo(drift, up, T, kd);
     for (const s of this.sheets) { const tt = st ? 9 : t - s.delay; s.mesh.visible = tt > 0; s.mesh.position.y = s.home.y + dropY(tt, 3, .03); }
     for (const P of this.props) {
       const tt = st ? 9 : t - P.delay, y = dropY(tt, 7, P.bounce), spin = 1 - ease.outCubic(tt / .6);
@@ -703,4 +733,5 @@ GroundStage.register('wall', wall, P('wall'));
 GroundStage.register('cork', cork, P('cork'));
 GroundStage.register('mesh', Object.assign(mesh, { usesLayout: true }), P('mesh'));
 GroundStage.register('felt', Object.assign(felt, { usesLayout: true }), P('felt'));
+GroundStage.register('turf', Object.assign(turf, { usesLayout: true }), P('turf'));
 warmWorkers();

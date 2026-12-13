@@ -4,6 +4,7 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const Q = new URLSearchParams(location.search), STATIC = Q.get('static') === '1', EMPTY = Q.get('empty') === '1';
+const NETW = (() => { let w = window; try { while (w !== w.parent) { w = w.parent; if (w.__net) return w; } } catch (e) {} return null; })();   // the network's own window, never the page around it (on Squarespace window.top is Squarespace, 2026-12-13)
 const EMBED = Q.get('embed') === '1'; if (EMBED) document.documentElement.classList.add('embed');   // in the Phenom Offense Site
 const V = /^[abc]$/.test(Q.get('v')) ? Q.get('v') : 'a';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -208,7 +209,7 @@ addEventListener('resize', fitStage);
 function kraft() { const c = document.createElement('canvas'); c.width = c.height = 120; const x = c.getContext('2d'), im = x.createImageData(120, 120);
   for (let i = 0; i < im.data.length; i += 4) { const v = 100 + Math.random() * 120; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 46; }
   x.putImageData(im, 0, 0); stage.style.setProperty('--kraft-png', `url(${c.toDataURL()})`); }
-$('#back').onclick = () => { if (Q.get('embed') === '1' && window.top !== window) window.top.location.hash = ''; };
+$('#back').onclick = () => { if (NETW) NETW.location.hash = ''; };
 
 const BUILT = {
   a: 'A The Scout Wall, his pick. The board is the framed cork board from the Vault grounds (grounds-b ground.cork on lib/cork.js, the wood frame painted in team maroon): it stays fixed on the wall, only the string and the plays pan and zoom, and they slide under the frame rail. Behind it, the TV network’s living night sky (net.js drawSky and drawStars, vendor/sky.js). Hub: the team logo as a die cut vinyl sticker (lib/sticker.js) over a cream tape name. Tags: cream tape labels in each tag’s ink with a push pin. Pins: polaroids of the real play cards (lib/polaroid.js, the H&P Scout Board) with the name on a cream strip. The web: red string with a little slack, hub to tag to play',

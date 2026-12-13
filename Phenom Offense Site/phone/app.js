@@ -38,8 +38,9 @@ const app = $('#app'), scr = $('#scr'), tb = $('#tb'), bb = $('#bb'), ground = $
 let from = 'wall', ctx = null, tabPending = null, curPlay = null;
 /* back to the network: inside the wall's screen frame the wall takes it back (its hash cleared, the screen shrinks into the
    TV); opened on its own (the Scheme Room on a phone) it goes to the wall page */
-const EMBED = window.top !== window && !!(function () { try { return window.top.__net; } catch (e) { return null; } })();
-function toNetwork() { if (EMBED) window.top.location.hash = ''; else location.href = '../index.html'; }
+const NETW = (() => { let w = window; try { while (w !== w.parent) { w = w.parent; if (w.__net) return w; } } catch (e) {} return null; })();   // the network's own window, never the page around it (on Squarespace window.top is Squarespace, 2026-12-13)
+const EMBED = !!NETW;
+function toNetwork() { if (EMBED) NETW.location.hash = ''; else location.href = '../index.html'; }
 const DB = '../../scheme-database/index.html?view=books';
 function toast(t, ms = 2200) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), ms); }
 const FS_OK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
@@ -245,7 +246,7 @@ function vRoomOpen(p) {
   row.addEventListener('scroll', () => { const k = Math.round(row.scrollLeft / step()), d = $('#cdots'); if (d) d.querySelectorAll('i').forEach((x, i) => x.classList.toggle('on', i === k)); }, { passive: true });
   row.onclick = e => { const b = e.target.closest('.cd'); if (!b) return; const c = cs[+b.dataset.card];
     if (c.state !== 'ready') { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
-    b.classList.add('go'); setTimeout(() => { b.classList.remove('go'); if (c.key === 'msstate') toNetwork(); else if (!ph) (window.top || window).location.href = new URL(`../../scheme-database/scheme.html?key=${encodeURIComponent(c.key)}`, location.href).href; }, 340); };
+    b.classList.add('go'); setTimeout(() => { b.classList.remove('go'); if (c.key === 'msstate') toNetwork(); else if (!ph) (NETW || window).location.href = new URL(`../../scheme-database/scheme.html?key=${encodeURIComponent(c.key)}`, location.href).href; }, 340); };
   bottom('');
 }
 
@@ -356,7 +357,7 @@ document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { const to = g.dataset.go; if (to) { e.preventDefault(); if (('#' + to) === location.hash) route(); else location.hash = to; } return; }
   const a = e.target.closest('[data-act]'); if (!a) return; const act = a.dataset.act, d = a.dataset;
   if (act === 'full') goFull();
-  else if (act === 'db') (window.top || window).location.href = new URL(DB, location.href).href;
+  else if (act === 'db') (NETW || window).location.href = new URL(DB, location.href).href;
   else if (act === 'close') closeSheet();
   else if (act === 'run') { const svg = a.parentElement.querySelector('svg'); if (svg) skRunCard(svg); }
   else if (act === 'film') { if (curPlay && curPlay.videoUrl) open(curPlay.videoUrl, '_blank', 'noopener'); else toast('The full breakdown video goes here when it is out'); }

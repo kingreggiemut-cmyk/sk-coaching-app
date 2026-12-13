@@ -8,6 +8,7 @@
    the three pages, help after a 1 second rest, Download PNG. ?v=a|b|c ?p=0|1|2 ?who=0..5 ?static */
 const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const Q = new URLSearchParams(location.search);
+const NETW = (() => { let w = window; try { while (w !== w.parent) { w = w.parent; if (w.__net) return w; } } catch (e) {} return null; })();   // the network's own window, never the page around it (on Squarespace window.top is Squarespace, 2026-12-13)
 const STATIC = Q.has('static');
 const V = /^[abc]$/.test(Q.get('v')) ? Q.get('v') : 'a';
 /* in the Phenom Offense Site it runs with ?embed=1: no board bar, Back goes to the wall (the Drives pattern) */
@@ -248,7 +249,7 @@ function render() {
   TABS = GD.kit.tabs($('#tabs'), Object.assign({}, ctx, { STATIC: RM() }), { label: 'History and Personnel pages', current: PAGES[PG],
     items: [{ k: 'offense', n: H.offense.tab, tip: 'What the offense is: the three ideas and the calls that run them.' }, { k: 'positions', n: H.positions.tab, tip: 'Every position the plays use, who plays it and the job.' }, { k: 'facts', n: H.facts.tab, tip: 'The numbers, and where the offense comes from.' }],
     onChange: k => { PG = PAGES.indexOf(k); page(); } });
-  $('#back').onclick = () => { if (EMBED && window.top !== window) window.top.location.hash = ''; else toast('Back to the Mississippi State network'); };
+  $('#back').onclick = () => { if (NETW) NETW.location.hash = ''; else toast('Back to the Mississippi State network'); };
   page();
 }
 
