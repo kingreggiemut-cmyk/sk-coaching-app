@@ -1,0 +1,190 @@
+{
+ "cheatpabootltflat-singleback-trips": {
+  "need": "corner route"
+ },
+ "mtnslotoption-singleback-tripsclose": {
+  "need": "Post"
+ },
+ "rpoalertbubble-shotgun-bunchte": {
+  "need": "all"
+ },
+ "mtnreturnfloodstick-shotgun-bunchte": {
+  "art": {
+   "hot": {
+    "2": "CustomRoute"
+   },
+   "custom": {
+    "2": [
+     [
+      -0.5,
+      20
+     ]
+    ]
+   },
+   "motion": null
+  },
+  "setups": [
+   {
+    "name": "Setup 2",
+    "reads": [
+     "",
+     "",
+     ""
+    ],
+    "adjustments": [],
+    "notes": "",
+    "labels": []
+   }
+  ]
+ },
+ "zout-shotgun-bunchte": {
+  "art": {
+   "hot": {
+    "1": "CustomRoute",
+    "2": "Slot_Fade",
+    "4": "Streak"
+   },
+   "custom": {
+    "1": [
+     [
+      2.5,
+      8
+     ],
+     [
+      -19.5,
+      8.5
+     ]
+    ]
+   },
+   "motion": null
+  }
+ },
+ "mtnreturn-shotgun-doublesstackclose": {
+  "need": "return route"
+ },
+ "floodseam-shotgun-doublesstackclose": {
+  "art": {
+   "hot": {
+    "1": "CustomRoute",
+    "4": "Streak",
+    "5": "Streak"
+   },
+   "custom": {
+    "1": [
+     [
+      1,
+      8.5
+     ],
+     [
+      -18.5,
+      9.5
+     ]
+    ]
+   },
+   "motion": {
+    "i": 5,
+    "to": [
+     -10,
+     0
+    ]
+   }
+  },
+  "need": "Out N Up"
+ },
+ "portlandywheel-shotgun-doublesstackclose": {
+  "art": {
+   "hot": {
+    "2": "CustomRoute"
+   },
+   "custom": {
+    "2": [
+     [
+      0.5,
+      11
+     ],
+     [
+      -12.5,
+      16.5
+     ]
+    ]
+   },
+   "motion": null
+  },
+  "need": "Bomb"
+ },
+ "mtnrpoalertswing-shotgun-yofftrioclose": {
+  "need": "Hand off "
+ },
+ "mtnmeshzrail-shotgun-yofftrioclose": {
+  "need": "Checkdown"
+ },
+ "mtnmeshrail-shotgun-yofftrioclose": {
+  "art": {
+   "hot": {
+    "2": "CustomRoute",
+    "3": "Streak"
+   },
+   "custom": {
+    "2": [
+     [
+      -0.5,
+      11.5
+     ],
+     [
+      -12.5,
+      17.5
+     ]
+    ]
+   },
+   "motion": null
+  },
+  "need": "Need Post & Checkdown"
+ },
+ "emptymtnfloodhtrail-shotgun-yofftrioclose": {
+  "art": {
+   "hot": {
+    "4": "CustomRoute"
+   },
+   "custom": {
+    "4": [
+     [
+      1,
+      13
+     ],
+     [
+      -14,
+      19
+     ]
+    ]
+   },
+   "motion": null
+  }
+ },
+ "mtnycornerzchoice-shotgun-yofftrioclose": {
+  "art": {
+   "hot": {
+    "2": "CustomRoute",
+    "5": "CustomRoute"
+   },
+   "custom": {
+    "2": [
+     [
+      -0.5,
+      20
+     ]
+    ],
+    "5": [
+     [
+      0,
+      16.5
+     ],
+     [
+      -10,
+      22
+     ]
+    ]
+   },
+   "motion": null
+  }
+ }
+}

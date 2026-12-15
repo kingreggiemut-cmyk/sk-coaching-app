@@ -1,0 +1,70 @@
+/* rail.css: round 5 of the play screen rail, on top of the shared Tab Snap part (vendor/tabsnap.css, unchanged).
+   His notes (2026-12-06): red and gold do not work, the gold is hard to see, the icons are too small, run the rail
+   further down so there is room, Film becomes Watch the full breakdown, more life on the rail.
+   So: the rail prints in one charcoal ink on its cream card for every team; the team colour is only the folder tab
+   of the step you are on (cream words on it). The second plate of each icon is a pale wash of the team colour, never
+   gold. Rows are taller, icons 46 px, labels 22 px, and the rail runs to the bottom of the stage. */
+#railhost .ts{width:156px;--rw:156px;--cream:#FBF6EA}
+#railhost .ts .rail{padding:16px 0 8px}
+#railhost .ts .lb{font-size:22px;max-width:146px;letter-spacing:.06em}
+#railhost .ts .zone.home .row .in{width:136px}
+#railhost .ts .zone.home .row.out{height:64px}
+#railhost .ts .out .ic{width:34px;height:34px}
+#railhost .ts .sech{height:100px}
+#railhost .ts .sech .ic{width:32px;height:32px}
+#railhost .ts .sech .sname{font-size:30px}
+#railhost .ts .sech .sfact{font-size:22px}
+#railhost .ts .row{height:64px}
+#railhost .ts .row.k-tab{height:94px}
+#railhost .ts .k-tab .ic{width:50px;height:50px}
+#railhost .ts .ic .p1{stroke-width:2.4}
+#railhost .ts .k-pos .in{gap:12px}
+#railhost .ts .pc{font-size:26px;width:58px}
+#railhost .ts .ct{min-width:50px;height:46px;font-size:32px}
+#railhost .ts .row.ctl{height:70px}
+#railhost .ts .ctl .in .ic{width:36px;height:36px}
+#railhost .ts .row.k-open{height:46px}
+#railhost .ts .k-open .ic{width:28px;height:28px}
+#railhost .ts .k-open .in{flex-direction:row;gap:6px}
+/* the film tool is the one way out to YouTube: a printed team ticket, two lines */
+#railhost .ts .row.k-film{height:104px}
+/* gold plated (his note 12-08): the gold bevel rim round the team block, the icon in gold */
+#railhost .ts .k-film .in{margin:0 12px;width:auto;padding:3px 0;border-radius:7px;border:5px solid transparent;background:linear-gradient(var(--sel),var(--sel)) padding-box,linear-gradient(150deg,#fff1bf,#e6bb4f 26%,#8d6619 50%,#f3d27a 70%,#a87b22) border-box;color:var(--cream);
+  box-shadow:inset 0 0 0 1px rgb(0 0 0/.4),0 3px 0 #6b4c12,2px 6px 10px rgb(14 10 6/.28)}
+#railhost .ts .k-film .ic{color:#f3cf6a}
+#railhost .ts .k-film .lb{white-space:normal;text-align:center;line-height:1.02;font-size:22px}
+#railhost .ts .k-film .ic .p2{fill:rgb(255 255 255/.28)}
+
+/* the selected step: the folder tab in team colour, cream words, white number chip in team ink */
+#railhost .ts .m-body,#railhost .ts .m-ext{background:var(--sel)}
+#railhost .ts .m-body::before{background:radial-gradient(circle at 0 0,transparent 13.5px,var(--sel) 14px)}
+#railhost .ts .m-body::after{background:radial-gradient(circle at 0 100%,transparent 13.5px,var(--sel) 14px)}
+#railhost .ts .rows .row.sel .ct{background:#fff;color:var(--sel);box-shadow:0 2px 0 rgb(0 0 0/.25)}
+#railhost .ts .rows .row.sel .ic .p2{fill:rgb(255 255 255/.3)}
+#railhost .ts .rows .row.sel kbd{background:#fff}
+
+/* life on the rail. 1: the step you are on keeps moving (its route draws, its triangle beats); 2: a progress strip
+   along the bottom of its tab fills as the play runs (--prog, set each frame); 3: a hover wiggles the icon */
+#railhost .ts .rows .row.sel .ic .cl-rt,#railhost .ts .rows .row.sel .ic .su-rt{stroke-dasharray:100;animation:rl-draw 2.4s cubic-bezier(.4,0,.2,1) infinite}
+#railhost .ts .rows .row.sel .ic .fp-tri{transform-origin:17px 16px;animation:rl-beat 1.2s ease-in-out infinite}
+#railhost .ts .k-film .ic path:nth-of-type(1){transform-origin:16px 15px}
+#railhost .ts .k-film .ic{animation:rl-tv 3.2s ease-in-out infinite}
+#railhost .ts .rows .row.sel::after{content:"";position:absolute;left:12px;bottom:6px;height:5px;width:calc((var(--rw) - 24px) * var(--prog,0));border-radius:3px;
+  background:rgb(255 255 255/.85);z-index:3;pointer-events:none}
+#railhost .ts .row:hover .ic,#railhost .ts .ctl .in:hover .ic{animation:rl-wig .42s cubic-bezier(.3,1.4,.5,1)}
+#railhost .ts .rows .row.bite .ic{animation:rl-pop .36s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rl-draw{0%{stroke-dashoffset:100}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes rl-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes rl-tv{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-8deg)}95%{transform:rotate(6deg)}}
+@keyframes rl-wig{0%{transform:rotate(0)}35%{transform:rotate(-12deg) scale(1.12)}70%{transform:rotate(6deg)}100%{transform:none}}
+@keyframes rl-pop{0%{transform:scale(.7)}60%{transform:scale(1.22)}100%{transform:none}}
+.static #railhost .ts *,#stage.static #railhost .ts *{animation:none!important}
+@media (prefers-reduced-motion:reduce){#railhost .ts *{animation:none!important}}
+
+/* round 6 (his note): the play stamp (THE PLAY, 2 OF 4) leaves the rail; that fact lives in the title now, and the
+   room goes to the steps. The tools run Pause, Call Sheet, then the breakdown ticket last, the one way out. */
+#railhost .ts .sech{display:none}
+#railhost .ts .k-film{margin-top:6px}
+
+/* round 7: a play can have more than four reads; the read rows share the room (--readH set from the play's read count) */
+#railhost .ts .row.k-pos{height:var(--readH,64px)}

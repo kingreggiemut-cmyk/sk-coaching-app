@@ -46,7 +46,8 @@
     c.drawImage(im, X + (W - iw * s) / 2, Y + (H - ih * s) / 2, iw * s, ih * s); };
 
   const GOLD = '#F3B222', GOLD_HI = '#ffe08a';
-  const KEY = { alabama: 'packalabama', veernshoot: 'packveer', custom: 'packcustom', phenom: 'packphenom' };
+  const KEY = { alabama: 'packalabama', veernshoot: 'packveer', custom: 'packcustom', phenom: 'packphenom',
+    widezone: 'packwidezone', younggun: 'packyounggun', seahawksd: 'packseahawksd', mcustom: 'packcustom' };   // Madden 27 (2026-12-14); mcustom wears the college Custom crest
 
   function define(im) {
     const C = window.EMB3.C;
@@ -93,10 +94,59 @@
         { id: 'strip', draw: rot(rrect(8, 128, 192, 164, 3), 100, 146, -7), twill: '#13254A', borders: [{ c: GOLD, w: 2.8, metal: 1 }], metal: 1,
           text: { s: 'OFFENSE', x: 100, y: 146, h: 21, w: 128, rot: -7, ink: GOLD, outline: '#0a1530' } },
       ] });
+    /* ---------- Madden 27 (2026-12-14) ----------
+       widezone   a royal shield in gold satin, five cream twill dots (the line stepping together), the gold run arrow
+                  sweeping wide then turning up the field (the stretch), a royal strip: OFFENSE
+       younggun   a charcoal hexagon in red satin, a cream face, three gold stars (the three young quarterbacks) over a brown
+                  twill football with white laces, a red strip: OFFENSE
+       seahawksd  a navy shield in action green satin, a wolf grey face, three green dots deep (the three high shell) over a
+                  navy V, a navy swallowtail banner: DEFENSE */
+    const sweep = [];   // the stretch path: flat along the line out wide, then it turns up the field
+    for (let x = 34; x <= 128; x += 8) sweep.push([x, 98]);
+    for (let k = 1; k <= 10; k++) { const a = PI / 2 - PI / 2 * k / 10; sweep.push([128 + 26 * Math.cos(a), 72 + 26 * Math.sin(a)]); }
+    const band = (pts, w) => { const L = [], Rr = []; pts.forEach((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
+      L.push([q[0] - dy / d * w / 2, q[1] + dx / d * w / 2]); Rr.push([q[0] + dy / d * w / 2, q[1] - dx / d * w / 2]); }); return L.concat(Rr.reverse()); };
+    const tip = sweep[sweep.length - 1];
+    C.define(KEY.widezone, { word: 'OFFENSE', mat: 'gold', stagger: 170, needle: 330, drift: .22, sheen: .9,
+      layers: [
+        { id: 'back', draw: poly([[8, 4], [192, 4], [192, 112], [100, 190], [8, 112]]), twill: '#0B2265', metal: 1,
+          borders: [{ c: '#ffe3a0', w: 1.6, metal: 1 }, { c: '#FFA300', w: 5.6, metal: 1 }, { c: '#050f30', w: 2 }] },
+        { id: 'face', draw: poly([[24, 20], [176, 20], [176, 106], [100, 170], [24, 106]]), twill: '#1846B8', angle: 20, borders: [{ c: '#FFA300', w: 1.8, metal: 1 }], zig: '#8fa8d8' },
+        { id: 'line', draw: dots([[48, 122, 8], [74, 122, 8], [100, 122, 8], [126, 122, 8], [152, 122, 8]]), twill: '#F4ECD8', angle: -20, borders: [{ c: '#0B2265', w: 1.4 }] },
+        { id: 'run', draw: union(poly(band(sweep, 15)), poly(arrow(tip[0], tip[1] + 4, tip[0], 22, 14, 19, 24))),
+          twill: '#FFA300', angle: -24, metal: 1, borders: [{ c: '#fff1c8', w: 2.2, metal: 1 }, { c: '#3a2a00', w: 1 }] },
+        { id: 'strip', draw: rrect(14, 138, 186, 174, 3), twill: '#0B2265', borders: [{ c: '#FFA300', w: 2.8, metal: 1 }], metal: 1,
+          text: { s: 'OFFENSE', x: 100, y: 156, h: 21, w: 128, ink: '#FFA300', outline: '#000000' } },
+      ] });
+    const hex = []; for (let k = 0; k < 6; k++) { const a = -PI / 2 + k * PI / 3; hex.push([100 + 96 * Math.cos(a), 94 + 92 * Math.sin(a)]); }
+    const hexIn = hex.map(([x, y]) => [100 + (x - 100) * .8, 94 + (y - 94) * .8]);
+    C.define(KEY.younggun, { word: 'OFFENSE', mat: 'gold', stagger: 160, needle: 320, drift: .22, sheen: .9,
+      layers: [
+        { id: 'back', draw: poly(hex), twill: '#1A1D24', metal: 1, borders: [{ c: '#ff8a8a', w: 1.6, metal: 1 }, { c: '#C8102E', w: 5.6, metal: 1 }, { c: '#07080b', w: 2 }] },
+        { id: 'face', draw: poly(hexIn), twill: '#F4ECD8', angle: 20, borders: [{ c: '#C8102E', w: 2 }] },
+        { id: 'stars', draw: union(poly(starPts(62, 58, 17, 7)), poly(starPts(100, 48, 21, 8.5)), poly(starPts(138, 58, 17, 7))), twill: GOLD, angle: 24, metal: 1, borders: [{ c: '#fff1c8', w: 2, metal: 1 }, { c: '#5a3d00', w: 1 }] },
+        { id: 'ball', draw: c => { c.beginPath(); c.ellipse(100, 104, 42, 24, -.18, 0, PI * 2); c.fill(); }, twill: '#7a3b16', angle: -30, borders: [{ c: '#2a1205', w: 2 }] },
+        { id: 'laces', draw: rot(union(rrect(76, 102, 124, 107, 2), rrect(84, 96, 88, 113, 1.5), rrect(94, 96, 98, 113, 1.5), rrect(104, 96, 108, 113, 1.5), rrect(114, 96, 118, 113, 1.5)), 100, 104, -10),
+          satinFill: '#ffffff', borders: [{ c: '#2a1205', w: .8 }] },
+        { id: 'strip', draw: rrect(14, 138, 186, 172, 3), twill: '#C8102E', borders: [{ c: '#F4ECD8', w: 2.8 }], metal: 1,
+          text: { s: 'OFFENSE', x: 100, y: 155, h: 21, w: 128, ink: '#ffffff', outline: '#4a0410' } },
+      ] });
+    C.define(KEY.seahawksd, { word: 'DEFENSE', mat: 'foil', stagger: 170, needle: 320, drift: .2, sheen: .8,
+      layers: [
+        { id: 'back', draw: poly([[10, 6], [190, 6], [190, 96], [100, 172], [10, 96]]), twill: '#002244', metal: 1,
+          borders: [{ c: '#c8f0a8', w: 1.6, metal: 1 }, { c: '#69BE28', w: 5.6, metal: 1 }, { c: '#00142b', w: 2 }] },
+        { id: 'face', draw: poly([[26, 22], [174, 22], [174, 90], [100, 152], [26, 90]]), twill: '#A5ACAF', angle: -14, borders: [{ c: '#002244', w: 2 }] },
+        { id: 'deep', draw: dots([[60, 50, 13], [100, 42, 13], [140, 50, 13]]), twill: '#69BE28', angle: 20, borders: [{ c: '#00142b', w: 1.6 }] },
+        { id: 'v', draw: poly([[54, 76], [76, 76], [100, 112], [124, 76], [146, 76], [100, 140]]), twill: '#002244', angle: 24, borders: [{ c: '#f4f2ee', w: 2.4 }] },
+        { id: 'banner', draw: poly([[0, 140], [200, 140], [186, 159], [200, 178], [0, 178], [14, 159]]), twill: '#002244', borders: [{ c: '#69BE28', w: 2.8 }, { c: '#00142b', w: 1.2 }],
+          text: { s: 'DEFENSE', x: 100, y: 159, h: 21, w: 132, ink: '#ffffff', outline: '#00142b' } },
+      ] });
   }
   /* the school colours of each roundel: ring, satin edge */
   const RND = { 'img/lg_baylor.png': ['#154734', '#FFB81C'], 'img/lg_olemiss.png': ['#12284B', '#CE202F'], 'img/lg_tenn.png': ['#FF8200', '#FFFFFF'],
-    'img/lg_bama.png': ['#9E1B32', '#FFFFFF'], 'img/lg_msu.png': ['#702E3E', '#C2C5C8'], 'img/lg_mia.png': ['#005030', '#F47321'] };
+    'img/lg_bama.png': ['#9E1B32', '#FFFFFF'], 'img/lg_msu.png': ['#702E3E', '#C2C5C8'], 'img/lg_mia.png': ['#005030', '#F47321'],
+    'img/lg_49ers.png': ['#AA0000', '#B3995D'], 'img/lg_rams.png': ['#003594', '#FFA300'], 'img/lg_dolphins.png': ['#008E97', '#FC4C02'],
+    'img/lg_patriots.png': ['#002244', '#C60C30'], 'img/lg_commanders.png': ['#5A1414', '#FFB612'], 'img/lg_bears.png': ['#0B162A', '#C83803'] };
   function roundel(src, img) {
     const k = 'rnd' + src.replace(/^img\/lg_|\.png$/g, '').replace(/[^a-z]/g, ''), [c1, c2] = RND[src] || ['#13254A', '#F3B222'];
     window.EMB3.C.define(k, { word: '', mat: 'vinyl', stagger: 150, needle: 280, drift: .16, sheen: .7,

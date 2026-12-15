@@ -26,7 +26,8 @@ const PAGE = 200; let SHOWN = PAGE; let SORT = 'az';
  let FAMPICK = null, CONCEPT = null, SIDE = (typeof SK_SIDE !== 'undefined' ? SK_SIDE : 'O');
 /* the college pages land on their installs (the offense got its first, the Veer N Shoot, 2026-09-21); the Madden pages land on the playbooks as before */
 /* (2026-12-08) College Football opens on the Playbooks front page: its Schemes section is the Scheme Room now (console.js SK_ROOM) */
-let IDX = null, VIEW = SK_GAMEKEY ? 'schemes' : 'books', FAM = null, SET = null, TYPE = 'all', Q = '', BOOK = null;
+let IDX = null, VIEW = 'books',   /* (2026-12-14) Madden too: its Schemes section is the Madden Scheme Room */
+    FAM = null, SET = null, TYPE = 'all', Q = '', BOOK = null;
 const CARDS = new Map();                    // setKey -> geometry
 const SAVED = new Set(JSON.parse(localStorage.getItem('sk_saved' + SKG) || '[]'));
 const saveStars = () => { try { localStorage.setItem('sk_saved' + SKG, JSON.stringify([...SAVED])); localStorage.setItem('sk_saved_meta' + SKG, JSON.stringify(SAVEDMETA)); } catch(e){} };
@@ -204,8 +205,8 @@ async function boot(){
     if(pl){ try{ if(pl.SCHEME&&SCHEMES.some(s=>s.key===pl.SCHEME)){ await ensureScheme(pl.SCHEME); SCHEME=pl.SCHEME; SEC=pl.SEC||'home'; INSTALL=pl.INSTALL||0; }
         if(pl.VIEW&&!(pl.VIEW==='search'&&!pl.Q)) VIEW=pl.VIEW; FAM=pl.FAM||null; SET=pl.SET||null; TYPE=pl.TYPE||'all'; BOOK=pl.BOOK||null; SORT=pl.SORT||SORT; SHOWN=Math.max(PAGE,pl.SHOWN||PAGE); FAMPICK=pl.FAMPICK||null; CONCEPT=pl.CONCEPT||null; Q=pl.Q||'';
         if(Q){ $('#q').value=Q; const qc=$('#qclear'); if(qc) qc.hidden=false; } PLACE_BACK=pl; }catch(e){} } }
-  if(!SK_GAMEKEY&&VIEW==='schemes'&&!SCHEME) VIEW='books';   /* the old picker is the Scheme Room now: a saved place there opens the front page */
-  const placeHome=()=>{ VIEW=SK_GAMEKEY?'schemes':'books'; FAM=SET=BOOK=FAMPICK=CONCEPT=null; TYPE='all'; Q=''; SCHEME=null; PLACE_BACK=null; };
+  if(VIEW==='schemes'&&!SCHEME) VIEW='books';   /* the old picker is the Scheme Room now: a saved place there opens the front page */
+  const placeHome=()=>{ VIEW='books'; FAM=SET=BOOK=FAMPICK=CONCEPT=null; TYPE='all'; Q=''; SCHEME=null; PLACE_BACK=null; };
   if(sectionOf(VIEW)!=='schemes'||SCHEME) await ensureIndex();
   if(PLACE_BACK&&BOOK&&IDX&&!IDX.books.some(b=>b.key===BOOK)) placeHome();
   buildRail(); try{ render(); }catch(e){ if(!PLACE_BACK) throw e; placeHome(); buildRail(); render(); }   /* a place that no longer draws falls back to the front door */

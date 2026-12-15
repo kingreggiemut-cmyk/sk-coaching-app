@@ -1,0 +1,331 @@
+/* sheet.css: the call sheet pamphlet on the cork, round 1. Stage 1920 x 1080 scaled to the window; the board bar under it. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0907;color:#e9dfcd}
+#wrap{position:absolute;left:0;top:0;right:0;bottom:118px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:50% 50%;overflow:hidden;background:#3b2a1c;--kr-help-delay:1s}
+#gl{position:absolute;inset:0;width:1920px;height:1080px;display:block}
+#stage.loading #ui,#stage.loading #railhost{visibility:hidden}
+.loadmsg{position:absolute;left:50%;top:50%;translate:-50% -50%;font:700 28px/1 "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;color:rgb(247 242 230/.7)}
+#stage:not(.loading) .loadmsg{display:none}
+#ui{position:absolute;inset:0;pointer-events:none}
+#ui>*{pointer-events:auto}
+#scene{position:absolute;inset:0;perspective:2600px;perspective-origin:960px 560px;pointer-events:none}
+#scene *{pointer-events:auto}
+.static *{animation:none!important;transition:none!important}
+
+/* ---------- printed stock (one canvas texture, set as --stock by sheet.js) ---------- */
+.stock{background:var(--stock) 0 0/512px 512px,#F4ECDA}
+.ink{color:var(--ink)}
+
+/* ---------- a section, the same pieces in every idea ---------- */
+.sec{position:relative;--sc:var(--ink)}
+.sh{all:unset;display:flex;align-items:center;gap:10px;cursor:help;margin:0 0 10px}
+.sh b{display:inline-block;padding:7px 14px 5px;background:var(--sc);color:#FBF6EA;font:800 28px/1 "Barlow Condensed";letter-spacing:.08em;white-space:nowrap}
+.sh i{font:700 28px/1 "Barlow Condensed";color:var(--sc);opacity:.8;font-style:normal;white-space:nowrap}
+.cs{all:unset;position:relative;display:block;cursor:pointer;padding:8px 12px 7px 16px;margin:0 0 8px;background:#FBF6EA;border-left:8px solid var(--sc);
+  box-shadow:0 2px 0 rgb(60 44 28/.18),2px 5px 8px rgb(40 26 12/.18);transition:translate .15s cubic-bezier(.3,1.5,.5,1)}
+.cs:hover{translate:0 -2px}
+.cs:focus-visible,.add:focus-visible,.sh:focus-visible{outline:4px solid #FCCF00;outline-offset:3px}
+.cs b{display:block;font:700 30px/1.05 "Barlow Condensed";color:#1b1712;letter-spacing:.01em}
+.cs span{display:block;font:600 28px/1.05 "Barlow Condensed";color:#6d6152;letter-spacing:.04em;text-transform:uppercase}
+.cs .crown{color:#8a5e00;font-style:normal;margin-right:6px}
+.cs .tg{display:flex;gap:6px;margin-top:4px}
+.cs .tg i{font:800 28px/1 "Barlow Condensed";font-style:normal;color:#FBF6EA;background:var(--sc);padding:3px 8px 1px;letter-spacing:.05em}
+.add{all:unset;display:inline-block;cursor:pointer;padding:8px 14px 6px;border:3px dashed color-mix(in srgb,var(--sc) 70%,transparent);color:var(--sc);font:800 28px/1 "Barlow Condensed";letter-spacing:.08em}
+.add:hover{background:color-mix(in srgb,var(--sc) 10%,transparent)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchips span{display:inline-block;padding:7px 12px 5px;background:#FBF6EA;border:2px solid rgb(36 29 23/.25);font:700 28px/1 "Barlow Condensed";color:#1b1712;letter-spacing:.02em;white-space:nowrap}
+.pair{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.pair .cs{flex:1;margin:0}
+.pair svg{width:34px;height:20px;flex:none;stroke:var(--sc);fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.xf{all:unset;display:flex;gap:14px;align-items:flex-end;cursor:pointer}
+.xf:hover .cut{translate:0 -3px}
+.xf:focus-visible{outline:4px solid #FCCF00;outline-offset:3px}
+.sh{flex-wrap:wrap}
+.xf .cut{width:120px;height:150px;flex:none;background:var(--acc);border:6px solid #FBF6EA;box-shadow:2px 5px 8px rgb(40 26 12/.3);overflow:hidden;position:relative}
+.xf .cut img{position:absolute;left:50%;bottom:0;height:118%;translate:-50% 0}
+.xf .who b{display:block;font:400 34px/1 Anton;color:#1b1712;letter-spacing:.01em}
+.xf .who span{display:block;font:700 28px/1.1 "Barlow Condensed";color:var(--sc);letter-spacing:.04em;margin-top:6px}
+
+/* ---------- A: the map fold (pamphlet-r2's rig: nested cells, each a hinge, two faces) ---------- */
+#pamA{position:absolute;transform-style:preserve-3d;transform-origin:0 0}
+.cell{position:absolute;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.in{padding:22px 22px 18px;box-shadow:inset 0 0 0 1px rgb(36 29 23/.08)}
+.face .crease{position:absolute;inset:0;pointer-events:none!important;background:linear-gradient(90deg,rgb(80 60 40/.10),transparent 7%,transparent 93%,rgb(255 255 255/.12))}
+.face.out{background:var(--ink);color:#FBF6EA}
+.face.out .topo{position:absolute;inset:0;opacity:.16;background:var(--topo) 0 0/360px 360px}
+.cover{display:flex;flex-direction:column;align-items:center;padding:34px 26px;text-align:center}
+.cover .patch{width:150px;height:150px;border-radius:50%;background:#FBF6EA;border:6px dashed var(--acc);display:grid;place-items:center;box-shadow:0 0 0 8px var(--ink),0 0 0 11px var(--acc)}
+.cover .patch img{width:110px;height:auto}
+.cover h2{margin:26px 0 6px;font:400 54px/.95 Anton;letter-spacing:.01em;color:#FBF6EA}
+.cover h2 small{display:block;font:800 30px/1 "Barlow Condensed";letter-spacing:.18em;color:var(--acc);margin-bottom:8px}
+.cover ul{list-style:none;margin:18px 0 0;padding:0;text-align:left}
+.cover li{display:flex;gap:10px;align-items:center;font:800 28px/1.1 "Barlow Condensed";letter-spacing:.06em;margin:8px 0;color:#FBF6EA}
+.cover li i{width:26px;height:26px;flex:none;border:3px solid var(--acc);display:grid;place-items:center}
+.cover li i::after{content:"";width:12px;height:7px;border-left:4px solid var(--acc);border-bottom:4px solid var(--acc);rotate:-45deg;translate:0 -2px}
+.cover .open{margin-top:auto;font:800 28px/1 "Barlow Condensed";letter-spacing:.14em;color:var(--acc)}
+.ptitle{display:flex;align-items:center;gap:12px;margin:-4px 0 14px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.ptitle img{height:40px;width:auto}
+.ptitle b{font:400 34px/1 Anton;color:var(--ink);letter-spacing:.02em}
+.shadow{position:absolute;background:rgb(34 18 6/.55);filter:blur(18px);pointer-events:none!important}
+.hitcover{position:absolute;cursor:pointer;background:transparent;border:0}
+
+/* ---------- B: the accordion ---------- */
+.fold{position:absolute;transform-origin:0 50%;backface-visibility:visible;padding:26px 26px 20px;box-shadow:inset 0 0 0 1px rgb(36 29 23/.1)}
+.fold .shade{position:absolute;inset:0;pointer-events:none!important;background:#2a1a0c;opacity:0}
+.fold .sh b{font-size:34px;padding:9px 16px 7px}
+.fold.flat{box-shadow:inset 0 0 0 1px rgb(36 29 23/.1),0 0 0 0 transparent}
+.fold .cs{padding:11px 14px 10px 20px;margin:0 0 10px}
+.fold .cs::before{content:"";position:absolute;left:30px;top:-6px;width:38px;height:12px;border:3px solid #9aa0a6;border-bottom:0;border-radius:2px 2px 0 0;opacity:.9}
+.tab{all:unset;position:absolute;cursor:pointer;width:96px;padding:12px 0 10px;text-align:center;writing-mode:vertical-rl;transform:rotate(180deg);
+  background:var(--sc);color:#FBF6EA;font:800 28px/1 "Barlow Condensed";letter-spacing:.1em;border-radius:0 8px 8px 0;box-shadow:2px 4px 8px rgb(30 16 6/.4);transition:translate .2s cubic-bezier(.3,1.5,.5,1)}
+.tab.on{outline:4px solid #FBF6EA;outline-offset:-8px}
+.tab:hover{translate:0 -6px}
+.tab:focus-visible{outline:4px solid #FCCF00}
+.opts{position:absolute;display:grid;grid-template-columns:repeat(6,232px);grid-auto-rows:106px;gap:24px 18px}
+.oc{all:unset;position:relative;cursor:pointer;height:106px;overflow:hidden;padding:13px 14px 6px;background:#F7F1E2;box-shadow:1px 3px 0 rgb(60 44 28/.25),3px 8px 12px rgb(30 16 6/.4);border-top:8px solid var(--sc)}
+.oc b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:700 28px/1.05 "Barlow Condensed";color:#1b1712;min-height:58px}
+.oc span{display:block;font:600 28px/1 "Barlow Condensed";color:#7a6d5d;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc::after{content:"";position:absolute;left:50%;top:-14px;width:18px;height:18px;border-radius:50%;translate:-50% 0;background:radial-gradient(circle at 35% 35%,#fff 0 2px,var(--pin,#d8262e) 3px 100%);box-shadow:1px 3px 3px rgb(0 0 0/.45)}
+.oc:hover{translate:0 -3px}
+.oc:focus-visible{outline:4px solid #FCCF00}
+.oc.used{opacity:.62;filter:saturate(.4)}
+.oc.used::before{content:"ON THE SHEET";position:absolute;right:8px;bottom:8px;font:800 28px/1 "Barlow Condensed";letter-spacing:.06em;color:var(--sc);rotate:-4deg;border:3px solid var(--sc);padding:3px 6px 1px;background:#F7F1E2}
+.oc.used span{visibility:hidden}
+.oc::after{z-index:2;top:-4px}
+.pager{all:unset;position:absolute;cursor:pointer;width:64px;height:64px;border-radius:50%;background:#FBF6EA;display:grid;place-items:center;box-shadow:2px 5px 10px rgb(30 16 6/.45)}
+.pager svg{width:30px;height:30px;stroke:#241d17;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tapelabel{position:absolute;padding:12px 26px 10px;background:linear-gradient(#dcc092,#c4a274);color:#241d17;font:400 40px/1 Anton;letter-spacing:.04em;box-shadow:1px 3px 4px rgb(30 16 6/.35);rotate:-1.5deg;pointer-events:none!important}
+.tapelabel small{font:800 28px/1 "Barlow Condensed";letter-spacing:.12em;margin-left:14px;color:var(--ink)}
+
+/* ---------- C: the gatefold ---------- */
+#gate{position:absolute;transform-style:preserve-3d}
+.door{position:absolute;top:0;transform-style:preserve-3d}
+.door .face.in,.gcentre{padding:24px 24px 18px}
+.gcentre{position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgb(36 29 23/.08)}
+.gcentre .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 26px}
+.gcentre .grid .sec{min-width:0}
+.lines .sec{margin-bottom:14px}
+.ln{all:unset;display:flex;align-items:baseline;gap:10px;width:100%;cursor:pointer;height:50px;border-bottom:2px solid rgb(70 110 170/.3);position:relative}
+.ln .w{font:400 30px/1 "Permanent Marker";color:var(--hand,#1d3b7a);white-space:nowrap;overflow:hidden;clip-path:inset(0 var(--wipe,0%) 0 0);padding-top:12px}
+.ln .crown{color:#8a5e00;font:700 28px/1 "Barlow Condensed";font-style:normal}
+.ln .tgs{margin-left:auto;font:800 28px/1 "Barlow Condensed";color:var(--sc);letter-spacing:.04em;white-space:nowrap}
+.ln.empty{cursor:pointer}
+.ln.empty .w{font:700 28px/1 "Barlow Condensed";color:color-mix(in srgb,var(--sc) 70%,transparent);letter-spacing:.08em}
+.ln:focus-visible{outline:4px solid #FCCF00;outline-offset:2px}
+.gtitle{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.gtitle img{height:46px}
+.gtitle b{font:400 40px/1 Anton;color:var(--ink);letter-spacing:.02em}
+.gform{display:flex;gap:8px;margin:0 0 16px;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.gform span{flex:1;text-align:center;padding:8px 4px 6px;background:var(--ink);color:#FBF6EA;font:700 28px/1 "Barlow Condensed";letter-spacing:.02em;white-space:nowrap;clip-path:polygon(0 0,92% 0,100% 100%,0 100%)}
+.gpen{display:block;margin:0 auto 8px;width:330px}
+
+/* ---------- the picker: an index card pinned on the board ---------- */
+#pick{position:absolute;width:640px;padding:30px 30px 24px;background:#F7F1E2;color:#1b1712;box-shadow:2px 6px 0 rgb(60 44 28/.25),6px 16px 26px rgb(20 10 4/.55);rotate:-.6deg;z-index:20;
+  background-image:repeating-linear-gradient(transparent 0 63px,rgb(70 110 170/.18) 63px 66px);animation:pkIn .32s cubic-bezier(.3,1.4,.5,1) both}
+#pick::before{content:"";position:absolute;left:50%;top:-16px;width:30px;height:30px;border-radius:50%;translate:-50% 0;background:radial-gradient(circle at 35% 35%,#fff 0 3px,var(--sc) 5px 100%);box-shadow:2px 4px 4px rgb(0 0 0/.45)}
+@keyframes pkIn{from{opacity:0;translate:0 -30px;rotate:-4deg}}
+#pick h3{margin:0;font:400 46px/1 Anton;color:var(--sc);letter-spacing:.02em}
+#pick p{margin:8px 0 14px;font:500 28px/1.25 Barlow;color:#2b231b}
+#pick .ol{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;max-height:470px;overflow:auto;padding-right:4px}
+#pick .ol.one{grid-template-columns:1fr}
+#pick .op{all:unset;cursor:pointer;padding:9px 12px 7px;background:#FBF6EA;border:3px solid rgb(36 29 23/.15)}
+#pick .op b{display:block;font:700 28px/1.05 "Barlow Condensed"}
+#pick .op span{display:block;font:600 28px/1.1 "Barlow Condensed";color:#7a6d5d;text-transform:uppercase}
+#pick .op{position:relative}
+#pick .op.on::after{content:"";position:absolute;right:12px;top:12px;width:14px;height:8px;border-left:4px solid var(--sc);border-bottom:4px solid var(--sc);rotate:-45deg}
+#pick .op.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 14%,#FBF6EA)}
+#pick .op:focus-visible{outline:4px solid #FCCF00}
+#pick .sub{margin:14px 0 6px;font:800 28px/1 "Barlow Condensed";letter-spacing:.1em;color:var(--sc)}
+#pick .ft{display:flex;align-items:center;gap:14px;margin-top:16px}
+#pick .ft span{white-space:nowrap;font:700 28px/1 "Barlow Condensed";color:#6d6152;letter-spacing:.04em}
+#pick .ft button{all:unset;white-space:nowrap;cursor:pointer;padding:11px 18px 9px;font:800 28px/1 "Barlow Condensed";letter-spacing:.08em}
+#pick .ok{margin-left:auto;background:var(--sc);color:#FBF6EA}
+#pick .x{color:#6d6152}
+#pick button:focus-visible{outline:4px solid #FCCF00}
+
+/* the play menu: a small slip under the play */
+#smenu{position:absolute;width:420px;padding:16px 18px;background:#FBF6EA;box-shadow:2px 6px 0 rgb(60 44 28/.2),5px 14px 22px rgb(20 10 4/.5);z-index:22;color:#1b1712}
+#smenu h4{margin:0 0 10px;font:400 34px/1 Anton}
+#smenu .cap{font:800 28px/1 "Barlow Condensed";letter-spacing:.08em;color:#6d6152;margin:10px 0 6px}
+#smenu .tl{display:flex;flex-wrap:wrap;gap:6px}
+#smenu button{all:unset;cursor:pointer;font:700 28px/1 "Barlow Condensed";padding:8px 12px 6px;border:2px solid rgb(36 29 23/.2);letter-spacing:.04em}
+#smenu button.on{background:var(--sc);color:#FBF6EA;border-color:var(--sc)}
+#smenu .row{display:flex;gap:8px;margin-top:12px}
+#smenu .row button{flex:1;text-align:center}
+#smenu .row .off{color:#a8322b}
+#smenu button:focus-visible{outline:4px solid #FCCF00}
+
+/* hover help: opens after the pointer rests 1 second (CLAUDE.md), closes when it leaves */
+#help{position:absolute;width:520px;padding:18px 22px;background:#241d17;color:#FBF6EA;font:500 28px/1.3 Barlow;box-shadow:0 10px 24px rgb(0 0 0/.55);z-index:30;pointer-events:none!important}
+#help b{display:block;font:800 28px/1 "Barlow Condensed";letter-spacing:.1em;color:var(--acc-on-dark,#FCCF00);margin-bottom:8px}
+
+#hint{position:absolute;left:50%;bottom:30px;translate:-50% 140%;padding:14px 26px 12px;border-radius:4px;background:#241d17;color:#FBF6EA;
+  font:700 30px/1 "Barlow Condensed";letter-spacing:.06em;box-shadow:0 10px 24px rgb(0 0 0/.55);transition:translate .3s cubic-bezier(.3,1.3,.5,1);pointer-events:none!important;z-index:40}
+#hint.on{translate:-50% 0}
+#hint:empty{display:none}
+
+/* the board bar */
+#bar{position:absolute;left:0;right:0;bottom:0;height:118px;background:#15110e;border-top:1px solid #2b241d;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px 16px;font:600 14px Barlow}
+#bar .kick{font:800 15px "Barlow Condensed";letter-spacing:.1em;color:#c9a77a}
+#bar .grp{display:flex;gap:4px;align-items:center}
+#bar .grp b{font:700 13px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;color:#8c7d6b;margin-right:4px}
+#bar button{background:#2a221b;color:#e9dfcd;border:1px solid #3d3228;border-radius:4px;padding:6px 10px;font:600 14px Barlow;cursor:pointer}
+#bar button:hover{background:#3a2f25}
+#bar button.on{background:#c9a77a;color:#241d17;border-color:#c9a77a}
+#bar .scrub{display:flex;gap:6px;align-items:center;flex:1;min-width:300px}
+#bar input[type=range]{flex:1}
+#bar output{font:700 14px "Barlow Condensed";width:56px;color:#c9a77a}
+#built{flex-basis:100%;font:500 13px Barlow;color:#9c8e7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#built b{color:#c9a77a}
+
+/* A: compact strips so five calls fit a panel */
+#pamA .face.in{padding:14px 18px 12px}
+#pamA .sh{margin-bottom:8px}
+#pamA .cs{padding:4px 10px 3px 14px;margin:0 0 5px}
+#pamA .cs b{line-height:1}
+#pamA .cs span{line-height:.95}
+#pamA .pair .cs span{display:none}
+#pamA .pair{margin-bottom:5px}
+#pamA .xf .cut{width:96px;height:112px}
+#pamA .ptitle{margin:-2px 0 10px;padding-bottom:8px}
+#pamA .fchips{gap:6px}
+#pamA .fchips span{padding:5px 10px 3px}
+/* B: strips a little tighter so five fit the fold */
+.fold .cs{padding:7px 14px 6px 20px;margin:0 0 9px}
+.fold .cs b{line-height:1}
+.fold .cs span{line-height:1}
+/* C: pairs as two lines, long calls squeezed to fit */
+.ln .w{flex:0 1 auto;min-width:0}
+.ln.then .w{padding-left:28px}
+#pamA .sh b{letter-spacing:.03em;padding:6px 10px 4px}
+#pamA .ptitle b{font-size:36px}
+#pamA .cover{padding:22px 20px 18px}
+#pamA .cover .patch{width:112px;height:112px}
+#pamA .cover .patch img{width:80px}
+#pamA .cover h2{margin:18px 0 4px;font-size:46px}
+#pamA .cover h2 small{font-size:28px;letter-spacing:.1em}
+#pamA .cover ul{margin-top:10px}
+#pamA .cover li{margin:5px 0}
+#pamA .pair .cs b{white-space:nowrap;transform-origin:0 50%}
+#pamA .pair .cs{overflow:hidden}
+#pamA .cover{padding:20px 12px 16px}
+#pamA .cover li{letter-spacing:.01em;gap:8px;white-space:nowrap}
+#pamA .cover li i{width:24px;height:24px}
+#pamA .cover h2 small{letter-spacing:.06em}
+.ln .fm{margin-left:auto;flex:none;font:600 28px/1 "Barlow Condensed";color:#6d6152;letter-spacing:.02em;white-space:nowrap;padding-left:8px}
+.cs:active,.sh:active,.add:active,.ln:active,.xf:active,.oc:active,.tab:active,.pager:active,#pick .op:active,#pick .ft button:active{scale:.97}
+
+/* ---------- A2: the map fold, round 2 (his notes 2026-12-07) ---------- */
+/* bigger section names */
+#pamA.v2 .sh{margin:0 0 10px}
+#pamA.v2 .sh{flex-wrap:nowrap}
+#pamA.v2 .sh b{font-size:36px;padding:8px 12px 5px;letter-spacing:.015em}
+#pamA.v2 .sh i{font-size:28px;opacity:1}
+/* the calls colour coded like the database sheet: a slip tinted in its section's colour, a folded corner, star plays in gold */
+#pamA.v2 .cs{box-sizing:border-box;width:100%;padding:5px 28px 4px 12px;margin:0 0 6px;border-left:0;border-radius:3px;background:color-mix(in srgb,var(--sc) 17%,#FBF8F0);
+  box-shadow:0 1px 0 rgb(40 26 12/.16),1px 3px 5px rgb(40 26 12/.16)}
+#pamA.v2 .cs::after{content:"";position:absolute;right:0;bottom:0;width:18px;height:18px;background:linear-gradient(135deg,transparent 50%,color-mix(in srgb,var(--sc) 42%,#fff) 50%);border-radius:0 0 3px 0}
+#pamA.v2 .cs b{line-height:1.02}
+#pamA.v2 .cs span{line-height:1;color:color-mix(in srgb,var(--sc) 55%,#1b1712)}
+#pamA.v2 .cs.star{background:color-mix(in srgb,#d4a017 22%,#FBF8F0);box-shadow:inset 0 0 0 3px #b8860b,1px 3px 5px rgb(40 26 12/.16)}
+#pamA.v2 .cs.star::after{background:linear-gradient(135deg,transparent 50%,#d9b24a 50%)}
+#pamA.v2 .pair .cs{padding-right:20px}
+#pamA.v2 .fchips span{background:color-mix(in srgb,var(--sc) 12%,#FBF8F0);border-color:color-mix(in srgb,var(--sc) 40%,transparent)}
+#pamA.v2 .pair .cs{width:auto}
+#pamA.v2 .sec[data-sec=constraints] .sh b{font-size:32px}
+#pamA.v2 .cover{padding:18px 12px 14px}
+#pamA.v2 .cover .patch{width:92px;height:92px;box-shadow:0 0 0 6px var(--ink),0 0 0 9px var(--acc)}
+#pamA.v2 .cover .patch img{width:64px}
+#pamA.v2 .cover h2{margin:16px 0 2px;font-size:44px}
+#pamA.v2 .cover h2 small{font-size:28px;letter-spacing:.02em;white-space:nowrap}
+#pamA.v2 .cover ul{margin-top:8px}
+#pamA.v2 .cover .open{display:none}
+
+/* ---------- A2 board titles (?title=1|2|3), centred over the sheet, clear of the face cam box ---------- */
+#btitle{position:absolute;left:276px;top:26px;transform-origin:0 0;pointer-events:none!important;display:flex;flex-direction:column;align-items:flex-start;white-space:nowrap}
+/* 1 die cut header: card stock letters, the accent offset under them, the printed band */
+.bt1 .dc{position:relative;font:400 92px/1 Anton;letter-spacing:.02em;filter:drop-shadow(2px 4px 2px rgb(40 24 10/.45)) drop-shadow(6px 12px 14px rgb(20 10 4/.35))}
+.bt1 .dc span{display:block}
+.bt1 .dc .b{position:absolute;left:6px;top:6px;color:var(--acc);-webkit-text-stroke:18px var(--acc);paint-order:stroke fill}
+.bt1 .dc .f{position:relative;color:var(--ink);-webkit-text-stroke:18px #F4ECDA;paint-order:stroke fill}
+.bt1 .band{display:flex;align-items:center;gap:16px;margin-top:-4px;padding:9px 26px 7px;background:var(--ink);color:#FBF6EA;font:800 28px/1 "Barlow Condensed";letter-spacing:.12em;
+  box-shadow:inset 0 -7px 0 var(--acc),2px 5px 8px rgb(20 10 4/.4);rotate:-.6deg}
+.bt1 .band i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.bt1 .dc{animation:btDrop .5s .2s both cubic-bezier(.3,1.4,.5,1)}
+.bt1 .band{animation:btWipe .45s .55s both cubic-bezier(.4,0,.2,1)}
+@keyframes btDrop{0%{opacity:0;transform:translateY(-40px) scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes btWipe{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+/* 2 fold title: a folded card tile per letter, the kicker tag on top, the count on a kraft tag */
+.bt2 .kick{padding:7px 16px 5px;background:var(--acc);color:#1b1712;font:800 28px/1 "Barlow Condensed";letter-spacing:.12em;box-shadow:2px 4px 6px rgb(20 10 4/.35);rotate:-1deg;margin-bottom:10px;animation:btDrop .35s .1s both cubic-bezier(.3,1.5,.5,1)}
+.bt2 .tiles{display:flex;gap:5px;perspective:600px}
+.bt2 .tiles b{width:var(--tw);height:calc(var(--tw) * 1.42);display:grid;place-items:center;font:400 var(--tf)/1 Anton;color:var(--ink);border-radius:5px;
+  background:linear-gradient(#FBF6EA 0 50%,#ebe1ca 50% 100%);box-shadow:inset 0 0 0 2px rgb(36 29 23/.08),0 3px 0 #cdbf9f,3px 8px 10px rgb(20 10 4/.4);position:relative;
+  animation:btFlip .42s calc(.25s + var(--k) * .045s) both cubic-bezier(.3,1.4,.5,1);transform-origin:50% 50%}
+.bt2 .tiles b::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgb(36 29 23/.22)}
+.bt2 .tiles .sp{width:14px}
+.bt2 .cnt{position:absolute;right:-10px;bottom:-40px;padding:6px 14px 4px;background:linear-gradient(#d6b88b,#c4a274);color:#241d17;font:800 28px/1 "Barlow Condensed";letter-spacing:.08em;rotate:-3deg;box-shadow:1px 3px 4px rgb(20 10 4/.35);animation:btDrop .3s 1s both cubic-bezier(.3,1.5,.5,1)}
+@keyframes btFlip{0%{opacity:0;transform:rotateX(-100deg)}100%{opacity:1;transform:none}}
+/* 3 colour block: a block of team ink wipes in, the name on it, an accent kicker tag and a count plate */
+.bt3{flex-direction:row!important;align-items:flex-end!important;gap:14px}
+.bt3 .blk{position:relative;padding:22px 34px 12px;background:var(--ink);box-shadow:inset 0 -8px 0 var(--acc),3px 8px 12px rgb(20 10 4/.45);animation:btWipe3 .5s .15s both cubic-bezier(.5,0,.2,1)}
+@keyframes btWipe3{0%{clip-path:inset(-60px 100% -60px -60px)}100%{clip-path:inset(-60px -60px -60px -60px)}}
+.bt3 .blk b{display:block;font:400 96px/1 Anton;color:#FBF6EA;letter-spacing:.02em}
+.bt3 .kick{position:absolute;left:28px;top:-20px;padding:6px 14px 4px;background:var(--acc);color:#1b1712;font:800 28px/1 "Barlow Condensed";letter-spacing:.12em;rotate:-1.5deg;box-shadow:2px 3px 5px rgb(20 10 4/.35)}
+.bt3 .plate{display:flex;align-items:center;gap:10px;padding:10px 16px 8px;background:#FBF6EA;border-left:8px solid var(--acc);box-shadow:2px 5px 8px rgb(20 10 4/.4);margin-bottom:6px;animation:btDrop .35s .6s both cubic-bezier(.3,1.5,.5,1)}
+.bt3 .plate b{font:400 64px/1 Anton;color:var(--ink)}
+.bt3 .plate span{font:800 28px/1 "Barlow Condensed";letter-spacing:.06em;color:#4a3f33}
+
+/* ---------- A2 stickers: the kiss cut sheet in the red zone panel, the sticker in your hand, stickers on the calls ---------- */
+/* stickers stuck on a call: small die cut prints on its top right corner */
+#pamA.v2 .cs.has-stk{padding-right:74px}
+.cs .stk{position:absolute;right:6px;top:50%;translate:0 -50%;display:flex;gap:0;pointer-events:auto}
+.cs .stk img{width:52px;height:52px;margin-left:-10px;rotate:var(--r,0deg);filter:drop-shadow(1px 2px 1px rgb(0 0 0/.35));cursor:pointer}
+.cs .stk img:hover{scale:1.12}
+/* the play menu's sticker row */
+#smenu .tl.sk button{display:inline-flex;align-items:center;gap:6px}
+#smenu .tl.sk img{width:30px;height:30px}
+#bar .grp,#bar .scrub button{white-space:nowrap}
+#bar .scrub{min-width:220px}
+
+/* the kiss cut sticker sheet along the top (round 3): the liner is a canvas, each sticker its own canvas in #kpeel */
+#ksheet{position:absolute;z-index:8;filter:drop-shadow(0 1px 1px rgb(20 10 0/.5)) drop-shadow(5px 14px 16px rgb(10 5 0/.5));touch-action:none}
+#ksheet>canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:11px}
+#ksheet .khit{position:absolute;width:88px;height:96px;border-radius:50%}
+#kpeel{position:absolute;inset:0;pointer-events:none!important;z-index:9}
+#stage.peeling,#stage.peeling *{cursor:grabbing!important}
+.cs.drop{outline:4px dashed var(--sc);outline-offset:3px}
+
+/* A2 cover, round 4: one printed sheet across the fold (poster-r1 twill and tape, jersey-r5 sleeve stripes, felt patch) */
+.cv2{position:absolute;left:0;top:0;width:372px;height:484px;overflow:hidden;
+  background:radial-gradient(ellipse 90% 70% at 38% 34%,color-mix(in srgb,var(--ink),#fff 16%),var(--ink) 52%,color-mix(in srgb,var(--ink),#000 42%))}
+.cv2.main{top:-132px}
+.cv2 .speck{position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -6.6'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23s)'/%3E%3C/svg%3E")}
+.cv2 .sleeve{position:absolute;left:0;right:0;top:40px;height:52px;background:linear-gradient(#F4F1EA 0 9px,var(--acc) 9px 43px,#F4F1EA 43px 52px);box-shadow:0 3px 4px rgb(0 0 0/.3)}
+.cv2 .cpatch{position:absolute;left:128px;top:8px;width:116px;height:116px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 35%,#fbf8f1,#e6dfd0);box-shadow:0 0 0 6px var(--ink),0 0 0 9px var(--acc),3px 7px 8px 9px rgb(0 0 0/.35)}
+.cv2 .cpatch::before{content:"";position:absolute;inset:6px;border-radius:50%;border:3px dashed var(--ink);opacity:.7}
+.cv2 .cpatch img{width:84px;height:auto;position:relative}
+.cvk{position:absolute;left:0;right:0;top:150px;text-align:center}
+.tp{display:inline-block;filter:drop-shadow(0 4px 3px rgb(0 0 0/.35));transform:rotate(var(--r,0deg))}
+.tp span{display:block;white-space:nowrap;text-transform:uppercase;font-family:'Alfa Slab One';line-height:1;padding:.18em .45em .12em;background:#f1ece1;
+  clip-path:polygon(0 0,100% 0,calc(100% - 5px) 14%,100% 28%,calc(100% - 4px) 44%,100% 58%,calc(100% - 6px) 74%,100% 88%,calc(100% - 3px) 100%,0 100%,5px 86%,0 72%,4px 57%,0 42%,6px 28%,0 14%)}
+.cvt{position:absolute;left:0;right:0;top:190px;display:flex;flex-direction:column;align-items:center}
+.cvt svg{display:block;max-width:350px;height:auto;filter:drop-shadow(0 6px 4px rgb(0 0 0/.42)) drop-shadow(0 2px 1px rgb(0 0 0/.3))}
+.cvt svg+svg{margin-top:-14px}
+.cvl{position:absolute;left:18px;top:380px;margin:0;padding:0;list-style:none}
+.cvl li{display:flex;align-items:center;gap:10px;height:32px;margin-bottom:2px;font:800 28px/1 "Barlow Condensed";letter-spacing:0;color:#FBF6EA;white-space:nowrap;text-shadow:0 2px 2px rgb(0 0 0/.3)}
+.cvl li b{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#1b1712;font:400 28px/1 Anton;padding-top:1px}
+
+.cvl li span{display:inline-block;transform-origin:0 50%}
+/* Recommended (his note 12-07): the sheet opens empty, so the one way to the recommended calls is a gold star that turns and
+   glows until it is used. */
+@keyframes recoSpin{0%{transform:scale(1.4) rotateY(0)}70%{transform:scale(1.4) rotateY(360deg)}100%{transform:scale(1.4) rotateY(360deg)}}
+@keyframes recoGlow{0%,100%{filter:drop-shadow(0 0 3px rgb(255 196 40/.55))}50%{filter:drop-shadow(0 0 11px rgb(255 196 40/.95))}}
+.k-reco .ic-reco{animation:recoSpin 2.6s linear infinite,recoGlow 1.6s ease-in-out infinite;transform-origin:50% 50%;overflow:visible}
+.k-reco .ic-reco .p2 *{fill:#F3B222!important;stroke:none!important}
+.k-reco .ic-reco .p1 *{fill:#FFD34D!important;stroke:#8a5a00!important;stroke-width:1.6!important}
+.k-reco .lb{color:#B07A08!important}
+.k-reco.used .ic-reco{animation:none;transform:scale(1.4)}
+@media (prefers-reduced-motion:reduce){.k-reco .ic-reco{animation:recoGlow 1.6s ease-in-out infinite}}

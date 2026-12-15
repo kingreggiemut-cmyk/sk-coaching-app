@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rams Wide Zone: The Story</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The Story (Scheme Kings, the Rams Wide Zone Site, 2026-12-14): his deep dive (Rams Wide Zone Deep Dive, 3:01,
+     https://youtu.be/WFCCBOgz_80) on the desk, the Phenom Story's picked option C in Rams colours. The screen is the YouTube player. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+</head>
+<body>
+<div id="wrap"><div id="stage" class="v-a">
+  <div id="ground"><canvas id="sky" width="1920" height="1080"></canvas></div>
+  <div id="scene"></div>
+  <button id="back" type="button" data-help="Back to the Rams TV wall."><i class="tape"></i>&lsaquo; BACK</button>
+</div></div>
+<div id="help" hidden></div>
+<div id="bar">
+  <div class="scrub">
+    <button id="pp" type="button" aria-label="Play or pause the entrance">&#9654;</button>
+    <input id="sc" type="range" min="0" max="1" step="0.01" value="0" aria-label="Scrub the entrance">
+    <span id="tc">0.0 s</span>
+  </div>
+  <p id="built"></p>
+  <button id="dl" type="button">Download PNG</button>
+</div>
+<script src="story.js"></script>
+</body>
+</html>

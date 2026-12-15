@@ -60,11 +60,13 @@
     nav.addEventListener('click', (e) => { if (e.target.closest('#skcchev, #skchere')) { e.preventDefault(); setNav(!open); } }); }
   /* ---------- THE SCHEME ROOM IS THE SCHEMES SECTION (2026-12-08, his call): on College Football the Schemes tab, every
      dropdown item and any way back to the old picker go to the Scheme Room (the pack rack, ../Scheme Room). A group lands
-     with its pack already off the hook and turned over, ready to tear (?pack=). Madden keeps its own picker. ---------- */
-  const ROOM = MADDEN ? null : '../Scheme%20Room/index.html';
-  const packOf = (g, sd) => ({ veernshoot: 'veernshoot', custom: 'custom', phenom: 'phenom', _more: sd === 'D' ? 'alabama' : '' })[g] || '';
+     with its pack already off the hook and turned over, ready to tear (?pack=). (2026-12-14, his ask) Madden too: its
+     Schemes section is the Madden 27 Scheme Room (the same rack, ?game=madden; the Madden pages sit one folder deeper). ---------- */
+  const ROOM = MADDEN ? '../../Scheme%20Room/index.html?game=madden' : '../Scheme%20Room/index.html';
+  const packOf = (g, sd) => (MADDEN ? { widezone: 'widezone', younggun: 'younggun', seahawks: 'seahawksd', custom: 'mcustom' }
+    : { veernshoot: 'veernshoot', custom: 'custom', phenom: 'phenom', _more: sd === 'D' ? 'alabama' : '' })[g] || '';
   window.SK_ROOM = ROOM ? (pack) => { if (window.__skRoomGo) return true; window.__skRoomGo = true;
-    B.classList.add('skc-toroom'); setTimeout(() => { location.href = ROOM + (pack ? '?pack=' + encodeURIComponent(pack) : ''); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260); return true; } : null;
+    B.classList.add('skc-toroom'); setTimeout(() => { location.href = ROOM + (pack ? (ROOM.includes('?') ? '&' : '?') + 'pack=' + encodeURIComponent(pack) : ''); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260); return true; } : null;
   window.SK_ROOM_PACK = (g, sd) => packOf(g, sd || side);
   addEventListener('pageshow', (e) => { if (e.persisted) { window.__skRoomGo = false; B.classList.remove('skc-toroom'); } });
   /* ---------- THE SCHEMES DROPDOWN (2026-11-09, his call): every group, one tap away; the screen blurs behind it ---------- */
@@ -75,14 +77,14 @@
       if (g.custom) return all.filter((s) => s.group === 'custom');
       if (g.ser) { const ks = (g.ser.qbs || []).map((q) => q.key); return all.filter((s) => s.group !== 'custom' && ks.includes(s.key)); }
       const used = new Set(groupsHere(sd).filter((x) => x.ser).flatMap((x) => (x.ser.qbs || []).map((q) => q.key))); return all.filter((s) => s.group !== 'custom' && !used.has(s.key)); };
-    const metaOf = (g, sd) => { const n = itemsOf(g, sd).length, soon = g.ser ? (g.ser.qbs || []).filter((q) => q.soon).length : (g.custom && !n ? 1 : 0);
+    const metaOf = (g, sd) => { const n = itemsOf(g, sd).length + (g.ser ? (g.ser.qbs || []).filter((q) => q.site).length : 0), soon = g.ser ? (g.ser.qbs || []).filter((q) => q.soon).length : (g.custom && !n ? 1 : 0);
       return [n ? n + ' install' + (n === 1 ? '' : 's') : '', soon ? soon + ' coming soon' : ''].filter(Boolean).join(' · '); };
     const crestsOf = (g, sd) => { const L = itemsOf(g, sd); return L.length && typeof pkCrest === 'function' ? L.slice(0, 4).map((s) => pkCrest(s)).join('') : '<img src="logos/scheme-kings.png" alt="">'; };
     function paint() { if (typeof groupsHere !== 'function') return; const cur = (typeof groupNow === 'function' && groupNow()) || {}, here = !BUILD && typeof VIEW !== 'undefined' && VIEW === 'schemes' && !(typeof SCHEME !== 'undefined' && SCHEME);
       const block = (sd) => { const G = groupsHere(sd); if (!G.length) return ''; return `<div class="skc-ddh">${sd === 'O' ? 'Offense' : 'Defense'}</div>` + G.map((g) => { const on = here && sd === side && g.key === cur.key;
         return `<button class="skc-ddi${on ? ' on' : ''}" role="menuitem" data-ddg="${esc(g.key)}" data-dds="${sd}"><span class="skc-ddc">${crestsOf(g, sd)}</span><span class="skc-ddt"><b>${esc(g.title)}</b><small>${esc(metaOf(g, sd))}</small></span>${on ? '<i>Here</i>' : '<em aria-hidden="true">&rsaquo;</em>'}</button>`; }).join(''); };
       dd.innerHTML = block(side) + block(side === 'O' ? 'D' : 'O');
-      if (ROOM) { const ph = `<button class="skc-ddi" role="menuitem" data-ddg="phenom" data-dds="O"><span class="skc-ddc">${['msu', 'bama', 'mia'].map((t) => `<img src="../Scheme%20Room/img/lg_${t}.png" alt="">`).join('')}</span><span class="skc-ddt"><b>The Phenom Offense</b><small>1 install · 2 coming soon</small></span><em aria-hidden="true">&rsaquo;</em></button>`;
+      if (ROOM && !MADDEN) { const ph = `<button class="skc-ddi" role="menuitem" data-ddg="phenom" data-dds="O"><span class="skc-ddc">${['msu', 'bama', 'mia'].map((t) => `<img src="../Scheme%20Room/img/lg_${t}.png" alt="">`).join('')}</span><span class="skc-ddt"><b>The Phenom Offense</b><small>1 install · 2 coming soon</small></span><em aria-hidden="true">&rsaquo;</em></button>`;
         const hs = [...dd.querySelectorAll('.skc-ddh')].find((h) => h.textContent === 'Offense'); let last = hs; while (last && last.nextElementSibling && !last.nextElementSibling.classList.contains('skc-ddh')) last = last.nextElementSibling;
         if (last) last.insertAdjacentHTML('afterend', ph); else dd.insertAdjacentHTML('beforeend', '<div class="skc-ddh">Offense</div>' + ph); } }
     let T = 0;

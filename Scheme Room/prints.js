@@ -17,7 +17,7 @@
   'use strict';
   const W = 440, H = 700;
   /* a sewn piece placed by the centre of its 200 unit design box (the picture covers -30..230) */
-  const sewn = (c, cx, cy, S, rot) => { const k = S / 200; return { c, x: cx - 100 * k + c.cssOff, y: cy - 100 * k + c.cssOff, w: c.cssW, h: c.cssH, rot: rot || 0 }; };
+  const sewn = (c, cx, cy, S, rot, f = 1) => { const k = S / 200 * f; return { c, x: cx - 100 * k + c.cssOff * f, y: cy - 100 * k + c.cssOff * f, w: c.cssW * f, h: c.cssH * f, rot: rot || 0 }; };   /* f scales the sewn piece (12-15) */
   const slantOf = (dy, w) => -Math.atan2(dy, w);
 
   const LOOK = {
@@ -25,6 +25,11 @@
     veernshoot: { body: '#16181D', ink: '#FFB81C', band: '#FFB81C', hue: '#16181D' },
     custom: { body: '#1E54B7', ink: '#FFFFFF', band: '#F3B222', hue: '#1E54B7' },
     phenom: { body: '#1d3a78', ink: '#F3B222', band: '#F3B222', hue: '#13254A', NEW: { x: 318, y: 404 } },
+    /* Madden 27 (2026-12-14): the same family for the four Madden packs (packs-madden.js) */
+    widezone: { body: '#0B2265', ink: '#FFA300', band: '#FFA300', hue: '#0B2265', NEW: { x: 362, y: 30 } },   /* (12-14, his note) NEW up in the top right corner */
+    younggun: { body: '#1A1D24', ink: '#FFFFFF', band: '#C8102E', hue: '#1A1D24' },
+    seahawksd: { body: '#002244', ink: '#FFFFFF', band: '#69BE28', hue: '#002244' },
+    mcustom: { body: '#1E54B7', ink: '#FFFFFF', band: '#F3B222', hue: '#1E54B7' },
   };
 
   const PRINT = {
@@ -84,6 +89,54 @@
       } };
     },
   };
+
+  /* ---------- Madden 27 (2026-12-14) ----------
+     widezone   (12-15, his pick A) the Young Guns layout in Rams royal and gold: the three teams in an arc on top, WIDE ZONE on
+                a navy plate with a gold edge, the emblem under it, the playbook at the bottom
+     younggun   the Phenom layout in charcoal and red: the three teams in an arc across the top (Patriots, Commanders, Bears),
+                YOUNG GUNS in cream on a red edged plate, the emblem under it, the playbook at the bottom
+     seahawksd  the Alabama layout in navy and action green: the emblem on top, SEAHAWKS in white, a wolf grey panel with a
+                green rule at the bottom and the playbook on a white plate
+     mcustom    the college Custom pack's print (the Scheme Kings crest), its own playbook */
+  PRINT.widezone = (p, kit) => {   /* (12-15, his pick of the round 2 board: A, teams on top) the Young Guns layout in Rams royal and gold */
+    const R = kit.roundels, L = p.logos;
+    return { body: '#003594', stickers: [...L.map((src, j) => sewn(R[src], [96, 220, 344][j], [220, 206, 220][j], 116, [-6, 0, 6][j], .92)), sewn(kit.emb, 220, 506, 214, 0, .8)], print(api) {
+      const plate = c => { c.beginPath(); c.roundRect(22, 276, W - 44, 128, 10); };
+      api.fill(plate, '#0B1A3F');
+      api.stroke(c => { c.beginPath(); c.roundRect(30, 284, W - 60, 112, 6); }, '#FFA300', 4);
+      api.word(p.title, { font: '400 94px Anton', x: W / 2, y: 384, color: '#F4ECD8', track: 3, maxW: W - 86 });
+      api.word(p.face || p.book, { font: '700 38px "Barlow Condensed"', x: W / 2, y: 616, color: '#FFA300', track: 4, maxW: W - 80 });
+      api.stroke(c => { c.beginPath(); c.moveTo(110, 628); c.lineTo(W - 110, 628); }, '#FFA300', 3);
+      api.word(kit.game, { font: '700 30px "Barlow Condensed"', x: W / 2, y: 658, color: '#F4ECD8', track: 5, maxW: W - 80 });
+    } };
+  };
+  PRINT.younggun = (p, kit) => {
+    const order = kit.order, R = kit.roundels;
+    return { stickers: [...order.map((src, j) => sewn(R[src], [92, 220, 348][j], [200, 190, 200][j], 112, [-6, 0, 6][j])), sewn(kit.emb, 220, 494, 180)], print(api) {
+      const plate = c => { c.beginPath(); c.roundRect(22, 262, W - 44, 132, 10); };
+      api.fill(plate, '#0f1116');
+      api.stroke(c => { c.beginPath(); c.roundRect(30, 270, W - 60, 116, 6); }, '#C8102E', 4);
+      api.word(p.title, { font: '400 92px Anton', x: W / 2, y: 370, color: '#F4ECD8', track: 3, maxW: W - 90 });
+      api.word(p.face || p.book, { font: '700 38px "Barlow Condensed"', x: W / 2, y: 616, color: '#F4ECD8', track: 4, maxW: W - 80 });
+      api.stroke(c => { c.beginPath(); c.moveTo(110, 628); c.lineTo(W - 110, 628); }, '#C8102E', 3);
+      api.word(kit.game, { font: '700 30px "Barlow Condensed"', x: W / 2, y: 658, color: '#ff5a6a', track: 5, maxW: W - 80 });
+    } };
+  };
+  PRINT.seahawksd = (p, kit) => ({ stickers: [sewn(kit.emb, 220, 268, 250)], print(api) {
+    api.word(p.title, { font: '400 100px Anton', x: W / 2, y: 478, color: '#FFFFFF', stroke: '#00142b', strokeW: 14, track: 2, maxW: 396 });
+    const top = c => { c.beginPath(); c.moveTo(-10, 522); c.lineTo(W + 10, 502); };
+    const panel = c => { top(c); c.lineTo(W + 10, H + 10); c.lineTo(-10, H + 10); c.closePath(); };
+    api.fill(panel, '#A5ACAF');
+    for (let k = -6; k < 16; k++) api.stroke(c => { c.beginPath(); c.moveTo(k * 34, H + 10); c.lineTo(k * 34 + 190, 500); }, 'rgba(0,34,68,.10)', 9);
+    api.stroke(top, '#69BE28', 9);
+    api.stroke(c => { c.beginPath(); c.moveTo(-10, 531); c.lineTo(W + 10, 511); }, '#00142b', 2.5);
+    const plate = c => { c.beginPath(); c.roundRect(34, 544, W - 68, 96, 8); };
+    api.fill(plate, '#f7f5f0');
+    api.stroke(c => { c.beginPath(); c.roundRect(41, 551, W - 82, 82, 5); }, '#002244', 3);
+    api.word(p.face || p.book, { font: '700 40px "Barlow Condensed"', x: W / 2, y: 590, color: '#002244', track: 3, maxW: W - 110 });
+    api.word(kit.game, { font: '700 30px "Barlow Condensed"', x: W / 2, y: 624, color: '#4f8f1f', track: 5, maxW: W - 110 });
+  } });
+  PRINT.mcustom = PRINT.custom;
 
   function spec(p, kit, seed) {
     const look = LOOK[p.key], pr = PRINT[p.key](p, kit);

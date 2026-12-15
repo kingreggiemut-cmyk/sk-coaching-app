@@ -77,7 +77,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700&family=Barlow:wght@500&family=Alfa+Slab+One&family=Graduate&family=Oswald:wght@500;600;700&family=Rokkitt:wght@500;700;800&family=Bowlby+One&family=Tilt+Neon&display=swap" rel="stylesheet" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
-<script src="packs.js"></script>
+<script>/* (2026-12-14, his ask) one room, two games: ?game=madden is the Madden 27 Scheme Room (packs-madden.js), else College Football 27 */
+window.SK_ROOM_GAME = new URLSearchParams(location.search).get('game') === 'madden' ? 'madden' : 'cfb';
+if (SK_ROOM_GAME === 'madden') document.title = 'The Scheme Room · Madden 27';
+document.write('<script src="' + (SK_ROOM_GAME === 'madden' ? 'packs-madden.js' : 'packs.js') + '"><\/script>');</script>
 <script src="pick-data.js"></script>
 <script src="stitch.js"></script>
 <script src="shine.js"></script>
@@ -89,7 +92,7 @@
 <script src="signs.js"></script>
 <script src="../Style%20Vault/kits/kr-ui/lib/ui/paper.js"></script>
 <script src="../Style%20Vault/kits/kr-ui/lib/ui/phone.js"></script>
-<script>/* a phone gets the Scheme Room in the phone app (his pick after the sk-phone-r1 rounds, 2026-12-08) */ if (window.KRPhone && KRPhone.is) { const pk = new URLSearchParams(location.search).get('pack'); location.replace('../Phenom%20Offense%20Site/phone/index.html#room' + (pk ? '-' + pk : '')); }</script>
+<script>/* a phone gets the Scheme Room in the phone app (his pick after the sk-phone-r1 rounds, 2026-12-08) */ if (window.KRPhone && KRPhone.is) { const pk = new URLSearchParams(location.search).get('pack'); location.replace((SK_ROOM_GAME === 'madden' ? '../Rams%20Wide%20Zone%20Site' : '../Phenom%20Offense%20Site') + '/phone/index.html#room' + (pk ? '-' + pk : '')); }</script>
 <script src="../Style%20Vault/kits/kr-ui/lib/nav/corner.js"></script>
 <style>
 :root{--navy:#13254A;--gold:#F3B222;--cream:#F4ECD8}

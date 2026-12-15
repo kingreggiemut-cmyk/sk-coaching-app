@@ -1,0 +1,62 @@
+/* King Reggie UI/UX style: the shared settings every system part uses (panels, headers, labels, buttons, controls).
+   Main typeface picked 2026-12-04: sports condensed. Single objects (pennants, cards, stickers, patches) keep their own
+   lettering. Set a team on any wrapper with --team-1 / --team-2 (and the -ink pair for text on them).
+   Light comes from the upper left on every ground (the stage lamp), so every part's shadow falls down and right. */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&display=swap');
+
+:root {
+  /* type: sports condensed (type-r1 lane b), ratio 1.25, floor 28 px on the 1920 stage */
+  --kr-font-head: 'Anton', 'Oswald', sans-serif;            /* titles, page and section headers */
+  --kr-font-label: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* labels, buttons, tabs: 700 */
+  --kr-font-num: 'Barlow Condensed', 'Arial Narrow', sans-serif;   /* numbers: 800 + tabular */
+  --kr-font-body: 'Barlow', sans-serif;                     /* reading text: 500 */
+  --kr-num: 800;  --kr-label: 700;  --kr-body: 500;
+  --kr-t1: 28px;  /* body, buttons, tabs, stat labels */
+  --kr-t2: 35px;  /* tape labels, chips */
+  --kr-t3: 44px;  /* names, small headers */
+  --kr-t4: 55px;  /* stat numbers */
+  --kr-t5: 69px;  /* section titles */
+  --kr-t-note: 18px; /* board notes only, never on camera */
+  --kr-track-label: .06em;
+
+  /* spacing scale */
+  --kr-s1: 4px; --kr-s2: 8px; --kr-s3: 12px; --kr-s4: 16px; --kr-s5: 24px; --kr-s6: 32px; --kr-s7: 48px; --kr-s8: 64px;
+
+  /* materials */
+  --kr-stock: #f3ecdd;      /* cream card stock */
+  --kr-stock-2: #e8dfcb;    /* stock in shade */
+  --kr-tape: #f7f3ea;       /* white tape */
+  --kr-kraft: #c9a77a;      /* kraft tape */
+  --kr-ink: #241d17;        /* print ink on stock */
+  --kr-ink-soft: #5c5045;
+  --kr-lacquer: #16120f;    /* dark lacquer panel, for over backdrops */
+  --kr-thread: #f5ecd6;     /* cream thread */
+
+  /* team slots (default: neutral navy and gold; any team overrides on a wrapper) */
+  --team-1: #13294b; --team-1-ink: #ffffff;
+  --team-2: #ffcb05; --team-2-ink: #13294b;
+
+  /* light and shadow: lamp upper left, shadows fall down right; tint comes from the ground */
+  --kr-shadow-tint: 20 14 10;            /* rgb of the ground's shadow colour; grounds override */
+  --kr-sh-rest: 1px 2px 0 rgb(var(--kr-shadow-tint) / .28), 3px 6px 10px rgb(var(--kr-shadow-tint) / .22);
+  --kr-sh-lift: 2px 4px 0 rgb(var(--kr-shadow-tint) / .22), 8px 16px 24px rgb(var(--kr-shadow-tint) / .28);
+  --kr-sh-press: 0 1px 0 rgb(var(--kr-shadow-tint) / .30), 1px 2px 3px rgb(var(--kr-shadow-tint) / .20);
+
+  /* motion (sk-cinematic ladder): small paper parts are quick, felt is soft */
+  --kr-fast: 150ms; --kr-mid: 220ms; --kr-slow: 360ms;
+  --kr-ease-out: cubic-bezier(.2, .8, .2, 1);
+  --kr-ease-paper: cubic-bezier(.3, 1.35, .5, 1);   /* small overshoot, paper */
+  --kr-ease-felt: cubic-bezier(.25, 1.1, .4, 1);    /* softer, felt */
+  --kr-help-delay: 1000ms;  /* hover help waits 1 second, always */
+}
+
+/* ground presets: shadow tint follows the ground behind the part */
+.kr-on-paper  { --kr-shadow-tint: 70 52 30; }
+.kr-on-table  { --kr-shadow-tint: 6 10 22; }
+.kr-on-felt   { --kr-shadow-tint: 10 12 30; }
+.kr-on-cork   { --kr-shadow-tint: 60 38 14; }
+.kr-on-photo  { --kr-shadow-tint: 0 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --kr-fast: 1ms; --kr-mid: 1ms; --kr-slow: 1ms; }
+}

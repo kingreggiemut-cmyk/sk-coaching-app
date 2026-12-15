@@ -261,7 +261,7 @@ function dockHTML() {
   const ink = inkedSet(), all = taught(); AREAS = AREAS_OF();
   return `<nav class="dock"><div class="in">
     <div class="home"><a href="${SC.byo ? '#sheet' : '#front'}"><img src="logos/${esc(SC.logo)}.png" alt="">${esc(SC.name)}</a></div>
-    <div class="areas">${AREAS.filter(([k]) => !(k === 'drives' && SC.side === 'D')).map(([k, a]) => `<a class="${SEC === k || ((SEC === 'play' || SEC === 'book') && k === 'plays') || (SEC === 'role' && k === 'personnel') || (SEC === 'coverage' && k === 'coverages') ? 'on' : ''}" href="#${k}">${ico(k)}<b>${a}</b></a>`).join('')}</div>
+    <div class="areas">${AREAS.filter(([k]) => !(k === 'drives' && SC.side === 'D')).map(([k, a]) => `<a class="${SEC === k || ((SEC === 'play' || SEC === 'book') && k === 'plays') || (SEC === 'role' && k === 'personnel') || (SEC === 'coverage' && k === 'coverages') ? 'on' : ''}" href="#${k}">${ico(k)}<b>${a === 'History & Personnel' ? '<span class="lf">History &amp; Personnel</span><span class="ls">History</span>' : a}</b></a>`).join('')}</div>
     <div class="meter">${COV() ? `<b>${SC.plays.length}</b><i>coverages</i>` : `<b>${all.filter((p) => ink.has(p.id)).length}</b><i>of ${all.length} inked</i>`}</div>
   </div></nav>`;
 }
@@ -1268,7 +1268,7 @@ function boardStage() {
       <span class="mbb-noteline${note ? ' on' : ''}">${note ? esc(note.length > 42 ? note.slice(0, 42) + '…' : note) : '+ add your note'}</span></div>`; };
   const model = [...cases.map((c) => ({ id: 'case-' + c.id, kind: 'case', caseId: c.id, x: cpos[c.id].x, y: cpos[c.id].y })),
                  ...b.pins.map((p) => ({ id: p.id, kind: 'pin', pin: p, caseId: p.caseId, pk: p.pk, x: p.x, y: p.y })),
-                 ...(b.pins.length ? [] : [{ id: 'how', kind: 'how', x: 0, y: 236 }])];
+                 ...(b.pins.length ? [] : [{ id: 'how', kind: 'how', x: 0, y: document.body.classList.contains('mob') ? 460 : 236 }])];   /* a phone's tags sit closer in: the card goes under the bottom tag, not over it */
   /* an empty wall says how a pin gets made, and offers to show it */
   const howHTML = b.pins.length ? '' : `<div class="mbb-item mbb-how" data-id="how"><span class="mb-pin"></span><b>Nothing pinned yet</b><div class="t">A pin is a play under a tag: when they do this, you go to that.</div><ol><li>Drag a play from the tray onto a tag.</li><li>Tap a tag and pick from the list.</li><li>Press <u>+ Pin a play</u> up top.</li></ol><button class="btn sm" data-demo="1">Show me <em>&rarr;</em></button></div>`;
   const wallH = lay.frame.h;
@@ -1294,7 +1294,12 @@ function boardWire(sc, items) {
     it.el.style.left = it.x + 'px'; it.el.style.top = it.y + 'px'; byEl.set(it.el, it); });
   const hub = canvas.querySelector('[data-id="hub"]'); hub.style.left = '0px'; hub.style.top = '0px';
   const MOBW = document.body.classList.contains('mob'); /* a phone sits closer to the wall */
-  const fit = () => { const r = wall.getBoundingClientRect(); return { x: r.width / 2, y: r.height / 2, z: Math.max(.3, Math.min(r.width / (MOBW ? 760 : 1750), .9)) }; };
+  /* a phone fits the wall to its own tags and pins (2026-12-14 phone pass: at a fixed 760 the tags on the sides hung off the cork) */
+  const reach = () => { let x0 = -380, x1 = 380, y0 = -300, y1 = 300; items.forEach((it) => { if (!it.el) return; const w = it.el.offsetWidth / 2 + 12, h = it.el.offsetHeight / 2 + 12;
+    x0 = Math.min(x0, it.x - w); x1 = Math.max(x1, it.x + w); y0 = Math.min(y0, it.y - h); y1 = Math.max(y1, it.y + h); }); return [x0, x1, y0, y1]; };
+  const fit = () => { const r = wall.getBoundingClientRect(); if (MOBW) { const [x0, x1, y0, y1] = reach(), ww = wall.clientWidth, hh = wall.clientHeight - 64;   /* inside the frame; 64: the zoom buttons along the bottom */
+      const z = Math.max(.3, Math.min(ww / (x1 - x0), hh / (y1 - y0), .9)); return { x: ww / 2 - z * (x0 + x1) / 2, y: hh / 2 - z * (y0 + y1) / 2 + 6, z }; }
+    return { x: r.width / 2, y: r.height / 2, z: Math.max(.3, Math.min(r.width / 1750, .9)) }; };
   const cam = (BOARD_CAM && BOARD_CAM.sk === sc.key) ? BOARD_CAM : Object.assign(fit(), { sk: sc.key }); BOARD_CAM = cam;
   const apply = () => { canvas.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; }; apply();
   const toCanvas = (sx, sy) => { const r = wall.getBoundingClientRect(); return [(sx - r.left - cam.x) / cam.z, (sy - r.top - cam.y) / cam.z]; };

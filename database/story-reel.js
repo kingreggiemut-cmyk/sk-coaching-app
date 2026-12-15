@@ -45,7 +45,7 @@ const CSS = `
 .sr-half h3{margin:0;font:400 clamp(18px,{3},36px)/1 var(--sr-fd);text-transform:uppercase}
 .sr-cv{position:relative;flex:1 1 0;min-height:0}
 .sr-cv canvas{position:absolute;inset:0}
-.sr-flag{flex:0 0 auto;display:inline-block;font:800 clamp(10.5px,{1.05},12.5px)/1 var(--sr-fc);letter-spacing:.22em;text-transform:uppercase;padding:7px 10px 6px;background:${INK};color:${CREAM};white-space:nowrap}
+.sr-flag{flex:0 0 auto;display:inline-block;font:800 clamp(11px,{1.05},12.5px)/1 var(--sr-fc);letter-spacing:.22em;text-transform:uppercase;padding:7px 10px 6px;background:${INK};color:${CREAM};white-space:nowrap}
 .sr-flag.sr-fthem{background:var(--sr-b);color:var(--sr-d)}
 .sr-take{display:grid;align-content:center;justify-items:start;gap:{.4};padding:5% 6% 12%;background:var(--sr-d);color:#fff;background-size:cover;background-position:center;z-index:2;transition:transform .7s cubic-bezier(.6,0,.3,1)}
 .sr-take.sr-center{justify-items:center;text-align:center}

@@ -18,7 +18,7 @@
   let S = 1; function fit() { S = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = 'scale(' + S + ')'; }
   addEventListener('resize', fit); fit();
   /* (2026-12-08, his ask) top right: DATABASE back to the playbook database and the full screen tab (lib/nav/corner.js) */
-  KRCorner.mount({ stage, side: 'right', show: true, tiles: [{ id: 'db', icon: 'db', word: 'DATABASE', href: '../scheme-database/index.html?view=books', help: 'Playbook Database|Every scheme and every play.' }] });
+  KRCorner.mount({ stage, side: 'right', show: true, tiles: [{ id: 'db', icon: 'db', word: 'DATABASE', href: PK.db || '../scheme-database/index.html?view=books', help: 'Playbook Database|Every scheme and every play.' }] });
   const SHOT = ['t', 'opent', 'open', 'back', 'torn', 'static', 'focus', 'inspect'].some(k => q.has(k));
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -68,7 +68,7 @@
   let FP = null, FPB = null, DES = {}, IMG = {}, SIGN = null, SG = null;
   const SIGNK = 'c';   // round 4: his pick, sign C (the full title on the black backboard)
   let focus = PACKS.findIndex(p => p.isNew); if (focus < 0) focus = 0;
-  let mode = 'rack', OPEN = -1, tr = 0, ot = 0, et = 0, playing = !SHOT, handed = false;
+  let mode = 'rack', OPEN = -1, tr = 0, ot = 0, et = 0, playing = !SHOT, handed = false, RIP = false;
   let rackOut = 0, railOut = 0, lightX = -.25, lightY = .35, glintT0 = -1, livePack = -1, lastTear = -1;
   let CARDS = [], HERO = null, inspect = -1, inspectK = 0, shown = -1, cardFocus = -1, endAt = null, PARTS = [];
   const pointer = { x: 960, y: 540, in: false, vx: 0, t: 0 };
@@ -93,7 +93,7 @@
 
   /* ---------- the pack prints: each pack its own design (prints.js), its emblem and team roundels sewn on (emblems.js) ---------- */
   function seedOf(p) { return p.phenom ? 7 : 7 + p.i * 13; }
-  const EMS = { alabama: 250, veernshoot: 214, custom: 226, phenom: 180 };   // the emblem's size on each front (its 200 unit box, px)
+  const EMS = { alabama: 250, veernshoot: 214, custom: 226, phenom: 180, widezone: 214, younggun: 180, seahawksd: 250, mcustom: 226 };   // Madden packs (2026-12-14) after the college four   // the emblem's size on each front (its 200 unit box, px)
   /* the back: the same foil and colours, the cream label with what is inside, the emblem sewn on the top right corner */
   function backSpec(p, front, bookImg, emb) {
     const L = PackPrints.LOOK[p.key], rows = [['INSTALL READY', p.ready]]; if (p.soon) rows.push(['COMING SOON', p.soon]);
@@ -176,7 +176,9 @@
   /* the lamp light per pack: a wash on the paint (its own blend: crimson and navy change the paint's colour, gold warms it)
      and a lamp pool over the pack in focus */
   const TINT = { alabama: { wash: '#C0121C', blend: 'color', k: 1, lamp: '#ff4a5e' }, veernshoot: { wash: '#FFB81C', blend: 'hard-light', k: .8, lamp: '#FFC23A' },
-    custom: { wash: '#2A63D6', blend: 'color', k: .5, lamp: '#5a95ff' }, phenom: { wash: '#13254A', blend: 'color', k: .85, lamp: '#F3B222', glow: '#F3B222' } };
+    custom: { wash: '#2A63D6', blend: 'color', k: .5, lamp: '#5a95ff' }, phenom: { wash: '#13254A', blend: 'color', k: .85, lamp: '#F3B222', glow: '#F3B222' },
+    widezone: { wash: '#1846B8', blend: 'color', k: .8, lamp: '#FFB31A', glow: '#FFA300' }, younggun: { wash: '#C8102E', blend: 'color', k: .7, lamp: '#ff5a5a' },
+    seahawksd: { wash: '#0d3a66', blend: 'color', k: .85, lamp: '#7ed957', glow: '#69BE28' }, mcustom: { wash: '#2A63D6', blend: 'color', k: .5, lamp: '#5a95ff' } };
   function buildTints() {
     $('tints').innerHTML = PACKS.map(p => { const t = TINT[p.key];
       return `<div class="tint" data-k="${p.key}" style="--tc:${t.wash};--tb:${t.blend};--to:${t.k}"></div>` +
@@ -203,9 +205,9 @@
         sections: s.install && s.install.sections, formations: s.install && s.install.formations, tip: s.install && `${s.stateLabel}: ${s.install.plays} plays` } };
     const ready = s.state === 'ready';
     return { key: s.key, school: s.school, team: p.sub, first: s.era.toUpperCase(), last: s.short, pos: p.side, stats: s.boxes, statNote: s.era, state: s.state,
-      label: ready ? 'INSTALL READY' : 'COMING SOON', logo: s.logo, photo: s.photo, cut: null, c1: s.c1, c2: s.c2, c3: '#FFFFFF', tm: p.book,
+      label: ready ? 'INSTALL READY' : 'COMING SOON', logo: s.logo, photo: s.photo, cut: null, c1: s.c1, c2: s.c2, c3: '#FFFFFF', tm: p.book, href: s.href,
       patchTip: capW(s.school), chipTip: capW(p.sub),
-      bk: { f: s.school, l: s.short, t: s.name.toUpperCase(), pos: p.side }, inst: { big: s.boxes[0][0], list: s.sections },
+      bk: { f: s.school, l: s.short, t: s.name.toUpperCase(), pos: p.side }, inst: ready ? { big: s.boxes[0][0], list: s.sections } : null,
       book: { logo: p.bookLogo, name: p.book, game: PK.game },
       dz: { sch: `${s.school} ${p.sub}`, name: s.name, ps: p.side, say: null, plays: s.boxes[0][0], boxes: s.boxes.slice(1), note: s.era, sections: s.sections, formations: null,
         tip: `INSTALL READY: ${s.boxes[0][0]} plays` } };
@@ -439,7 +441,7 @@
     if (mode === 'fly' || mode === 'turn' || mode === 'home' || mode === 'rehang') {
       const D = { fly: FLY, turn: TURN, home: HOME, rehang: REHANG }[mode]; tr = Math.min(1, tr + dt / D); busy = WHY('L447');
       if (tr >= 1) {
-        if (mode === 'fly') setMode('back');
+        if (mode === 'fly') { setMode('back'); if (RIP) { RIP = false; setTimeout(tearPack, RM ? 0 : 220); } }
         else if (mode === 'turn') { setMode('open'); ot = K[OPEN].torn ? TL.rise[0] : TL.sealed; playing = true; }
         else { const k = K[OPEN]; k.om += mode === 'rehang' ? 70 : -40; const was = OPEN; OPEN = -1; setMode('rack'); setFocus(was); }
       }
@@ -639,7 +641,7 @@
      (his note: too many steps). Mississippi State opens the Phenom Offense Site with its climb; the database schemes open
      their scheme page; a COMING SOON card shakes and stays. */
   const INSTALL = { msstate: '../Phenom%20Offense%20Site/index.html?climb=1' };
-  const installOf = m => m.state !== 'ready' ? null : INSTALL[m.key] || (P.schemes.some(s => s.key === m.key) ? null : `../scheme-database/scheme.html?key=${encodeURIComponent(m.key)}`);
+  const installOf = m => m.state !== 'ready' ? null : m.href || INSTALL[m.key] || (P.schemes.some(s => s.key === m.key) ? null : `../scheme-database/scheme.html?key=${encodeURIComponent(m.key)}`);
   let leaving = false;
   function onCard(i) { const c = CARDS[i]; if (!c || ot < c.end + .2 || leaving) return;
     cardFocus = i; wake();
@@ -808,10 +810,11 @@
     if (q.has('open')) { const i = byKey(q.get('open')); if (i >= 0) { await openPack(i); rackOut = 1; railOut = 1; setMode('open');
         ot = q.has('opent') ? +q.get('opent') : TL.END; playing = false; if (ot >= TL.END) endAt = performance.now() - 5000;
         if (q.has('inspect')) { await new Promise(r => setTimeout(r, 50)); inspect = +q.get('inspect'); inspectK = 1; cardFocus = inspect; showDossier(inspect); stage.classList.add('inspecting'); } } }
-    /* (2026-12-08, his call) ?pack=<key>: the database's Schemes dropdown lands here. The room plays its entrance, then that
-       pack comes off its hook and turns over, ready to tear (a live arrival, not a shot) */
+    /* ?pack=<key>: the database's Schemes dropdown lands here. (2026-12-14, his call: fewer clicks) the room is already hung,
+       that pack comes straight off its hook, turns over and tears itself open, and its cards deal out (was: the entrance,
+       then the pack waited on TEAR TO OPEN) */
     if (q.has('pack') && !SHOT) { const i = byKey(q.get('pack'));
-      if (i >= 0) { setFocus(i); const go = () => { if (mode !== 'rack') return; if (et >= ENTR - .3 || RM) openPack(i); else setTimeout(go, 40); }; go(); } }
+      if (i >= 0) { et = ENTR; handed = true; RIP = true; setFocus(i); pointer.in = false; openPack(i); } }
     if (q.has('t')) SIGN.hold(et);
     $('scrub').value = et; $('tout').textContent = et.toFixed(1) + ' s';
     if (!SHOT && !RM) glintLater();

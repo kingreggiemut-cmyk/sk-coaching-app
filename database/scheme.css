@@ -686,6 +686,8 @@ body.mob .calls .fr{position:relative!important;left:auto!important;top:auto!imp
 /* personnel: the lockers two across */
 body.mob .tv.locker{position:relative;display:grid;grid-template-columns:1fr 1fr;height:auto!important}
 body.mob .tv.locker .stand{position:relative!important;left:auto!important;width:auto!important;min-height:210px;border-left:0}
+body.mob .tv.locker.one,body.mob .tv.locker.big{display:flex;flex-direction:column;align-items:flex-start}   /* (2026-12-14 phone pass) one role is one column, not the six-stand grid (the letters ran off a 360 phone) */
+body.mob .tv.locker.one .pos{font-size:min(130px,34vw)!important}
 body.mob .stand .pos{font-size:64px!important}
 /* the live regions (the sheet, the board) sit in the flow */
 body.mob .live{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;margin:0 12px 14px}
@@ -744,6 +746,7 @@ body.mob .gp-room .gp-knobs{flex-direction:row;flex-wrap:wrap;gap:8px}
 body.mob .gp-room .gp-rail-tik{flex-wrap:wrap;gap:8px;justify-content:flex-start}
 body.mob .gp-room .gp-tik{flex:1 1 44%;max-width:none;transform:none}
 body.mob .modal .x{width:48px;height:48px;background:var(--gold);color:var(--gold-ink);border:0}
+body.mob .modal .head > div > .k:first-child,body.mob .modal .head > .k:first-child{padding-right:52px}   /* (2026-12-14 phone pass) the kicker line stays clear of the close button */
 body.mob .live.sheetlive{margin:0}
 /* phone fixes 3 */
 body.mob .front .name{top:17%!important}
@@ -795,9 +798,9 @@ body.mob .stagewrap .gp-room .gpm-stage{display:flex;flex-direction:column;posit
 body.mob .stagewrap .gp-room .gpm-note{width:100%}
 body.mob .stagewrap .gp-room .gpm-deck{height:auto}
 /* phone type floor: nothing on a phone below 11px except the letters drawn inside the cards */
-body.mob .dock a b{font-size:10.5px;letter-spacing:.08em}
+body.mob .dock a b{font-size:11px;letter-spacing:.06em}
 body.mob .gp-room .gp-sec-h{font-size:11.5px}
-body.mob .gp-room .gp-sec-q{font-size:10px}
+body.mob .gp-room .gp-sec-q{font-size:11px}
 body.mob .gp-room .gp-add{font-size:11.5px}
 body.mob .gp-room .gp-knob{font-size:12px}
 body.mob .gp-room .gp-sticky b{font-size:13.5px}
@@ -842,7 +845,7 @@ body.mob .rows .card,body.mob .rows .fr{aspect-ratio:auto!important;display:flex
 body.mob .rows .card .tv,body.mob .rows .fr .tv{position:relative!important;inset:auto!important;width:100%!important;aspect-ratio:1.8235;flex:none}
 body.mob .rows .card .hang,body.mob .rows .fr .hang{position:static!important;margin:6px 0 0!important;left:auto!important;top:auto!important}
 body.mob .rows .plate{font-size:15px;padding:5px 8px;max-width:calc(100% - 10px);white-space:normal;line-height:1.05}
-body.mob .rows .chips .chip,body.mob .rows .chips .tag{padding:6px 8px;font-size:10px}
+body.mob .rows .chips .chip,body.mob .rows .chips .tag{padding:6px 8px;font-size:11px}
 body.mob .gp-room .gpf-shot{display:none}
 body.mob .gp-room .gpf-body{flex-direction:column}
 body.mob .gp-room .gpf-side{width:100%}
@@ -852,7 +855,7 @@ body.mob .rows .card,body.mob .rows .fr{aspect-ratio:auto!important;display:flex
 body.mob .rows .card .tv,body.mob .rows .fr .tv{position:relative!important;inset:auto!important;width:100%!important;aspect-ratio:1.8235;flex:none}
 body.mob .rows .card .hang,body.mob .rows .fr .hang{position:static!important;margin:6px 0 0!important;left:auto!important;top:auto!important}
 body.mob .rows .plate{font-size:15px;padding:5px 8px;max-width:calc(100% - 10px);white-space:normal;line-height:1.05}
-body.mob .rows .chips .chip,body.mob .rows .chips .tag{padding:6px 8px;font-size:10px}
+body.mob .rows .chips .chip,body.mob .rows .chips .tag{padding:6px 8px;font-size:11px}
 body.mob .gp-room .gpf-shot{display:none}
 body.mob .gp-room .gpf-body{flex-direction:column}
 body.mob .gp-room .gpf-side{width:100%}
@@ -1046,6 +1049,12 @@ body.mob .dbx-play u{width:40px;height:40px}
 .paper.chapter .ftiles:has(.ftile:nth-child(3)) .ftile{width:136px;height:75px;border-width:3px}
 .paper.chapter.many .ftiles:has(.ftile:nth-child(3)) .ftile{width:104px;height:57px}
 .paper.chapter .ftiles:has(.ftile:nth-child(4)) .ftile{width:100px;height:55px}
+/* (2026-12-14 phone pass) a section page on a phone: the line and the checks first, the calls under them at full width
+   (two 143 px columns squeezed the call names and formations into one word a line); formation tiles share the width */
+body.mob .paper.chapter .in{grid-template-columns:minmax(0,1fr);gap:22px 0;height:auto}
+body.mob .paper.chapter .ftiles{flex-wrap:nowrap}
+body.mob .paper.chapter .ftiles .ftile{flex:1 1 0;width:auto;min-width:0;height:auto;aspect-ratio:200/110}
+body.mob .paper.chapter .ftile .cap{max-width:100%;font-size:11px;line-height:1.1}
 
 /* THE INTRO AS A MANIFESTO (his pick 2026-09-21): the page on eight columns, the star on the plinth on four */
 .paper.manifesto .in{padding:12px 26px 14px;display:flex;flex-direction:column;height:100%;overflow:hidden}
@@ -1500,6 +1509,7 @@ body.shell .dbl.who{right:auto;left:604px}
 body.shell .stage > .head{transform:translateY(12px)}
 body.shell .stage:has(.tabrow) .dbl.idx,body.shell .stage:has(.tabrow) .dbl.fsr{display:none}
 body.shell .tabrow{left:246px!important}
+body.shell.mob .tabrow{left:0!important;flex-wrap:wrap;gap:6px 14px}   /* (2026-12-14 phone pass) on a phone the row is in the flow: the desktop shove put the count off the screen */
 body.shell .stage:has(.tabrow) .dbl.who{left:1074px}
 body.shell-light .slab .h{color:#111}
 body.shell .btn:not(.gh){font:900 15px/1 'Archivo',sans-serif;font-style:italic;letter-spacing:.06em;transform:skewX(-8deg);box-shadow:0 5px 0 #111;transition:transform .12s,box-shadow .12s,filter .15s}
@@ -1646,8 +1656,10 @@ body.mob .pcard2 .pfoot b{font-size:26px}
 .btn.lpfilm .lpth img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
 .btn.lpfilm .lpth i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
 .btn.lpfilm .lpth i::after{content:"";margin-left:2px;border-left:7px solid var(--gold-ink);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.dock a b .ls{display:none}body.mob .dock a b .ls{display:inline}body.mob .dock a b .lf{display:none}   /* (2026-12-14) History & Personnel says History on a phone's bottom bar */
 .btn.lpfilm .lptag{position:absolute;right:-12px;top:-13px;padding:4px 9px 3px;background:#F1E7CD;color:#17130E;font:800 11px/1 var(--fc);letter-spacing:.2em;text-transform:uppercase;transform:rotate(7deg);box-shadow:0 3px 6px rgba(0,0,0,.35);clip-path:polygon(4% 0,100% 6%,96% 100%,0 94%)}
 .btn.lpfilm:hover .lpth img{opacity:1}
+body.mob .btn.lpfilm .lptag{right:-3px}   /* (2026-12-14 phone pass) the PLAY tag hung 4 px off a phone's edge */
 @keyframes lpfglow{0%,100%{box-shadow:0 0 0 0 rgba(245,166,35,0)}50%{box-shadow:0 0 18px 3px rgba(245,166,35,.55)}}
 @media (prefers-reduced-motion:reduce){.btn.lpfilm{animation:none}}
 
@@ -1657,7 +1669,7 @@ body.mob .pcard2 .pfoot b{font-size:26px}
 body.mob .lpboard .lphost{height:clamp(230px,62vw,440px)}
 body.shell.mob .dock .areas{justify-content:stretch;overflow-x:visible}
 body.shell.mob .dock a{flex:1 1 0;min-width:0;padding:0 1px}
-body.shell.mob .dock a b{font-size:clamp(8px,2.35vw,11px);letter-spacing:.02em;line-height:1.05;white-space:normal;text-align:center;overflow-wrap:anywhere}
+body.shell.mob .dock a b{font-size:clamp(11px,2.9vw,12px);letter-spacing:.02em;line-height:1.05;white-space:normal;text-align:center;overflow-wrap:normal}   /* (2026-12-14 phone pass) 11 px at 390 wide, was 9 */
 body.shell.mob .dock a svg{width:18px;height:18px}
 body.mob .lpboard .lphost .lp-root{position:absolute;inset:0;width:100%;height:100%}
 
